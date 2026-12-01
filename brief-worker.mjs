@@ -1,7 +1,7 @@
 // Publisher feeds are fixed here. The refresh URL accepts no external URLs or story text.
 const feeds = [
   ['News', 'BBC News', 'https://feeds.bbci.co.uk/news/world/rss.xml', 'bbc.com', 'bbc.co.uk'],
-  ['News', 'The Indian Express', 'https://indianexpress.com/section/india/feed/', 'indianexpress.com'],
+  ['News', 'The Times of India', 'https://timesofindia.indiatimes.com/rssfeeds/-2128936835.cms', 'timesofindia.indiatimes.com'],
   ['Sports', 'BBC Sport', 'https://feeds.bbci.co.uk/sport/rss.xml', 'bbc.com', 'bbc.co.uk'],
   ['Gaming', 'The Guardian', 'https://www.theguardian.com/games/rss', 'theguardian.com'],
   ['Science & Tech', 'BBC Science', 'https://feeds.bbci.co.uk/news/science_and_environment/rss.xml', 'bbc.com', 'bbc.co.uk'],
