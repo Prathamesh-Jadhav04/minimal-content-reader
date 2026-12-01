@@ -159,9 +159,9 @@ header {
   margin:16px 0}
 .reader {
   display:none}
-body:has(.reader:target) #feed {
+body:not(.interactive):has(.reader:target) #feed {
   display:none}
-.reader:target {
+body:not(.interactive) .reader:target, .interactive .reader.active {
   display:block}
 footer {
   border-top:1px solid #c9cbbf;
@@ -384,5 +384,50 @@ footer {
       <span>Minimal Content Reader</span>
       <span>V. 0.0.1</span>
     </footer>
-  </body>
+  <script>
+const feed = document.getElementById('feed');
+document.body.classList.add('interactive');
+history.scrollRestoration = 'manual';
+
+function showPage() {
+  const current = document.getElementById(location.hash.slice(1));
+  const reading = current?.classList.contains('reader') || false;
+  feed.hidden = reading;
+  for (const article of document.querySelectorAll('.reader')) {
+    article.classList.toggle('active', reading && article === current);
+  }
+  if (reading) {
+    document.title = current.querySelector('h1').textContent + ' · Minimal Reader';
+    current.focus({preventScroll: true});
+    window.scrollTo(0, 0);
+    return;
+  }
+  document.title = 'Minimal Content Reader';
+  const state = history.state || {};
+  const previousLink = [...feed.querySelectorAll('a')].find(link => link.hash === state.article);
+  previousLink?.focus({preventScroll: true});
+  window.scrollTo(0, state.feedY || 0);
+}
+
+document.addEventListener('click', event => {
+  const link = event.target.closest('a[href^="#"]');
+  if (!link || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  if (link.hash === '#feed') {
+    if (history.state?.fromFeed) {
+      history.back();
+      return;
+    }
+    history.replaceState({}, '', '#feed');
+  } else {
+    history.replaceState({feedY: window.scrollY, article: link.hash}, '');
+    history.pushState({fromFeed: true}, '', link.hash);
+  }
+  showPage();
+});
+
+window.addEventListener('popstate', showPage);
+window.addEventListener('load', showPage);
+</script>
+</body>
 </html>
