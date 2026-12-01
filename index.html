@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Minimal Content Reader</title>
+    <style>
+* {
+  box-sizing:border-box}
+html {
+  background:#f9f8f3;
+  color:#242820}
+body {
+  margin:0;
+  font:16px/1.5 "DM Sans",Arial,sans-serif}
+a {
+  color:inherit}
+a:focus-visible {
+  outline:3px solid #b84c2c;
+  outline-offset:4px}
+header,main,footer {
+  max-width:1100px;
+  margin:auto;
+  padding-inline:clamp(20px,5vw,64px)}
+header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  height:78px;
+  border-bottom:1px solid #cacac0}
+.brand {
+  text-decoration:none;
+  font:bold 29px Georgia,serif;
+  letter-spacing:-1.3px}
+.mark {
+  display:inline-block;
+  color:#af492b;
+  margin-right:8px}
+.version,.meta,.label,footer {
+  font:600 11px/1.5 "IBM Plex Mono",monospace;
+  letter-spacing:.07em}
+.version,.meta {
+  color:#515749}
+.label {
+  text-transform:uppercase;
+  color:#934029}
+.mast {
+  margin:36px 0 20px;
+  font:normal clamp(38px,6vw,65px)/1.07 Georgia,serif;
+  letter-spacing:-.055em}
+.feature {
+  display:grid;
+  grid-template-columns:1.04fr 1fr;
+  background:#e9ebdf;
+  border:1px solid #d0d3c5;
+  text-decoration:none}
+.feature .copy {
+  padding:clamp(24px,4vw,50px);
+  align-self:center}
+.feature h2,.reader h1 {
+  font:normal clamp(38px,4.5vw,59px)/1.03 Georgia,serif;
+  letter-spacing:-.045em;
+  margin:12px 0}
+.feature p {
+  color:#465044;
+  max-width:33ch}
+.action {
+  display:inline-block;
+  margin-top:12px;
+  background:#263e32;
+  color:white;
+  border-radius:22px;
+  padding:10px 18px;
+  font-size:14px}
+.art {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  background:#dec58f;
+  min-height:100%;
+  container-type:inline-size}
+.art i,.art b,.art em {
+  position:absolute;
+  display:block}
+.art0 {
+  background:#ddba83;
+  min-height:310px}
+.art0 i {
+  width:24%;
+  aspect-ratio:1;
+  border-radius:50%;
+  background:#b54e30;
+  top:14%;
+  right:23%}
+.art0 b,.art0 em {
+  width:116%;
+  height:86%;
+  border-radius:50% 55% 0 0;
+  bottom:-38%;
+  left:-35%;
+  background:repeating-radial-gradient(ellipse at 38% 100%,#355448 0 4px,#637860 5px 6px,#355448 7px 11px);
+  transform:rotate(18deg)}
+.art0 em {
+  bottom:-53%;
+  left:12%;
+  transform:rotate(-20deg);
+  background:repeating-radial-gradient(ellipse at 65% 105%,#222f29 0 6px,#77826a 7px 8px,#222f29 9px 14px)}
+.art1 {
+  background:repeating-linear-gradient(72deg,#b55b3f 0 12%,#e8ba87 12% 17%,#663f35 17% 21%)}
+.art2 {
+  background:repeating-radial-gradient(ellipse at 0 98%,#2e5354 0 7%,#99b6ae 7% 10%,#537776 10% 17%)}
+.art3 {
+  background:repeating-linear-gradient(135deg,#5a6650 0 15%,#b8b388 15% 23%,#dbc59a 23% 29%)}
+.art4 {
+  background:repeating-radial-gradient(circle at 100% 100%,#ac704d 0 12%,#efd6a1 13% 24%)}
+.art5 {
+  background:repeating-linear-gradient(88deg,#69637b 0 12%,#b1a3b0 12% 23%,#e0cec2 24% 28%)}
+.section {
+  font:normal 31px Georgia,serif;
+  margin:38px 0 10px}
+.row {
+  display:grid;
+  grid-template-columns:82px 1fr auto;
+  gap:22px;
+  align-items:center;
+  padding:16px 0;
+  border-top:1px solid #c9cbbf;
+  text-decoration:none}
+.row .art {
+  height:64px}
+.row h3 {
+  font:normal clamp(21px,3vw,28px)/1.2 Georgia,serif;
+  letter-spacing:-.025em;
+  margin:3px 0}
+.row:hover h3,.feature:hover h2 {
+  text-decoration:underline;
+  text-decoration-thickness:1px;
+  text-underline-offset:4px}
+.meta span {
+  margin:0 4px}
+.arrow {
+  font-size:22px}
+.reader {
+  max-width:660px;
+  margin:35px auto 75px}
+.reader .art {
+  height:180px;
+  min-height:0;
+  margin:22px 0}
+.reader p {
+  font:normal 20px/1.65 Georgia,serif}
+.reader h2 {
+  font:normal 29px/1.2 Georgia,serif;
+  margin-top:32px}
+.back {
+  display:inline-block;
+  margin:0 0 22px}
+.reader h1 {
+  margin:16px 0}
+.reader {
+  display:none}
+body:has(.reader:target) #feed {
+  display:none}
+.reader:target {
+  display:block}
+footer {
+  border-top:1px solid #c9cbbf;
+  margin-top:42px;
+  padding-block:20px;
+  display:flex;
+  justify-content:space-between}
+@media(max-width:650px) {
+  header {
+  height:60px}
+.mast {
+  margin:24px 0 16px}
+.feature {
+  grid-template-columns:1fr}
+.feature .art {
+  min-height:0;
+  height:175px}
+.feature .copy {
+  padding:20px}
+.feature h2 {
+  font-size:36px}
+.feature p {
+  margin:8px 0}
+.row {
+  grid-template-columns:63px 1fr auto;
+  gap:13px}
+.row .art {
+  height:60px}
+.section {
+  margin-top:26px}
+.reader p {
+  font-size:19px}
+}
+
+</style>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="#feed">
+        <span class="mark" aria-hidden="true">❧</span>Minimal Reader</a>
+      <span class="version">V. 0.0.1</span>
+    </header>
+    <main>
+      <section id="feed">
+        <h1 class="mast">The reading room</h1>
+        <a class="feature" href="#attention">
+          <div class="art art0" aria-hidden="true">
+            <i></i>
+            <b></b>
+            <em></em>
+          </div>
+          <div class="copy">
+            <div class="label">Featured essay</div>
+            <h2>The quiet art of paying attention</h2>
+            <p>A field guide to noticing the small things hiding in an ordinary day.</p>
+            <div class="meta">Everyday life <span>·</span> 1 min read</div>
+            <span class="action">Read essay ↗</span>
+          </div>
+        </a>
+        <h2 class="section">More to read</h2>
+        <a class="row" href="#margin">
+          <div class="art art1" aria-hidden="true">
+            <i></i>
+            <b></b>
+            <em></em>
+          </div>
+          <div>
+            <div class="meta">Design <span>·</span> 1 min read</div>
+            <h3>What a margin makes possible</h3>
+          </div>
+          <span aria-hidden="true" class="arrow">↗</span>
+        </a>
+        <a class="row" href="#offline">
+          <div class="art art2" aria-hidden="true">
+            <i></i>
+            <b></b>
+            <em></em>
+          </div>
+          <div>
+            <div class="meta">Technology <span>·</span> 1 min read</div>
+            <h3>The joy of software that works offline</h3>
+          </div>
+          <span aria-hidden="true" class="arrow">↗</span>
+        </a>
+        <a class="row" href="#walk">
+          <div class="art art3" aria-hidden="true">
+            <i></i>
+            <b></b>
+            <em></em>
+          </div>
+          <div>
+            <div class="meta">Everyday life <span>·</span> 1 min read</div>
+            <h3>Taking the long way home</h3>
+          </div>
+          <span aria-hidden="true" class="arrow">↗</span>
+        </a>
+        <a class="row" href="#handles">
+          <div class="art art4" aria-hidden="true">
+            <i></i>
+            <b></b>
+            <em></em>
+          </div>
+          <div>
+            <div class="meta">Design <span>·</span> 1 min read</div>
+            <h3>A handle is an invitation</h3>
+          </div>
+          <span aria-hidden="true" class="arrow">↗</span>
+        </a>
+        <a class="row" href="#notes">
+          <div class="art art5" aria-hidden="true">
+            <i></i>
+            <b></b>
+            <em></em>
+          </div>
+          <div>
+            <div class="meta">Technology <span>·</span> 1 min read</div>
+            <h3>A notebook for unfinished ideas</h3>
+          </div>
+          <span aria-hidden="true" class="arrow">↗</span>
+        </a>
+      </section>
+      <article class="reader" id="attention" tabindex="-1">
+        <a class="back" href="#feed">← Reading room</a>
+        <div class="meta">Everyday life <span>·</span> 1 min read</div>
+        <h1>The quiet art of paying attention</h1>
+        <div class="art art0" aria-hidden="true">
+          <i></i>
+          <b></b>
+          <em></em>
+        </div>
+        <p>On the walk to the bus stop, I pass a little blue gate. For months I could have drawn it from memory. Then one morning I had to wait beside it. The blue stopped halfway down one hinge. Someone had painted around a piece of string. My memory of that gate had been mostly a memory of its colour.</p>
+        <h2>Pick a small frame</h2>
+        <p>Choose one thing you can see from where you sit. A cup is enough. Follow its outline with your eyes, especially the places where the shape changes. What would you need to tell someone who had to draw it without seeing it?</p>
+        <h2>Keep one detail</h2>
+        <p>Write a sentence about the thing without using its name. Mine was: a thin blue line ends at a knot. By the time the bus arrived, the gate felt familiar in a new way. Tomorrow I might look at the other hinge.</p>
+        <a href="#feed">← Back to reading room</a>
+      </article>
+      <article class="reader" id="margin" tabindex="-1">
+        <a class="back" href="#feed">← Reading room</a>
+        <div class="meta">Design <span>·</span> 1 min read</div>
+        <h1>What a margin makes possible</h1>
+        <div class="art art1" aria-hidden="true">
+          <i></i>
+          <b></b>
+          <em></em>
+        </div>
+        <p>Take a page of text and cover its left edge with a strip of paper. Even before you hide a word, the page begins to feel different. The margin was doing something all along.</p>
+        <h2>A place for a pencil</h2>
+        <p>In a borrowed cookbook, the most useful instruction I found was in the margin: halve the salt. It sat right beside the line it amended. At the back of the book, the same note would have been almost impossible to use.</p>
+        <h2>Try it on screen</h2>
+        <p>Open a paragraph you wrote. Give it a little more breathing room on each side, then read it aloud. On a narrow phone, give some space back if the lines break too often. A good margin earns its place by making the words easier to follow.</p>
+        <a href="#feed">← Back to reading room</a>
+      </article>
+      <article class="reader" id="offline" tabindex="-1">
+        <a class="back" href="#feed">← Reading room</a>
+        <div class="meta">Technology <span>·</span> 1 min read</div>
+        <h1>The joy of software that works offline</h1>
+        <div class="art art2" aria-hidden="true">
+          <i></i>
+          <b></b>
+          <em></em>
+        </div>
+        <p>The train went into a tunnel just as I opened my recipe notes. One recipe appeared instantly. Another showed a spinning circle. Both had been on my screen that morning, but only one had actually travelled with me.</p>
+        <h2>What travels with the page?</h2>
+        <p>A web page can bring its text, pictures and instructions along in the same file. Once you have that file, the browser can read it without calling a server. A picture linked to a remote address still needs its own copy.</p>
+        <h2>A small test</h2>
+        <p>Download something you want to keep, switch on airplane mode and open it again. Try the second page as well as the first. That small test tells you more about the experience of a passenger in a tunnel than a perfect connection ever will.</p>
+        <a href="#feed">← Back to reading room</a>
+      </article>
+      <article class="reader" id="walk" tabindex="-1">
+        <a class="back" href="#feed">← Reading room</a>
+        <div class="meta">Everyday life <span>·</span> 1 min read</div>
+        <h1>Taking the long way home</h1>
+        <div class="art art3" aria-hidden="true">
+          <i></i>
+          <b></b>
+          <em></em>
+        </div>
+        <p>I usually count the walk home in minutes. One evening the usual lane was closed, so I turned towards the old market. A man was washing chalk prices off a board. Someone upstairs was practicing the same four notes on a keyboard. It was still a walk home, just measured differently.</p>
+        <h2>Change one turn</h2>
+        <p>You do not need a new destination. Choose a familiar, comfortable street that approaches your usual route from a different angle. Watch for the moment a building you know comes into view. Which detail gives it away?</p>
+        <h2>Bring one thing back</h2>
+        <p>When I reached home I wrote down those four notes as a row of arrows. The tune itself was gone by dinner, but the arrows brought back the sound of that street. A detour can leave a surprisingly precise souvenir.</p>
+        <a href="#feed">← Back to reading room</a>
+      </article>
+      <article class="reader" id="handles" tabindex="-1">
+        <a class="back" href="#feed">← Reading room</a>
+        <div class="meta">Design <span>·</span> 1 min read</div>
+        <h1>A handle is an invitation</h1>
+        <div class="art art4" aria-hidden="true">
+          <i></i>
+          <b></b>
+          <em></em>
+        </div>
+        <p>The studio door had a handsome brass handle on both sides. Everyone pulled first. From the hallway that worked. From inside, visitors pulled twice before finding the little sign that said push.</p>
+        <h2>Let the shape speak</h2>
+        <p>A handle offers your fingers somewhere to curl. A flat plate offers your palm somewhere to press. Watch someone carrying a stack of books approach each one. The shape does some of the explaining before the sign gets a chance.</p>
+        <h2>Take it back to the screen</h2>
+        <p>Look at one button in an app you use. Does its label describe what happens when you tap it? On a reading list, “Read article” gives a clearer invitation than “Go”. The hand may be doing less work, but the question is the same.</p>
+        <a href="#feed">← Back to reading room</a>
+      </article>
+      <article class="reader" id="notes" tabindex="-1">
+        <a class="back" href="#feed">← Reading room</a>
+        <div class="meta">Technology <span>·</span> 1 min read</div>
+        <h1>A notebook for unfinished ideas</h1>
+        <div class="art art5" aria-hidden="true">
+          <i></i>
+          <b></b>
+          <em></em>
+        </div>
+        <p>My least useful programming note reads simply “fix search”. By the following morning I had forgotten both what was broken and which search box I meant. The next time I stopped midway through a problem, I left a more generous note.</p>
+        <h2>Describe the last thing you saw</h2>
+        <p>Write the action you took, what you expected and what actually happened. “Searching for tea with a space at the end hides the tea article” leaves a small experiment that someone else can repeat.</p>
+        <h2>Leave a first move</h2>
+        <p>End with one thing to try when you return. Mine was “compare the input before and after trimming spaces”. I could open the notebook, run the experiment and start thinking again. An unfinished idea is easier to pick up when it has an edge you can hold.</p>
+        <a href="#feed">← Back to reading room</a>
+      </article>
+    </main>
+    <footer>
+      <span>Minimal Content Reader</span>
+      <span>V. 0.0.1</span>
+    </footer>
+  </body>
+</html>
