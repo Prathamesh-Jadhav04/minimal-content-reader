@@ -70,6 +70,16 @@ button:disabled{opacity:.45}
 
 .read-toggle{margin:0 8px 8px 0}.controls,.tabs{min-width:0}
 #continue-link{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 18px;border-radius:14px;padding:12px 16px}#continue-link strong{font-size:16px}
+
+.appearance{margin-left:auto;margin-right:12px;font-size:13px}
+.appearance select{font:inherit;color:inherit;background:transparent;border:1px solid #999;border-radius:8px;padding:7px 4px}
+html[data-theme=dark]{color-scheme:dark;color:#f1f1ec;background:#171917}
+[data-theme=dark] :is(.card,.reader,.search,.back,.end,.save,.toolbar button,.tabs button){background:#252825;color:#eee;border-color:#595c57}
+[data-theme=dark] :is(.time,small,.version,.byline,footer){color:#bbbfb7}
+[data-theme=dark] :is(.picture,.reader .picture){background:#d5d7cf}
+[data-theme=dark] :is(.tabs button[aria-pressed=true],button.pressed){background:#eceee7;color:#222}
+[data-theme=dark] :is(header,footer){border-color:#494d46}
+@media(max-width:380px){.appearance{font-size:12px;margin-right:5px}.brand{font-size:15px}}
 </style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="drawing-attention" viewBox="0 0 300 180">
  <g transform="rotate(-9 150 110)">
@@ -88,7 +98,7 @@ button:disabled{opacity:.45}
 <symbol id="drawing-offline" viewBox="0 0 300 180"><g transform="rotate(-6 150 90)"><rect x="52" y="39" width="190" height="109" rx="16" fill="#303030"/><rect x="60" y="46" width="174" height="91" rx="10" fill="#fafafa"/><path d="M63 108l41-38 32 25 22-18 74 45M63 121l51-23 30 15 45-19 42 29M119 47v89m8-89v88M188 47v88m7-88v88"/><circle cx="160" cy="65" r="9"/><path d="M89 153h108m-89 7h49"/></g></symbol>
 <symbol id="drawing-walk" viewBox="0 0 300 180"><g transform="rotate(-8 150 90)"><path fill="#fff" d="M44 60l61-24 66 20 65-19 13 94-69 21-65-24-59 24z"/><path d="M105 36l10 92m56-72l9 96M60 84l32-11m-27 24l22-8m100 35l32-11" /><path d="M82 116q2-34 36-26t42-10 40-4" stroke-dasharray="4 6"/><path fill="#262626" d="M202 89s-21-23-19-36c2-22 35-23 38 0 1 13-19 36-19 36z"/><circle cx="202" cy="55" r="7" fill="#fff"/></g></symbol>
 <symbol id="drawing-handles" viewBox="0 0 300 180"><g transform="rotate(-9 150 90)"><rect x="119" y="27" width="60" height="127" rx="12" fill="#303030"/><rect x="115" y="23" width="60" height="127" rx="12" fill="white"/><circle cx="145" cy="61" r="16"/><path fill="#fff" d="M146 54l73 4q12 2 9 12-2 7-13 6l-72-7q-11-6 3-15z"/><path d="M154 60l62 5"/><circle cx="145" cy="114" r="9"/><path d="M145 111v9m-2-86h4m-4 104h4M90 59l11 3m-6-20l8 7m-12 26l11-3"/></g></symbol>
-<symbol id="drawing-notes" viewBox="0 0 300 180"><g transform="rotate(-12 150 90)"><path fill="#272727" d="M82 36h119v119H82z"/><path fill="#fff" d="M77 30h119v119H77z"/><path d="M98 31v117m12-92h64m-63 12h53m-52 12h58m-58 14h34"/><path d="M72 45h15m-15 18h15m-15 18h15m-15 18h15m-15 18h15m-15 18h15" stroke-width="5"/><path fill="#fff" d="M139 131l9-20 57-74 10 8-58 75z"/><path fill="#222" d="M139 131l5-10 5 4zM205 37l5-7 10 8-5 7z"/></g></symbol></defs></svg><header><a class="brand" href="#feed"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 5q5-1 9 3 4-4 9-3v13q-5-1-9 2-4-3-9-2zM12 8v12"/></svg></span>Minimal Reader</a><span class="version">V. 0.0.2</span></header><main><section id="feed"><h1>The reading room</h1><a id="continue-link" class="end" hidden><small>Continue reading</small><strong></strong></a><div class="controls"><label class="search"><span aria-hidden="true">⌕</span><input type="search" aria-label="Search essays" placeholder="Search essays"></label><nav class="tabs" aria-label="Browse essays"><button data-filter="All" aria-pressed="true">All</button><button data-filter="Everyday life" aria-pressed="false">Everyday life</button><button data-filter="Design" aria-pressed="false">Design</button><button data-filter="Technology" aria-pressed="false">Technology</button><button data-filter="Saved" aria-pressed="false">Saved</button><button data-filter="Unread" aria-pressed="false">Unread</button></nav></div><div class="cards"><div class="card" data-topic="Everyday life" data-id="attention"><a href="#attention"><div class="picture"><svg class="artwork" viewBox="0 0 300 180" aria-hidden="true"><use href="#drawing-attention"/></svg></div><div class="cardtext"><small>Everyday life</small><h2>The quiet art of paying attention</h2><span class="time">1 min read</span></div></a></div>
+<symbol id="drawing-notes" viewBox="0 0 300 180"><g transform="rotate(-12 150 90)"><path fill="#272727" d="M82 36h119v119H82z"/><path fill="#fff" d="M77 30h119v119H77z"/><path d="M98 31v117m12-92h64m-63 12h53m-52 12h58m-58 14h34"/><path d="M72 45h15m-15 18h15m-15 18h15m-15 18h15m-15 18h15m-15 18h15" stroke-width="5"/><path fill="#fff" d="M139 131l9-20 57-74 10 8-58 75z"/><path fill="#222" d="M139 131l5-10 5 4zM205 37l5-7 10 8-5 7z"/></g></symbol></defs></svg><header><a class="brand" href="#feed"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 5q5-1 9 3 4-4 9-3v13q-5-1-9 2-4-3-9-2zM12 8v12"/></svg></span>Minimal Reader</a><label class="appearance">Theme <select aria-label="Theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label><span class="version">V. 0.0.3</span></header><main><section id="feed"><h1>The reading room</h1><a id="continue-link" class="end" hidden><small>Continue reading</small><strong></strong></a><div class="controls"><label class="search"><span aria-hidden="true">⌕</span><input type="search" aria-label="Search essays" placeholder="Search essays"></label><nav class="tabs" aria-label="Browse essays"><button data-filter="All" aria-pressed="true">All</button><button data-filter="Everyday life" aria-pressed="false">Everyday life</button><button data-filter="Design" aria-pressed="false">Design</button><button data-filter="Technology" aria-pressed="false">Technology</button><button data-filter="Saved" aria-pressed="false">Saved</button><button data-filter="Unread" aria-pressed="false">Unread</button></nav></div><div class="cards"><div class="card" data-topic="Everyday life" data-id="attention"><a href="#attention"><div class="picture"><svg class="artwork" viewBox="0 0 300 180" aria-hidden="true"><use href="#drawing-attention"/></svg></div><div class="cardtext"><small>Everyday life</small><h2>The quiet art of paying attention</h2><span class="time">1 min read</span></div></a></div>
 <div class="card" data-topic="Design" data-id="margin"><a href="#margin"><div class="picture"><svg class="artwork" viewBox="0 0 300 180" aria-hidden="true"><use href="#drawing-margin"/></svg></div><div class="cardtext"><small>Design</small><h2>What a margin makes possible</h2><span class="time">1 min read</span></div></a></div>
 <div class="card" data-topic="Technology" data-id="offline"><a href="#offline"><div class="picture"><svg class="artwork" viewBox="0 0 300 180" aria-hidden="true"><use href="#drawing-offline"/></svg></div><div class="cardtext"><small>Technology</small><h2>The joy of software that works offline</h2><span class="time">1 min read</span></div></a></div>
 <div class="card" data-topic="Everyday life" data-id="walk"><a href="#walk"><div class="picture"><svg class="artwork" viewBox="0 0 300 180" aria-hidden="true"><use href="#drawing-walk"/></svg></div><div class="cardtext"><small>Everyday life</small><h2>Taking the long way home</h2><span class="time">1 min read</span></div></a></div>
@@ -123,7 +133,7 @@ button:disabled{opacity:.45}
 <h2>Describe the last thing you saw</h2>
 <p>Write the action you took, what you expected and what actually happened. “Searching for tea with a space at the end hides the tea article” leaves a small experiment that someone else can repeat.</p>
 <h2>Leave a first move</h2>
-<p>End with one thing to try when you return. Mine was “compare the input before and after trimming spaces”. I could open the notebook, run the experiment and start thinking again. An unfinished idea is easier to pick up when it has an edge you can hold.</p></div><a class="end" href="#feed">← Reading room</a></article></main><footer><span>Minimal Content Reader</span><span>V. 0.0.2</span></footer><script>
+<p>End with one thing to try when you return. Mine was “compare the input before and after trimming spaces”. I could open the notebook, run the experiment and start thinking again. An unfinished idea is easier to pick up when it has an edge you can hold.</p></div><a class="end" href="#feed">← Reading room</a></article></main><footer><span>Minimal Content Reader</span><span>V. 0.0.3</span></footer><script>
 const feed = document.getElementById('feed');
 document.body.classList.add('interactive');
 history.scrollRestoration = 'manual';
@@ -341,4 +351,19 @@ function refreshContinue() {
   continueLink.querySelector('strong').textContent = document.getElementById(id).querySelector('h1').textContent;
 }
 refreshContinue();
+
+const theme = document.querySelector('.appearance select');
+const deviceTheme = matchMedia('(prefers-color-scheme: dark)');
+const preference = loadValue('theme', 'system');
+theme.value = ['light', 'dark', 'system'].includes(preference) ? preference : 'system';
+function applyTheme() {
+  document.documentElement.dataset.theme = theme.value === 'system'
+    ? (deviceTheme.matches ? 'dark' : 'light') : theme.value;
+}
+theme.addEventListener('change', () => {
+  storeValue('theme', theme.value);
+  applyTheme();
+});
+deviceTheme.addEventListener('change', applyTheme);
+applyTheme();
 </script></body></html>
