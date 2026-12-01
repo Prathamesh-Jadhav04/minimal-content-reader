@@ -129,6 +129,7 @@ history.scrollRestoration = 'manual';
 function showPage() {
   const current = document.getElementById(location.hash.slice(1));
   const reading = current?.classList.contains('reader') || false;
+  activeReader = null;
   feed.hidden = reading;
   for (const article of document.querySelectorAll('.reader')) {
     article.classList.toggle('active', reading && article === current);
@@ -136,7 +137,7 @@ function showPage() {
   if (reading) {
     document.title = current.querySelector('h1').textContent + ' · Minimal Reader';
     current.focus({preventScroll: true});
-    window.scrollTo(0, 0);
+    resumePosition(current);
     return;
   }
   document.title = 'Minimal Content Reader';
@@ -149,6 +150,7 @@ function showPage() {
 document.addEventListener('click', event => {
   const link = event.target.closest('a[href^="#"]');
   if (!link || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  rememberPosition();
   event.preventDefault();
   if (link.hash === '#feed') {
     if (history.state?.fromFeed) {
@@ -260,4 +262,35 @@ for (const toolbar of document.querySelectorAll('.toolbar')) {
   }
 }
 applySize();
+// Store the nearest text block and how far through it the reading line sits.
+let activeReader = null;
+const readingLine = 64;
+function rememberPosition() {
+  if (!activeReader) return;
+  const blocks = [...activeReader.querySelector('.prose').children];
+  let block = -1;
+  let fraction = 0;
+  blocks.forEach((node, index) => {
+    const box = node.getBoundingClientRect();
+    if (box.top <= readingLine) {
+      block = index;
+      fraction = Math.min(1, (readingLine - box.top) / Math.max(1, box.height));
+    }
+  });
+  storeValue('position:' + activeReader.id, {block, fraction, offset: window.scrollY});
+}
+function resumePosition(article) {
+  activeReader = article;
+  const position = loadValue('position:' + article.id, {});
+  const element = article.querySelector('.prose').children[position.block];
+  const y = element && Number.isFinite(position.fraction)
+    ? window.scrollY + element.getBoundingClientRect().top + position.fraction * element.offsetHeight - readingLine
+    : Number(position.offset) || 0;
+  window.scrollTo(0, y);
+}
+window.addEventListener('scroll', rememberPosition, {passive: true});
+window.addEventListener('pagehide', rememberPosition);
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) rememberPosition();
+});
 </script></body></html>
