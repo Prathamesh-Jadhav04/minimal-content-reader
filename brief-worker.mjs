@@ -36,6 +36,26 @@ export function parseFeed(xml, source, now) {
   }
   return records.sort((a,b)=>b.published.localeCompare(a.published)).slice(0,section === 'Anime' ? 20 : 5);
 }
+function storyKey(story) {
+  const link = new URL(story.url);
+  link.hash = '';
+  for (const name of [...link.searchParams.keys()]) {
+    if (/^(utm_|at_medium$|at_campaign$)/i.test(name)) link.searchParams.delete(name);
+  }
+  return link.href;
+}
+function mergeStories(items) {
+  const grouped = new Map();
+  for (const item of items) {
+    const key = storyKey(item);
+    const previous = grouped.get(key);
+    const tags = Array.isArray(item.sections) ? item.sections.filter(tag => typeof tag === 'string') : [];
+    const sections = [...new Set([...(previous?.sections || []), item.section, ...tags])];
+    const latest = previous && Date.parse(previous.published) >= Date.parse(item.published) ? previous : item;
+    grouped.set(key,{...latest,sections});
+  }
+  return [...grouped.values()];
+}
 async function update(bucket, prior) {
   const now = Date.now();
   const batches = await Promise.all(feeds.map(async source => {
@@ -47,12 +67,9 @@ async function update(bucket, prior) {
   }));
   const fresh = batches.flat();
   if (!fresh.length) return null;
-  const byUrl = new Map();
-  for (const item of [...(prior?.stories || []), ...fresh]) {
-    if (Date.parse(item.published) >= now-7*86400000) byUrl.set(item.url,item);
-  }
-  const stories = [...byUrl.values()].sort((a,b)=>b.published.localeCompare(a.published)).slice(0,100);
-  const snapshot = {schema:2,edition:isoDay(now),updated:new Date(now).toISOString(),stories};
+  const recent = [...fresh,...(prior?.stories || [])].filter(item => Date.parse(item.published) >= now-7*86400000);
+  const stories = mergeStories(recent).sort((a,b)=>b.published.localeCompare(a.published)).slice(0,100);
+  const snapshot = {schema:3,edition:isoDay(now),updated:new Date(now).toISOString(),stories};
   await bucket.put(storageKey,JSON.stringify(snapshot));
   return snapshot;
 }
@@ -66,7 +83,7 @@ export default {async fetch(request,env) {
   const saved = await env.BUCKET.get(storageKey);
   let brief = saved ? await saved.json() : null;
   const now = Date.now();
-  const due = !brief || brief.schema !== 2 || (brief.edition !== isoDay(now) && new Date(now+19800000).getUTCHours()>=7);
+  const due = !brief || brief.schema !== 3 || (brief.edition !== isoDay(now) && new Date(now+19800000).getUTCHours()>=7);
   if (refresh || due) {
     const replacement = await update(env.BUCKET,brief);
     if (!replacement && refresh) return Response.json({error:'No usable publisher updates'}, {...opts,status:503});
