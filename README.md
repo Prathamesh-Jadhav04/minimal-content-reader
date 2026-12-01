@@ -1,6 +1,8 @@
 # Minimal Content Reader
 
-V. 0.0.10 is a mobile-first collection of short original essays on design, technology, and everyday life. Open `index.html` in any modern browser. All articles and artwork are included and work offline.
+V. 0.0.11 is a mobile-first collection of short original essays on design, technology, and everyday life. The first visit to the hosted reader requires internet. After the service worker finishes setup, essays, artwork, styles and the last successfully downloaded news brief open offline in the same browser. Publisher links and new headlines require internet. Clearing site data removes the offline copy.
+
+Open the HTTPS site in a supported browser and choose **Install app** or **Add to Home Screen** from the browser menu. On iOS use Safari’s Share menu. A local copy of `index.html` also opens the bundled essays and inline styles directly.
 
 The hosted edition reads publisher RSS feeds and stores editions in the BUCKET binding. Run `node build-site.mjs` to bundle the HTML and Worker. GET /api/brief returns the latest edition. The private site's scheduled task posts to /api/brief/refresh at 07:00 Asia/Kolkata and checks the stored edition. If sources fail, the previous edition is retained. Publication dates are compared in India Standard Time.
 The Anime desk supports direct topic links, dated publisher stories, bookmarks and search. The monochrome edition defaults to dark for new readers. The slash key focuses search. Motion respects the device preference.

@@ -75,6 +75,11 @@ async function update(bucket, prior) {
 }
 export default {async fetch(request,env) {
   const path = new URL(request.url).pathname;
+  const asset = PWA_ASSETS[path];
+  if (asset) {
+    const bytes = Uint8Array.from(atob(asset.data), char => char.charCodeAt(0));
+    return new Response(bytes,{headers:{'content-type':asset.type,'cache-control':'no-cache'}});
+  }
   if (path === '/' || path === '/index.html') return new Response(READER_HTML,{headers:{'content-type':'text/html; charset=utf-8'}});
   if (path !== '/api/brief' && path !== '/api/brief/refresh') return new Response('Not found',{status:404});
   const refresh = path.endsWith('/refresh');
