@@ -81,6 +81,7 @@ html[data-theme=dark]{color-scheme:dark;color:#f1f1ec;background:#171917}
 [data-theme=dark] :is(header,footer){border-color:#494d46}
 @media(max-width:380px){.appearance{font-size:12px;margin-right:5px}.brand{font-size:15px}}
 .appearance{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:space-around;width:64px;height:34px;padding:2px;background:#dedfd9;border:1px solid #92958a;border-radius:20px;color:#242622}.appearance span{width:28px;font-size:18px;line-height:1}.appearance:before{content:'';position:absolute;z-index:-1;left:3px;top:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003}.appearance[aria-checked=true]{background:#434741;color:#f4f5ec}.appearance[aria-checked=true]:before{left:auto;right:3px;background:#252823}
+.passage{margin-bottom:1.3em}.passage p{margin-bottom:.2em}.passage.marked p{background:#fbebac;border-radius:5px;color:#292615}.passage-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.note-control{background:transparent;border:0;border-radius:5px;padding:6px 8px;text-decoration:underline;text-underline-offset:3px;font-size:13px}.note-editor{display:block;width:100%;margin:.5em 0;padding:.6em;border-radius:8px;color:inherit;background:transparent;border:1px solid #92958a;font:inherit;font-size:16px}.passage:focus{outline:2px solid #848b75;outline-offset:3px}[data-theme=dark] .marked p{background:#504a2d;color:#fff4cb}
 </style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="drawing-attention" viewBox="0 0 300 180">
  <g transform="rotate(-9 150 110)">
@@ -369,4 +370,68 @@ theme.addEventListener('click', () => {
 });
 deviceTheme.addEventListener('change', applyTheme);
 applyTheme();
+
+const annotations = new Map();
+const passages = new Map();
+const storedNotes = loadValue('highlights', {});
+function saveNotes() {
+  storeValue('highlights', Object.fromEntries(annotations));
+}
+for (const article of document.querySelectorAll('.reader')) {
+  article.querySelectorAll('.prose p').forEach((paragraph, index) => {
+    const key = article.id + ':' + index;
+    const wrapper = document.createElement('div');
+    wrapper.className = 'passage';
+    wrapper.tabIndex = -1;
+    paragraph.replaceWith(wrapper);
+    wrapper.append(paragraph);
+    const tools = document.createElement('div');
+    tools.className = 'passage-tools';
+    const mark = document.createElement('button');
+    mark.className = 'note-control';
+    const edit = document.createElement('button');
+    edit.className = 'note-control';
+    const note = document.createElement('textarea');
+    note.className = 'note-editor';
+    note.placeholder = 'Write a short note…';
+    note.setAttribute('aria-label', 'Paragraph note');
+    note.maxLength = 1000;
+    note.hidden = true;
+    passages.set(key, {article, paragraph, wrapper});
+    if (typeof storedNotes?.[key] === 'string') annotations.set(key, storedNotes[key]);
+    note.value = annotations.get(key) || '';
+    function refresh() {
+      const marked = annotations.has(key);
+      wrapper.classList.toggle('marked', marked);
+      mark.textContent = marked ? 'Remove highlight' : 'Highlight';
+      mark.setAttribute('aria-pressed', marked);
+      edit.hidden = !marked;
+      edit.textContent = note.hidden ? (note.value ? 'Edit note' : 'Add note') : 'Done';
+      edit.setAttribute('aria-expanded', !note.hidden);
+    }
+    mark.onclick = () => {
+      if (annotations.has(key)) {
+        if (note.value && !confirm('Remove this highlight and its note?')) return;
+        annotations.delete(key);
+        note.value = '';
+        note.hidden = true;
+      } else annotations.set(key, '');
+      saveNotes();
+      refresh();
+    };
+    edit.onclick = () => {
+      note.hidden = !note.hidden;
+      refresh();
+      if (!note.hidden) note.focus();
+    };
+    note.oninput = () => {
+      annotations.set(key, note.value);
+      saveNotes();
+    };
+    tools.append(mark, edit);
+    wrapper.append(tools, note);
+    refresh();
+  });
+}
+
 </script></body></html>
