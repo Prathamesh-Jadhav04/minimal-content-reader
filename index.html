@@ -236,4 +236,28 @@ for (const card of feed.querySelectorAll('.card')) {
   document.getElementById(id).querySelector('.toolbar').append(bookmarkButton(id));
 }
 refreshBookmarks();
+const textSizes = [16, 19, 22, 25, 28];
+let sizeIndex = loadValue('textSize', 1);
+if (!Number.isInteger(sizeIndex) || !textSizes[sizeIndex]) sizeIndex = 1;
+function applySize() {
+  document.documentElement.style.setProperty('--read-size', textSizes[sizeIndex] + 'px');
+  for (const button of document.querySelectorAll('[data-size]')) {
+    button.disabled = !textSizes[sizeIndex + Number(button.dataset.size)];
+  }
+}
+for (const toolbar of document.querySelectorAll('.toolbar')) {
+  for (const step of [-1, 1]) {
+    const button = document.createElement('button');
+    button.textContent = step < 0 ? 'A−' : 'A+';
+    button.setAttribute('aria-label', step < 0 ? 'Decrease text size' : 'Increase text size');
+    button.dataset.size = step;
+    button.addEventListener('click', () => {
+      sizeIndex += step;
+      applySize();
+      storeValue('textSize', sizeIndex);
+    });
+    toolbar.insertBefore(button, toolbar.querySelector('.save'));
+  }
+}
+applySize();
 </script></body></html>
