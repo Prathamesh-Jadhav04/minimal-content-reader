@@ -2,6 +2,7 @@
 const feeds = [
   ['News', 'BBC News', 'https://feeds.bbci.co.uk/news/world/rss.xml', 'bbc.com', 'bbc.co.uk'],
   ['News', 'The Times of India', 'https://timesofindia.indiatimes.com/rssfeeds/-2128936835.cms', 'timesofindia.indiatimes.com'],
+  ['Anime', 'Anime Corner', 'https://animecorner.me/category/teal/anime-news/feed/', 'animecorner.me'],
   ['Sports', 'BBC Sport', 'https://feeds.bbci.co.uk/sport/rss.xml', 'bbc.com', 'bbc.co.uk'],
   ['Gaming', 'The Guardian', 'https://www.theguardian.com/games/rss', 'theguardian.com'],
   ['Science & Tech', 'BBC Science', 'https://feeds.bbci.co.uk/news/science_and_environment/rss.xml', 'bbc.com', 'bbc.co.uk'],
@@ -33,7 +34,7 @@ export function parseFeed(xml, source, now) {
       records.push({section,publisher,title,url:link.href,published:new Date(time).toISOString(),summary:words.join(' ').replace(/\s*(Continue reading\.\.\.)$/,'')});
     } catch { continue; }
   }
-  return records.sort((a,b)=>b.published.localeCompare(a.published)).slice(0,5);
+  return records.sort((a,b)=>b.published.localeCompare(a.published)).slice(0,section === 'Anime' ? 20 : 5);
 }
 async function update(bucket, prior) {
   const now = Date.now();
@@ -51,7 +52,7 @@ async function update(bucket, prior) {
     if (Date.parse(item.published) >= now-7*86400000) byUrl.set(item.url,item);
   }
   const stories = [...byUrl.values()].sort((a,b)=>b.published.localeCompare(a.published)).slice(0,100);
-  const snapshot = {edition:isoDay(now),updated:new Date(now).toISOString(),stories};
+  const snapshot = {schema:2,edition:isoDay(now),updated:new Date(now).toISOString(),stories};
   await bucket.put(storageKey,JSON.stringify(snapshot));
   return snapshot;
 }
@@ -65,7 +66,7 @@ export default {async fetch(request,env) {
   const saved = await env.BUCKET.get(storageKey);
   let brief = saved ? await saved.json() : null;
   const now = Date.now();
-  const due = !brief || (brief.edition !== isoDay(now) && new Date(now+19800000).getUTCHours()>=7);
+  const due = !brief || brief.schema !== 2 || (brief.edition !== isoDay(now) && new Date(now+19800000).getUTCHours()>=7);
   if (refresh || due) {
     const replacement = await update(env.BUCKET,brief);
     if (!replacement && refresh) return Response.json({error:'No usable publisher updates'}, {...opts,status:503});
