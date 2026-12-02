@@ -1,6 +1,6 @@
 # Minimal Content Reader
 
-V. 0.0.18 is a mobile-first collection of short original essays on design, technology, and everyday life. The first visit to the hosted reader requires internet. After the service worker finishes setup, essays, artwork, styles and the last successfully downloaded news brief open offline in the same browser. Publisher links and new headlines require internet. Clearing site data removes the offline copy.
+V. 0.0.19 is a mobile-first collection of short original essays on design, technology, and everyday life. The first visit to the hosted reader requires internet. After the service worker finishes setup, essays, artwork, styles and the last successfully downloaded news brief open offline in the same browser. Publisher links and new headlines require internet. Clearing site data removes the offline copy.
 
 Open the HTTPS site in a supported browser and choose **Install app** or **Add to Home Screen** from the browser menu. On iOS use Safari’s Share menu. A local copy of `index.html` also opens the bundled essays and inline styles directly.
 
