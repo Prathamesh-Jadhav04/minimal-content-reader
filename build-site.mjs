@@ -1,8 +1,11 @@
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 
-const html = readFileSync('index.html','utf8');
+import {buildEssays} from './essay-build.mjs';
+
+const html = buildEssays();
 const worker = readFileSync('brief-worker.mjs','utf8');
 const assetTypes = {
+  'feed.xml':'application/atom+xml; charset=utf-8',
   'sw.js':'application/javascript',
   'manifest.json':'application/manifest+json',
   'icon-192.png':'image/png',
