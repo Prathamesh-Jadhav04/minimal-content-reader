@@ -1,6 +1,6 @@
 # Minimal Content Reader
 
-V. 0.0.12 is a mobile-first collection of short original essays on design, technology, and everyday life. The first visit to the hosted reader requires internet. After the service worker finishes setup, essays, artwork, styles and the last successfully downloaded news brief open offline in the same browser. Publisher links and new headlines require internet. Clearing site data removes the offline copy.
+V. 0.0.13 is a mobile-first collection of short original essays on design, technology, and everyday life. The first visit to the hosted reader requires internet. After the service worker finishes setup, essays, artwork, styles and the last successfully downloaded news brief open offline in the same browser. Publisher links and new headlines require internet. Clearing site data removes the offline copy.
 
 Open the HTTPS site in a supported browser and choose **Install app** or **Add to Home Screen** from the browser menu. On iOS use Safari’s Share menu. A local copy of `index.html` also opens the bundled essays and inline styles directly.
 
@@ -10,3 +10,4 @@ Use the header controls for Light, Dark, or Sepia. Open Aa on an essay to change
 Today’s Brief groups topic tags by story URL and supports source filters. Mark all as read applies to visible news cards, including expanded earlier headlines. Unread and backup include news read status.
 Essays support Listen, Pause and Resume when browser speech synthesis is available. Share sends an essay permalink or original publisher URL, with copy-link fallback. Press j/k to navigate visible stories, b to bookmark, t to cycle themes and / to search.
 Open Settings to show or hide sections and mute individual publishers. Preferences apply to the feed, news search and Unread, persist on this device, and travel with backups. Saved items remain accessible. India news includes The Hindu, NDTV and The Indian Express. Ars Technica adds science and technology coverage.
+Saved → News or Essays → Organize assigns one folder and comma-separated tags. Folder and tag filters work together. My highlights searches essay titles, quotes and notes. Export all as Markdown downloads all highlights grouped by essay. JSON backup includes bookmark organization and still accepts earlier backups.
