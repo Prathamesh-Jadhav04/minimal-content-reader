@@ -2,8 +2,8 @@ import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 
 import {buildEssays} from './essay-build.mjs';
 
-const html = buildEssays();
-const worker = readFileSync('brief-worker.mjs','utf8');
+const {html,essayText} = buildEssays();
+const worker = readFileSync('reader-ai.mjs','utf8') + '\n' + readFileSync('brief-worker.mjs','utf8').replace("import {assist, topicsFor} from './reader-ai.mjs';", '');
 const assetTypes = {
   'feed.xml':'application/atom+xml; charset=utf-8',
   'sw.js':'application/javascript',
@@ -17,4 +17,4 @@ const assets = Object.fromEntries(Object.entries(assetTypes).map(([file,type]) =
 ]));
 mkdirSync('dist/server',{recursive:true});
 writeFileSync('dist/server/index.js',
-  'const READER_HTML = '+JSON.stringify(html)+';\nconst PWA_ASSETS = '+JSON.stringify(assets)+';\n'+worker);
+  'const ESSAY_TEXT = '+JSON.stringify(essayText)+';\nconst READER_HTML = '+JSON.stringify(html)+';\nconst PWA_ASSETS = '+JSON.stringify(assets)+';\n'+worker);

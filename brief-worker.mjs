@@ -89,7 +89,7 @@ async function update(bucket, prior) {
   }
   const recent = [...fresh,...(prior?.stories || [])].filter(item => Date.parse(item.published) >= now-7*86400000);
   const stories = mergeStories(recent).sort((a,b)=>b.published.localeCompare(a.published)).slice(0,100);
-  const snapshot = {schema:4,edition:isoDay(now),updated:new Date(now).toISOString(),stories,health};
+  const snapshot = {schema:4,edition:isoDay(now),updated:new Date(now).toISOString(),stories:stories.map(item=>({...item,tags:topicsFor(item)})),health};
   await bucket.put(storageKey,JSON.stringify(snapshot));
   return {snapshot,refreshed:true};
 }
@@ -134,6 +134,7 @@ async function briefResponse(request, brief) {
 }
 export default {async fetch(request,env) {
   const path = new URL(request.url).pathname;
+  if (path === '/api/ai') return assist(request,env,storageKey);
   const asset = PWA_ASSETS[path];
   if (asset) {
     const bytes = Uint8Array.from(atob(asset.data), char => char.charCodeAt(0));
@@ -149,6 +150,7 @@ export default {async fetch(request,env) {
   }
   const saved = await env.BUCKET.get(storageKey);
   let brief = saved ? await saved.json() : null;
+  if (brief?.stories) brief.stories = brief.stories.map(item=>({...item,tags:topicsFor(item)}));
   const now = Date.now();
   if (path === '/api/health') {
     const health = brief?.health;

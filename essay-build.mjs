@@ -24,7 +24,7 @@ function readEssay(file) {
     const tag = heading ? 'h2' : 'p';
     return '<'+tag+'>'+escape(text)+'</'+tag+'>';
   }).join('\n');
-  return {...meta,id,updated,prose,minutes:Math.max(1,Math.ceil(words/200)),order:Number(meta.order || 0)};
+  return {...meta,id,updated,prose,text:blocks.map(block => block.replace(/^##\s+/,'').replace(/\s+/g,' ').trim()).join(' '),minutes:Math.max(1,Math.ceil(words/200)),order:Number(meta.order || 0)};
 }
 export function buildEssays() {
   const essays = readdirSync('content').filter(name=>name.endsWith('.md')).map(readEssay)
@@ -46,5 +46,5 @@ export function buildEssays() {
   const html = readFileSync('reader.template.html','utf8').replace('<!-- ESSAY_CARDS -->',()=>cards.join('\n')).replace('<!-- ESSAY_ARTICLES -->',()=>articles.join('\n'));
   writeFileSync('feed.xml',feed);
   writeFileSync('index.html',html);
-  return html;
+  return {html,essayText:Object.fromEntries(essays.map(e=>[e.id,e.text]))};
 }
