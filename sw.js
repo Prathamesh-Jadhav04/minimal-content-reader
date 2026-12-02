@@ -1,6 +1,6 @@
-const shellName = 'minimal-reader-shell-v0.0.15';
+const shellName = 'minimal-reader-shell-v0.0.16';
 const briefName = 'minimal-reader-brief-v1';
-const assets = ['/manifest.json','/icon-192.png','/icon-512.png'];
+const assets = ['/manifest.json','/icon-192.png','/icon-512.png','/icon-maskable.png'];
 const briefPath = '/api/brief';
 
 async function getBrief(request) {
@@ -30,8 +30,10 @@ self.addEventListener('install', event => {
     await cache.addAll(assets);
     await cache.put('/',page);
     await getBrief(new Request(new URL(briefPath,self.location.origin)));
-    await self.skipWaiting();
   })());
+});
+self.addEventListener('message', event => {
+  if (event.data === 'ACTIVATE_UPDATE') event.waitUntil(self.skipWaiting());
 });
 self.addEventListener('activate',event => {
   event.waitUntil((async () => {

@@ -6,7 +6,8 @@ const assetTypes = {
   'sw.js':'application/javascript',
   'manifest.json':'application/manifest+json',
   'icon-192.png':'image/png',
-  'icon-512.png':'image/png'
+  'icon-512.png':'image/png',
+  'icon-maskable.png':'image/png'
 };
 const assets = Object.fromEntries(Object.entries(assetTypes).map(([file,type]) => [
   '/'+file, {type, data:readFileSync(file).toString('base64')}
