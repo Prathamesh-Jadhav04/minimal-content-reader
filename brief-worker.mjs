@@ -77,6 +77,45 @@ async function update(bucket, prior) {
   await bucket.put(storageKey,JSON.stringify(snapshot));
   return snapshot;
 }
+const cooldownMs = 10 * 60 * 1000;
+const cooldownKey = 'brief-refresh-start.json';
+
+async function claimRefresh(bucket, now, lastUpdated) {
+  const marker = await bucket.get(cooldownKey);
+  const started = marker ? Number(await marker.text()) : 0;
+  const remaining = Math.max(started, Date.parse(lastUpdated) || 0) + cooldownMs - now;
+  if (remaining > 0) return Math.ceil(remaining / 1000);
+
+  const onlyIf = new Headers(marker ? {'If-Match':marker.httpEtag} : {'If-None-Match':'*'});
+  const claimed = await bucket.put(cooldownKey,String(now),{onlyIf});
+  return claimed ? 0 : cooldownMs / 1000;
+}
+
+async function digest(text) {
+  return new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text)));
+}
+
+async function authorized(request, token) {
+  const supplied = request.headers.get('X-Refresh-Token');
+  if (!supplied || !token) return false;
+  const [a,b] = await Promise.all([digest(supplied),digest(token)]);
+  let difference = 0;
+  for (let i = 0; i < a.length; i++) difference |= a[i] ^ b[i];
+  return difference === 0;
+}
+
+async function briefResponse(request, brief) {
+  const body = JSON.stringify(brief || {stories:[],updated:null});
+  const hash = await digest(body);
+  const etag = '"' + Array.from(hash,byte => byte.toString(16).padStart(2,'0')).join('') + '"';
+  const headers = {'cache-control':'no-cache',etag};
+  const condition = request.headers.get('If-None-Match') || '';
+  const tags = condition.match(/(?:W\/)?"[^"]*"/g) || [];
+  if (condition.trim() === '*' || tags.some(tag => tag.replace(/^W\//,'') === etag)) {
+    return new Response(null,{status:304,headers});
+  }
+  return new Response(body,{headers:{...headers,'content-type':'application/json'}});
+}
 export default {async fetch(request,env) {
   const path = new URL(request.url).pathname;
   const asset = PWA_ASSETS[path];
@@ -89,14 +128,24 @@ export default {async fetch(request,env) {
   const refresh = path.endsWith('/refresh');
   if (request.method !== (refresh?'POST':'GET')) return new Response('Method not allowed',{status:405});
   const opts = {headers:{'cache-control':'no-store'}};
+  if (refresh && !await authorized(request,env.REFRESH_TOKEN)) {
+    return Response.json({error:'Unauthorized'},{...opts,status:401});
+  }
   const saved = await env.BUCKET.get(storageKey);
   let brief = saved ? await saved.json() : null;
   const now = Date.now();
   const due = !brief || brief.schema !== 4 || (brief.edition !== isoDay(now) && new Date(now+19800000).getUTCHours()>=7);
   if (refresh || due) {
+    const wait = await claimRefresh(env.BUCKET,now,brief?.updated);
+    if (wait) {
+      if (!refresh) return briefResponse(request,brief);
+      return Response.json({error:'Refresh cooldown active'},{
+        status:429,headers:{...opts.headers,'retry-after':String(wait)}
+      });
+    }
     const replacement = await update(env.BUCKET,brief);
     if (!replacement && refresh) return Response.json({error:'No usable publisher updates'}, {...opts,status:503});
     brief = replacement || brief;
   }
-  return Response.json(brief || {stories:[],updated:null},opts);
+  return refresh ? Response.json(brief,opts) : briefResponse(request,brief);
 }};
