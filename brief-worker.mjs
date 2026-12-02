@@ -63,19 +63,35 @@ function mergeStories(items) {
 async function update(bucket, prior) {
   const now = Date.now();
   const batches = await Promise.all(feeds.map(async source => {
+    const started = Date.now();
+    let items = [];
+    let status = 'fail';
     try {
       const reply = await fetch(source[2],{signal:AbortSignal.timeout(9000)});
-      if (!reply.ok) return [];
-      return parseFeed(await reply.text(),source,now);
-    } catch { return []; }
+      if (reply.ok) {
+        const xml = await reply.text();
+        if (/<(?:rss|rdf:RDF)\b/i.test(xml) && /<channel\b/i.test(xml)) {
+          items = parseFeed(xml,source,now);
+          status = 'ok';
+        }
+      }
+    } catch { /* Report this feed and finish checking the others. */ }
+    const finished = Date.now();
+    return {items,health:{publisher:source[1],section:source[0],status,count:items.length,
+      checkedAt:new Date(finished).toISOString(),durationMs:finished-started}};
   }));
-  const fresh = batches.flat();
-  if (!fresh.length) return null;
+  const fresh = batches.flatMap(batch => batch.items);
+  const health = {checkedAt:new Date(Date.now()).toISOString(),feeds:batches.map(batch => batch.health)};
+  if (!fresh.length) {
+    const snapshot = {...(prior || {schema:4,edition:null,updated:null,stories:[]}),health};
+    await bucket.put(storageKey,JSON.stringify(snapshot));
+    return {snapshot,refreshed:false};
+  }
   const recent = [...fresh,...(prior?.stories || [])].filter(item => Date.parse(item.published) >= now-7*86400000);
   const stories = mergeStories(recent).sort((a,b)=>b.published.localeCompare(a.published)).slice(0,100);
-  const snapshot = {schema:4,edition:isoDay(now),updated:new Date(now).toISOString(),stories};
+  const snapshot = {schema:4,edition:isoDay(now),updated:new Date(now).toISOString(),stories,health};
   await bucket.put(storageKey,JSON.stringify(snapshot));
-  return snapshot;
+  return {snapshot,refreshed:true};
 }
 const cooldownMs = 10 * 60 * 1000;
 const cooldownKey = 'brief-refresh-start.json';
@@ -124,7 +140,7 @@ export default {async fetch(request,env) {
     return new Response(bytes,{headers:{'content-type':asset.type,'cache-control':'no-cache'}});
   }
   if (path === '/' || path === '/index.html') return new Response(READER_HTML,{headers:{'content-type':'text/html; charset=utf-8'}});
-  if (path !== '/api/brief' && path !== '/api/brief/refresh') return new Response('Not found',{status:404});
+  if (path !== '/api/brief' && path !== '/api/brief/refresh' && path !== '/api/health') return new Response('Not found',{status:404});
   const refresh = path.endsWith('/refresh');
   if (request.method !== (refresh?'POST':'GET')) return new Response('Method not allowed',{status:405});
   const opts = {headers:{'cache-control':'no-store'}};
@@ -134,7 +150,17 @@ export default {async fetch(request,env) {
   const saved = await env.BUCKET.get(storageKey);
   let brief = saved ? await saved.json() : null;
   const now = Date.now();
-  const due = !brief || brief.schema !== 4 || (brief.edition !== isoDay(now) && new Date(now+19800000).getUTCHours()>=7);
+  if (path === '/api/health') {
+    const health = brief?.health;
+    const results = health?.feeds || [];
+    const usable = results.some(feed => feed.count > 0);
+    const stale = !brief?.updated || now - Date.parse(brief.updated) >= 86400000;
+    const status = !health ? 'unknown' : !usable ? 'unavailable'
+      : stale || results.some(feed => feed.status === 'fail') ? 'degraded' : 'ok';
+    return Response.json({status,updated:brief?.updated || null,stale,checkedAt:health?.checkedAt || null,feeds:results},
+      {...opts,status:usable ? 200 : 503});
+  }
+  const due = !brief?.updated || brief.schema !== 4 || (brief.edition !== isoDay(now) && new Date(now+19800000).getUTCHours()>=7);
   if (refresh || due) {
     const wait = await claimRefresh(env.BUCKET,now,brief?.updated);
     if (wait) {
@@ -143,9 +169,9 @@ export default {async fetch(request,env) {
         status:429,headers:{...opts.headers,'retry-after':String(wait)}
       });
     }
-    const replacement = await update(env.BUCKET,brief);
-    if (!replacement && refresh) return Response.json({error:'No usable publisher updates'}, {...opts,status:503});
-    brief = replacement || brief;
+    const {snapshot,refreshed} = await update(env.BUCKET,brief);
+    if (!refreshed && refresh) return Response.json({error:'No usable publisher updates'}, {...opts,status:503});
+    brief = snapshot;
   }
   return refresh ? Response.json(brief,opts) : briefResponse(request,brief);
 }};

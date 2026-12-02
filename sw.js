@@ -1,4 +1,4 @@
-const shellName = 'minimal-reader-shell-v0.0.14';
+const shellName = 'minimal-reader-shell-v0.0.15';
 const briefName = 'minimal-reader-brief-v1';
 const assets = ['/manifest.json','/icon-192.png','/icon-512.png'];
 const briefPath = '/api/brief';
