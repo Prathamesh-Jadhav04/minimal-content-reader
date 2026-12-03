@@ -1,185 +1,9 @@
-<!doctype html>
-<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="application-name" content="Minimal Content Reader"><meta name="theme-color" content="#101010"><link rel="alternate" type="application/atom+xml" title="Minimal Reader essays" href="/feed.xml"><link rel="manifest" href="/manifest.json"><link rel="icon" href="/icon-192.png"><link rel="apple-touch-icon" href="/icon-192.png"><title>Minimal Content Reader</title><style>
-.flex{display:flex}.flex-col{flex-direction:column}.items-center{align-items:center}.justify-between{justify-content:space-between}.fixed{position:fixed}.rounded-lg{border-radius:.5rem}.px-4{padding-inline:1rem}.py-2{padding-block:.5rem}
-*{box-sizing:border-box}
-html{background:#f6f6f3;color:#20211f}
-body{margin:0;font:16px/1.5 Inter,"Helvetica Neue",Arial,sans-serif}
-header,main,footer{width:min(1040px,100% - 40px);margin:auto}
-header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #deded9;height:70px}
-.brand{font-size:17px;letter-spacing:-.055em;font-weight:750}
-.brand span{display:inline-grid;place-items:center;background:#222;color:white;border-radius:9px;margin-right:8px;width:32px;height:32px}
-.brand svg{width:20px}
-a{color:inherit;text-decoration:none}
-button,input{font:inherit;color:inherit}
-button{cursor:pointer}
-.version,.byline,.time,small,footer{font-size:13px;color:#63645f}
-h1,h2,p{margin:0}
-h1,h2{line-height:1.08;letter-spacing:-.055em}
-h1{font-size:clamp(35px,5vw,58px);margin:34px 0 22px}
-.controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:0 0 24px}
-.search{background:white;display:flex;align-items:center;padding:0 15px;gap:10px;border:1px solid #dfdfda;border-radius:30px}
-.search input{background:none;border:0;width:180px;height:44px;max-width:100%}
-.tabs{display:flex;gap:4px;overflow:auto}
-.tabs button,.toolbar button,.back,.save,.end{border:1px solid #dddeda;background:white;border-radius:30px;min-height:40px;padding:8px 15px;font-size:14px}
-.tabs button[aria-pressed=true],button.pressed{background:#222;color:white;border-color:#222}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.card{background:white;border:1px solid #e5e5e0;border-radius:22px;position:relative;box-shadow:0 8px 16px -12px #3335;overflow:hidden}
-.card a{display:block;padding:10px;text-align:center;height:100%}
-.picture{display:grid;place-items:center;background:#f2f2ef;border-radius:14px;overflow:hidden}
-.artwork{width:100%;height:185px;fill:none;stroke:#262624;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
-.cardtext{padding:17px 12px 20px}
-.card h2{font-size:27px;margin:9px auto 14px;max-width:18ch}
-.card:hover{border-color:#aaa}
-.reader{max-width:660px;margin:25px auto;background:white;border-radius:22px;padding:clamp(20px,4vw,44px);display:none}
-.reader h1{margin:24px 0 12px}
-.reader .picture{margin:22px 0}
-.reader .artwork{height:220px}
-.toolbar{display:flex;align-items:center;gap:6px}
-.back{margin-right:auto}
-.prose{font-size:var(--read-size,19px);line-height:1.72}
-.prose p{margin:0 0 1.3em}
-.prose h2{font-size:1.24em;margin:1.4em 0 .55em}
-.end{display:inline-block}
-.reader:target,.reader.active{display:block}
-body:has(.reader:target) #feed,[hidden]{display:none!important}
-footer{display:flex;justify-content:space-between;border-top:1px solid #ddd;margin-top:36px;padding:20px 0}
-:focus-visible{outline:3px solid #657c99;outline-offset:2px}
-button:disabled{opacity:.45}
-.card .save{position:absolute;right:17px;top:17px}
-.save{display:grid;place-items:center;width:40px;padding:0}
-.save svg{width:18px;fill:none;stroke:currentColor;stroke-width:1.7}
-.save.pressed svg{fill:currentColor}
-.noresults{padding:36px 8px;text-align:center}
-.reader:focus{outline:0}
-@media(max-width:800px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media(max-width:560px){header{height:56px}
-.controls{display:grid;justify-content:stretch}
-.search input{width:100%}
-.tabs{gap:5px}
-.tabs button{font-size:12px;white-space:nowrap;padding:7px 10px}
-.cards{grid-template-columns:1fr;gap:21px}
-.card a{padding:12px}
-.card h2{font-size:32px}
-.card .artwork{height:205px}
-.reader{padding:0;margin:20px auto;background:transparent}
-.reader .picture{background:#efefeb}
-.reader .artwork{height:195px}
-.cardtext{padding:16px}
-.version{font-size:12px}
-}
+import {listen, stopNarration, canNarrate} from './narration.js';
+import {settings, textSizes} from './typography.js';
+import {loadValue, storeValue} from './storage.js';
+import {validBackup, validLabels} from './backup.js';
+import {validNewsStory, storyKey, mergeStories} from './stories.js';
 
-.read-toggle{margin:0 8px 8px 0}.controls,.tabs{min-width:0}
-#continue-link{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 18px;border-radius:14px;padding:12px 16px}#continue-link strong{font-size:16px}
-
-.appearance{margin-left:auto;margin-right:12px;font-size:13px}
-
-html[data-theme=dark]{color-scheme:dark;color:#f1f1ec;background:#171917}
-[data-theme=dark] :is(.card,.reader,.search,.back,.end,.save,.toolbar button,.tabs button){background:#252825;color:#eee;border-color:#595c57}
-[data-theme=dark] :is(.time,small,.version,.byline,footer){color:#bbbfb7}
-[data-theme=dark] :is(.picture,.reader .picture){background:#d5d7cf}
-[data-theme=dark] :is(.tabs button[aria-pressed=true],button.pressed){background:#eceee7;color:#222}
-[data-theme=dark] :is(header,footer){border-color:#494d46}
-@media(max-width:380px){.appearance{font-size:12px;margin-right:5px}.brand{font-size:15px}}
-.appearance{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:space-around;width:64px;height:34px;padding:2px;background:#dedfd9;border:1px solid #92958a;border-radius:20px;color:#242622}.appearance span{width:28px;font-size:18px;line-height:1}.appearance:before{content:'';position:absolute;z-index:-1;left:3px;top:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003}.appearance[aria-checked=true]{background:#434741;color:#f4f5ec}.appearance[aria-checked=true]:before{left:auto;right:3px;background:#252823}
-.passage{margin-bottom:1.3em}.passage p{margin-bottom:.2em}.passage.marked p{background:#fbebac;border-radius:5px;color:#292615}.passage-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.note-control{background:transparent;border:0;border-radius:5px;padding:6px 8px;text-decoration:underline;text-underline-offset:3px;font-size:13px}.note-editor{display:block;width:100%;margin:.5em 0;padding:.6em;border-radius:8px;color:inherit;background:transparent;border:1px solid #92958a;font:inherit;font-size:16px}.passage:focus{outline:2px solid #848b75;outline-offset:3px}[data-theme=dark] .marked p{background:#504a2d;color:#fff4cb}
-.library-open{margin-bottom:16px}dialog{width:min(560px,calc(100% - 32px));max-height:80vh;border:1px solid #aaa;border-radius:18px;padding:22px;color:inherit;background:#fff}dialog::backdrop{background:#0007}dialog form{display:flex;justify-content:space-between;align-items:center;gap:10px}dialog h2{font-size:26px}.clip{display:block;border-top:1px solid #aaa;padding:16px 0}.clip strong,.clip q,.clip em{display:block}.clip q{margin:8px 0}.clip em{white-space:pre-wrap;overflow-wrap:anywhere}[data-theme=dark] dialog{background:#252825}
-.backup{width:min(1040px,100% - 40px);margin:28px auto}.backup summary{cursor:pointer}.backup p,.backup [role=status]{display:block;margin:10px 0;font-size:14px}
-.issue-line,.brief-head,.dispatch>div{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.issue-line{margin:25px 0 4px;font:600 12px/1.4 system-ui;letter-spacing:.06em}.issue-line b,.masthead span,.dispatch small{color:var(--accent)}:root{--accent:#225a58;--paper:#fff;--line:#d8dbd5}html[data-theme=dark]{--accent:#9ed4c5;--paper:#252825;--line:#50554e}
-h1.masthead{font:normal clamp(43px,7vw,81px)/1 Georgia,serif;letter-spacing:-.065em;margin:8px 0 20px}.controls{align-items:center}.tabs{max-width:100%;flex-wrap:wrap}.brief-head{border-top:2px solid var(--accent);padding-top:17px;margin:8px 0 16px}.brief-head h2,.collection-title{font:normal clamp(27px,4vw,39px)/1.15 Georgia,serif;letter-spacing:-.04em}.dispatches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.dispatch{padding:19px;background:var(--paper);border:1px solid var(--line);border-radius:15px;display:flex;flex-direction:column}.dispatch small{font-weight:700}.dispatch h3{font:600 21px/1.2 Georgia,serif;margin:9px 0}.dispatch p{font-size:15px;line-height:1.45}.dispatch>div{padding-top:14px;margin-top:auto;font-size:12px}.dispatch a{color:var(--accent);text-decoration:underline;font-weight:bold}.dispatch time{opacity:.8}#daily-stories>.dispatch:first-child{grid-column:1/-1;border-left:4px solid var(--accent)}#daily-stories>.dispatch:first-child h3{font-size:clamp(24px,3.6vw,39px)}#earlier{margin:13px 0}#earlier summary{cursor:pointer;padding:7px 0}#brief-empty{padding:15px;border:1px dashed var(--line);border-radius:12px}.collection-title{margin:30px 0 14px}.card .artwork{height:146px}.card h2{font-size:24px}@media(max-width:600px){.dispatches{grid-template-columns:1fr}.controls{display:flex;flex-direction:column;align-items:stretch}.tabs{justify-content:flex-start}.issue-line{font-size:11px}.brief-head{align-items:flex-start}.dispatch{padding:15px}.card .artwork{height:155px}}
-#saved-kinds{margin-bottom:16px}#saved-kinds [aria-pressed=true],.news-save[aria-pressed=true]{background:var(--accent);color:var(--paper)}.news-save{min-height:40px;cursor:pointer}.dispatch>div{row-gap:10px}
-
-/* Editorial surfaces share one neutral palette in both appearances. */
-html,html[data-theme=dark]{--base:#101010;--paper:#191919;--raised:#222;--ink:#f4f4f4;--muted:#b0b0b0;--line:#393939;--accent:var(--ink);background:var(--base);color:var(--ink)}
-html[data-theme=light]{--base:#fafafa;--paper:#fff;--raised:#eee;--ink:#171717;--muted:#545454;--line:#ccc;color-scheme:light}
-html :is(.reader,.card,.search,.end,.back,.save,.toolbar button,.tabs button,dialog){background:var(--paper);color:var(--ink);border-color:var(--line)}
-html :is(.byline,small,.version,.time,footer,#checked){color:var(--muted)}
-html :is(header,footer){border-color:var(--line)}
-.edition-hero{position:relative;isolation:isolate;overflow:hidden;margin:26px 0 18px;padding:clamp(20px,4vw,46px);border:1px solid var(--line);background:var(--paper);border-radius:12px}
-.issue-line{margin:0;justify-content:flex-start;gap:20px;color:var(--muted);font:600 .8rem/1.5 monospace}
-h1.masthead{font:600 clamp(3rem,7vw,6rem)/.98 Inter,Arial,sans-serif;letter-spacing:-.08em;max-width:9ch;margin:22px 0 0}
-.hero-art{position:absolute;z-index:-1;inset:0 0 0 60%;display:grid;place-items:center;background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:10px 10px;mask-image:linear-gradient(to right,transparent,#000 22%)}
-.hero-art svg{width:85%;height:auto;filter:grayscale(1) drop-shadow(0 8px 10px #0004)}
-.controls{display:grid;gap:12px}.search{width:min(100%,420px);border-radius:8px}.search input{flex:1;min-width:0;font-size:16px}.search kbd{order:2;padding:0 6px;color:var(--muted);border:1px solid var(--line);border-radius:4px}
-.tabs{flex-wrap:nowrap;overflow-x:auto;padding:4px;scrollbar-width:thin}.tabs button{white-space:nowrap;flex-shrink:0}
-html .tabs button{border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;color:var(--muted)}
-html .tabs button[aria-pressed=true]{border-bottom-color:var(--ink);color:var(--ink);background:transparent;font-weight:700}
-html :is(button,.news-save,.tabs button,.appearance){min-height:44px}
-.appearance{filter:grayscale(1)}.appearance:before{top:50%;margin-top:-13px}.brand span,.picture,.passage.marked,.artwork{filter:grayscale(1)}
-html .brief-head{border-top:1px solid var(--line)}.brief-head h2,.collection-title{font:600 clamp(1.5rem,3vw,2rem)/1.15 Inter,Arial,sans-serif}
-.dispatches{gap:0 24px}.dispatch,#daily-stories>.dispatch:first-child{border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;padding:18px 0}
-#daily-stories>.dispatch:first-child{background:var(--raised);border:1px solid var(--line);border-radius:12px;padding:clamp(18px,3.5vw,36px);margin:0 0 14px}
-.dispatch small{font:600 .8rem/1.5 monospace;color:var(--muted)}.dispatch p{max-width:65ch;color:var(--muted);font-size:1rem}.dispatch h3{max-width:41ch}.dispatch a{text-underline-offset:4px}.reader .prose{max-width:65ch}
-html :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-#reading-meter{height:3px;position:fixed;inset:0 0 auto;background:var(--ink);z-index:9;transform-origin:left}
-#save-feedback{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:10;color:var(--base);background:var(--ink);border-radius:8px;padding:8px 16px;pointer-events:none}#save-feedback:empty{display:none}
-@media(max-width:600px){.edition-hero{margin-top:14px}.hero-art{left:65%}.issue-line{display:block}.issue-line span{display:block}.dispatches{grid-template-columns:1fr}.controls,.search{width:100%}.tabs{width:100%}}
-
-html[data-theme=sepia]{color-scheme:light;--base:#f3e8d2;--paper:#fff5df;--raised:#eadabd;--ink:#392a1c;--muted:#68553f;--line:#bca788;background:var(--base);color:var(--ink)}
-[data-theme=sepia] .picture{background:var(--raised)}
-.theme-options{display:flex;margin-left:auto;margin-right:12px}.theme-options button{font:inherit;font-size:.82rem;border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:0 .55em}.theme-options button:first-child{border-radius:8px 0 0 8px}.theme-options button:last-child{border-radius:0 8px 8px 0}.theme-options button[aria-pressed=true]{color:var(--base);background:var(--ink)}
-#comfort{background:var(--paper);color:var(--ink);border-color:var(--line);width:min(30rem,calc(100% - 24px));max-height:85dvh}
-#comfort fieldset{margin:1rem 0;border:0;padding:0;display:flex;flex-wrap:wrap;gap:5px}#comfort legend{margin-bottom:.35rem;font-weight:600}#comfort label{position:relative}#comfort label span{display:inline-flex;align-items:center;min-height:44px;padding:0 .7rem;border:1px solid var(--line);border-radius:6px}#comfort input{position:absolute;opacity:0}#comfort input:checked+span{background:var(--ink);color:var(--base)}#comfort input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
-.reader{width:100%;max-width:calc(var(--measure,65ch) + 6rem)}.reader .prose,#comfort-preview{width:var(--measure-percent,100%);max-width:var(--measure,65ch);margin-inline:auto;font-family:var(--reading-family,inherit);line-height:var(--leading,1.72)}#comfort-preview{border-top:1px solid var(--line);padding-top:.7rem;font-size:var(--read-size,19px)}
-@media(max-width:420px){header .version{display:none}.theme-options{margin-right:0}}
-.brief-controls,.brief-controls [role=group]{display:flex;align-items:center;flex-wrap:wrap;gap:6px}.brief-controls{justify-content:space-between;margin:0 0 14px}.brief-controls button[aria-pressed=true]{background:var(--ink);color:var(--base)}.section-tag{display:inline-block;border:1px solid var(--line);border-radius:4px;padding:1px 5px}
-.toolbar{flex-wrap:wrap}.dispatch:focus-within,.card:focus-within{outline:2px solid var(--ink);outline-offset:2px}
-#feed-settings{background:var(--paper);color:var(--ink);border-color:var(--line);max-height:84dvh}#feed-settings fieldset{border:0;border-top:1px solid var(--line);padding:.4rem 0;margin:1.2rem 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}#feed-settings legend{font-weight:650;padding-right:.6rem}#feed-settings label{display:flex;gap:.5em;align-items:center;min-height:44px}#feed-settings input{width:18px;height:18px;accent-color:var(--ink)}
-#organizer form,#organizer label{display:grid;gap:.5rem}#organizer form{margin-top:1rem;gap:1rem}#organizer input,#highlight-query,#saved-kinds select{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:7px;min-height:44px;padding:.4rem .6rem;max-width:100%}#organizer input{width:100%}.card:has(.organize-item:not([hidden])) a{height:auto}.card>.organize-item{margin:0 12px 12px}#organizer h2{overflow-wrap:anywhere}
-#offline-badge,#update-toast{position:fixed;z-index:50;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:.6rem;padding:.5rem .8rem;font-size:.875rem}
-#offline-badge{top:.75rem;left:50%;transform:translateX(-50%);pointer-events:none}
-#update-toast{bottom:max(1rem,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);white-space:nowrap;box-shadow:0 2px 12px #0002}
-#update-toast button{margin-left:.75rem;padding:.4rem .65rem;color:var(--accent);font-weight:bold}
-#update-toast[hidden],#offline-badge[hidden]{display:none}
-#brief-loader{border:1px solid var(--line);border-radius:.75rem;padding:1rem;margin-block:.75rem}
-#brief-loader i{display:block;height:.65rem;background:var(--line);border-radius:1rem;width:72%;margin:.35rem 0;animation:loading-pulse 1.3s ease-in-out infinite alternate}
-#brief-loader i:last-child{width:44%}
-@keyframes loading-pulse{to{opacity:.45}}
-@media(prefers-reduced-motion:reduce){#brief-loader i{animation:none}}
-@page{margin:18mm}
-@media print{
-  body:has(.reader.active),html:has(.reader.active){background:white!important;color:black!important;margin:0;padding:0}
-  body:has(.reader.active)>:not(main),main:has(.reader.active)>:not(.reader.active),
-  .reader.active>:not(h1,.byline,.prose),.reader.active :is(button,textarea,.passage-tools){display:none!important}
-  main:has(.reader.active),html .reader.active,.reader.active .prose,.reader.active .passage{display:block;width:auto;max-width:none;margin:0;padding:0;border:0;box-shadow:none;background:white!important;color:black!important}
-  .reader.active .prose{font:12pt/1.5 Georgia,serif}
-  .reader.active :is(h1,h2,.byline){break-after:avoid;color:black}
-  .reader.active p{orphans:3;widows:3}
-}
-.sr-only,.skip-link:not(:focus){position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.skip-link:focus{position:fixed;top:.6rem;left:.6rem;z-index:100;background:#fff;color:#000;padding:.65rem 1rem;border-radius:.3rem}
-html :focus-visible,#comfort input:focus-visible+span{outline:3px solid var(--focus,#1565c0);outline-offset:2px;box-shadow:0 0 0 2px var(--paper)}
-html[data-theme=dark]{--focus:#80cfff}
-html[data-theme=contrast]{color-scheme:dark;--base:#000;--paper:#000;--raised:#171717;--ink:#fff;--muted:#eee;--accent:#ffed63;--line:#fff;--focus:#ffed63}
-html[data-theme=contrast] :is(button,select,input,textarea){color:var(--ink);background:var(--base);border-color:var(--line)}
-html[data-theme=contrast] button[aria-pressed=true]{background:#fff;color:#000;border-color:#fff}
-html[data-theme=contrast] .prose .marked p{background:#fff;color:#000}
-html[data-theme=contrast] input::placeholder{color:#ddd}
-@media(max-width:600px){header:has(.theme-options){height:auto;min-height:56px;flex-wrap:wrap;gap:4px;padding-block:6px}.theme-options{flex-wrap:wrap;margin-right:0}}
-@media(forced-colors:active){html :focus-visible,#comfort input:focus-visible+span{outline-color:Highlight}}
-@media print{.skip-link,#action-status{display:none!important}}
-.reading-habit{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin:1rem 0;padding:1rem;border:1px solid var(--line);border-radius:12px}.reading-habit h2,.related-reads h2{font-size:1.15rem;margin:0}.reading-habit p{margin:.25rem 0 0;color:var(--muted)}.related-reads{border-top:1px solid var(--line);padding-top:1rem;margin-top:2rem}.related-reads ul{padding-left:1.25rem}.related-reads a{text-decoration:underline}
-</style></head><body><a class="skip-link" href="#main-content">Skip to content</a><div class="sr-only" id="action-status" role="status" aria-live="polite" aria-atomic="true"></div><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<symbol id="drawing-attention" viewBox="0 0 300 180">
- <g transform="rotate(-9 150 110)">
- <path fill="#222" d="M48 117Q94 93 145 110Q195 91 253 106L250 137Q188 123 144 144Q98 129 48 144Z"/>
- <path fill="white" d="M46 105Q91 84 145 104Q193 82 250 95L250 129Q194 114 145 136Q91 120 46 135Z"/>
- <path d="M52 128Q94 114 139 129M152 129Q197 112 244 122M53 122Q87 111 117 117M177 115Q211 106 236 111M145 104V136"/>
- <path fill="white" d="M42 78Q96 57 144 87Q182 55 245 65L250 119Q186 109 145 130Q95 105 46 124Z"/>
- <path d="M144 87L145 130M55 84Q93 70 130 89M56 90Q93 77 131 96M58 98Q88 87 117 97M162 89Q191 70 226 74M163 97Q189 81 226 81M167 103Q189 91 213 90"/>
- <path fill="#333" d="M199 67L211 66L211 94L205 89L199 96Z"/>
- </g><g transform="rotate(20 172 47)"><ellipse cx="172" cy="46" rx="35" ry="35" fill="#282828"/><circle cx="169" cy="44" r="29" fill="#fff"/><path d="M148 43Q151 27 164 25M151 47Q151 42 153 39"/><path fill="#333" d="M168 80H178L181 114Q175 125 168 116Z"/><path d="M172 87L174 111" stroke="white"/></g>
- <path d="M77 39l5 9m-17 0l10 4m41-25l-1 9m107 8l7-5m18 102l7 3"/>
-</symbol>
-<symbol id="drawing-margin" viewBox="0 0 300 180"><g transform="rotate(-12 150 90)">
- <path fill="#252525" d="M65 49l135-9 14 105-143 8z"/><path fill="#fff" d="M61 43l136-8 12 105-142 8z"/><path d="M83 53l8 80m5-76l85-6m-84 16l74-5m-72 14l82-5m-81 15l55-4m-52 14l78-6m-77 16l47-4"/>
- <path fill="#fff" d="M143 128l11-17 64-72 7 7-65 73z"/><path fill="#222" d="M143 128l5-9 4 3zM218 39l6-7 8 6-7 9z"/></g></symbol>
-<symbol id="drawing-offline" viewBox="0 0 300 180"><g transform="rotate(-6 150 90)"><rect x="52" y="39" width="190" height="109" rx="16" fill="#303030"/><rect x="60" y="46" width="174" height="91" rx="10" fill="#fafafa"/><path d="M63 108l41-38 32 25 22-18 74 45M63 121l51-23 30 15 45-19 42 29M119 47v89m8-89v88M188 47v88m7-88v88"/><circle cx="160" cy="65" r="9"/><path d="M89 153h108m-89 7h49"/></g></symbol>
-<symbol id="drawing-walk" viewBox="0 0 300 180"><g transform="rotate(-8 150 90)"><path fill="#fff" d="M44 60l61-24 66 20 65-19 13 94-69 21-65-24-59 24z"/><path d="M105 36l10 92m56-72l9 96M60 84l32-11m-27 24l22-8m100 35l32-11" /><path d="M82 116q2-34 36-26t42-10 40-4" stroke-dasharray="4 6"/><path fill="#262626" d="M202 89s-21-23-19-36c2-22 35-23 38 0 1 13-19 36-19 36z"/><circle cx="202" cy="55" r="7" fill="#fff"/></g></symbol>
-<symbol id="drawing-handles" viewBox="0 0 300 180"><g transform="rotate(-9 150 90)"><rect x="119" y="27" width="60" height="127" rx="12" fill="#303030"/><rect x="115" y="23" width="60" height="127" rx="12" fill="white"/><circle cx="145" cy="61" r="16"/><path fill="#fff" d="M146 54l73 4q12 2 9 12-2 7-13 6l-72-7q-11-6 3-15z"/><path d="M154 60l62 5"/><circle cx="145" cy="114" r="9"/><path d="M145 111v9m-2-86h4m-4 104h4M90 59l11 3m-6-20l8 7m-12 26l11-3"/></g></symbol>
-<symbol id="drawing-notes" viewBox="0 0 300 180"><g transform="rotate(-12 150 90)"><path fill="#272727" d="M82 36h119v119H82z"/><path fill="#fff" d="M77 30h119v119H77z"/><path d="M98 31v117m12-92h64m-63 12h53m-52 12h58m-58 14h34"/><path d="M72 45h15m-15 18h15m-15 18h15m-15 18h15m-15 18h15m-15 18h15" stroke-width="5"/><path fill="#fff" d="M139 131l9-20 57-74 10 8-58 75z"/><path fill="#222" d="M139 131l5-10 5 4zM205 37l5-7 10 8-5 7z"/></g></symbol></defs></svg><header class="flex items-center justify-between"><a class="brand" href="#feed"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 5q5-1 9 3 4-4 9-3v13q-5-1-9 2-4-3-9-2zM12 8v12"/></svg></span>Minimal Reader</a><div class="theme-options" role="group" aria-label="Color theme"><button type="button" data-tone="light">Light</button><button type="button" data-tone="dark">Dark</button><button type="button" data-tone="sepia">Sepia</button><button type="button" data-tone="contrast">High contrast</button></div><span class="version">V. 0.1.0</span></header><span id="offline-badge" role="status" hidden>Offline</span><aside id="update-toast" aria-label="App update" hidden><span role="status">New version available</span><button type="button">Reload</button></aside><div id="reading-meter" aria-hidden="true" hidden></div><div id="save-feedback" aria-hidden="true" class="fixed rounded-lg px-4 py-2"></div><dialog id="comfort" aria-labelledby="comfort-title"><form method="dialog"><h2 id="comfort-title">Reading comfort</h2><button class="end">Done</button></form><div id="comfort-fields"></div><p id="comfort-preview">A good story gives you room to pause between the lines.</p></dialog><dialog id="feed-settings" aria-labelledby="settings-title"><form method="dialog"><h2 id="settings-title">Feed settings</h2><button class="end">Done</button></form><fieldset id="section-settings"><legend>Show sections</legend></fieldset><fieldset id="mute-settings"><legend>Mute sources</legend></fieldset></dialog><dialog id="organizer" aria-label="Organize bookmark"><h2 id="organize-title"></h2><form><label>Folder<input id="folder-name" placeholder="Folder name"></label><label>Tags<input id="tag-names" placeholder="Separate tags with commas"></label><div><button class="end" type="button" id="cancel-organize">Cancel</button> <button class="end">Save changes</button></div></form></dialog><main id="main-content" tabindex="-1"><section id="feed"><div class="edition-hero"><div class="issue-line flex items-center justify-between"><b>THE DAILY EDITION</b><span id="edition-date"></span></div><h1 class="masthead">The Reading Room<span>.</span></h1><div class="hero-art" aria-hidden="true"><svg class="artwork" viewBox="0 0 300 180"><use href="#drawing-attention"/></svg></div></div><section class="reading-habit" aria-labelledby="habit-title"><div><h2 id="habit-title">Reading stats</h2><p id="habit-stats"></p></div><button class="end" id="surprise">Surprise me</button></section><a id="continue-link" class="end" hidden><small>Continue reading</small><strong></strong></a><button class="end library-open" id="open-highlights">My highlights</button> <button id="open-settings" class="end library-open" aria-haspopup="dialog">Settings</button><div class="controls"><label class="search flex items-center"><kbd aria-hidden="true">/</kbd><span aria-hidden="true">⌕</span><input type="search" aria-label="Search news and essays" placeholder="Search news and essays"></label><nav class="tabs" aria-label="Browse topics"><button data-filter="All" aria-pressed="true">All</button><button data-filter="News" aria-pressed="false">News</button><button data-filter="Sports" aria-pressed="false">Sports</button><button data-filter="Gaming" aria-pressed="false">Gaming</button><button data-filter="Science &amp; Tech" aria-pressed="false">Science &amp; Tech</button><button data-filter="Anime" aria-pressed="false">Anime</button><button data-filter="Culture" aria-pressed="false">Culture</button><button data-filter="Everyday life" aria-pressed="false">Everyday life</button><button data-filter="Saved" aria-pressed="false">Saved</button><button data-filter="Unread" aria-pressed="false">Unread</button></nav></div><div id="saved-kinds" hidden role="group" aria-label="Saved items"><button class="end" data-kind="News" aria-pressed="true">News</button> <button class="end" data-kind="Essays" aria-pressed="false">Essays</button> <select id="folder-filter" aria-label="Filter by folder"></select> <select id="tag-filter" aria-label="Filter by tag"></select> <button class="end" id="export-saved">Export saved as Markdown</button></div><section id="brief" aria-labelledby="brief-title"><div class="brief-head"><h2 id="brief-title">Today’s Brief</h2><small id="checked"></small></div><span role="status"></span><div id="brief-loader" role="status" aria-label="Loading headlines" hidden><i></i><i></i></div><div id="daily-stories" class="dispatches"></div><p id="brief-empty" hidden></p><details id="earlier" hidden><summary>Earlier headlines</summary><div class="dispatches"></div></details></section><h2 class="collection-title">The reading collection</h2><div class="cards"><!-- ESSAY_CARDS --></div><p class="noresults" hidden>No matching essays.</p></section>
-<!-- ESSAY_ARTICLES --></main><dialog id="highlights-panel" aria-labelledby="highlights-title"><form method="dialog"><h2 id="highlights-title">My highlights</h2><button class="end">Close</button></form><input type="search" id="highlight-query" aria-label="Search highlights" placeholder="Search titles, highlights or notes"> <button class="end" id="export-highlights">Export all as Markdown</button><div id="highlights-list"></div></dialog><aside class="backup"><details><summary>Backup &amp; restore</summary><p>Keep a copy of your highlights, notes, bookmarks and reading progress.</p><button class="end" id="export-data">Export backup</button> <button class="end" id="import-data">Restore backup</button><input hidden type="file" accept=".json,application/json" id="backup-file"><span role="status" id="backup-status"></span></details></aside><footer><span>Minimal Content Reader</span><span>V. 0.1.0</span> <a href="/feed.xml">Essay feed</a></footer><script type="application/json" id="initial-brief">{"updated":"2026-12-01T05:35:52.963703+00:00","stories":[{"published":"2026-12-01T05:03:43+00:00","url":"https://www.bbc.co.uk/news/articles/c6wy07zjwkkro?at_medium=RSS&at_campaign=rss","section":"News","publisher":"BBC News","title":"Greens become official opposition in Australian state for first time","summary":"The Greens' milestone in Victoria came as support for the Labor Party collapsed in state elections."},{"published":"2026-12-01T04:29:25+00:00","url":"https://www.bbc.co.uk/sport/football/articles/crz6qn97ydjdo?at_medium=RSS&at_campaign=rss","section":"Sports","publisher":"BBC Sport","title":"ICan Wales shock Grainger in World Cup play-off?","summary":"A reunion with former boss Gemma Grainger is an interesting subplot in Wales' Women's World Cup play-off final against Norway."},{"published":"2026-12-01T03:34:54+00:00","url":"https://www.bbc.co.uk/news/articles/c6wy9prq22jgo?at_medium=RSS&at_campaign=rss","section":"News","publisher":"BBC News","title":"Pregnant inmate who took police vehicle recaptured in New Mexico","summary":"Rebecca Taylor made her escape last week while being taken back to prison from a prenatal appointment."},{"published":"2026-12-01T02:05:08+00:00","url":"https://www.bbc.co.uk/news/articles/cvze760e47ddo?at_medium=RSS&at_campaign=rss","section":"News","publisher":"BBC News","title":"Los Angeles braces for 'life-threatening' storms and flash floods","summary":"Los Angeles is bracing for a powerful winter storm just days after California was rocked by a powerful earthquake and record-high tidal","sections":["News","Science & Tech"]},{"published":"2026-12-01T01:11:55+00:00","url":"https://www.bbc.co.uk/news/articles/c6zjrp3lk84zo?at_medium=RSS&at_campaign=rss","section":"News","publisher":"BBC News","title":"North Korea's Kim Jong Un heads to China for state visit","summary":"This would mark Kim's second meeting with Xi Jinping this year, after Xi's trip to Pyongyang in June."},{"published":"2026-12-01T00:57:54+00:00","url":"https://www.bbc.co.uk/news/articles/ck9d762pew2zo?at_medium=RSS&at_campaign=rss","section":"News","publisher":"BBC News","title":"Bodies of woman and two children found in Sydney a day after husband drowned while fishing","summary":"Two children have been found dead in an apartment hours after their mother's body was pulled from the ocean."},{"published":"2026-11-30T22:53:20+00:00","url":"https://www.bbc.co.uk/news/articles/cmgreqerdz75o?at_medium=RSS&at_campaign=rss","section":"Science & Tech","publisher":"BBC Science","title":"Nearly 200 rescued from flooded retail park as rain sweeps across Scotland","summary":"Firefighters used inflatable boats to ferry dozens of people to safety after they were stranded at the Queen's Drive Retail Park in"},{"published":"2026-11-30T22:51:34+00:00","url":"https://www.bbc.co.uk/news/articles/cmvg2vvjpwv6o?at_medium=RSS&at_campaign=rss","section":"Culture","publisher":"BBC Culture","title":"Dirty Sanchez co-star 'overwhelmed' by support for Pancho ahead of funeral","summary":"Mathew Pritchard says he's known Pancho since he was 14 and saw him as a little brother."},{"published":"2026-11-30T22:43:06+00:00","url":"https://www.bbc.co.uk/sport/snooker/articles/cry490qk24xyo?at_medium=RSS&at_campaign=rss","section":"Sports","publisher":"BBC Sport","title":"Wu holds off Holt as Ding stuns Carter at UK Championship","summary":"World champion Wu Yize holds off a spirited Michael Holt fightback to win 6-5 in a decider as he books his place"},{"published":"2026-11-30T22:33:20+00:00","url":"https://www.bbc.co.uk/news/articles/cjn50165p149o?at_medium=RSS&at_campaign=rss","section":"Culture","publisher":"BBC Culture","title":"Death of former manager Paul McGuinness an 'incalculable loss' - U2","summary":"Paul McGuinness, who managed U2 for 35 years, has died aged 75."},{"published":"2026-11-30T22:31:20+00:00","url":"https://www.bbc.co.uk/sport/football/articles/crwy45v0x139o?at_medium=RSS&at_campaign=rss","section":"Sports","publisher":"BBC Sport","title":"Palace & Sunderland eye Richarlison - Tuesday's gossip","summary":"Tottenham forward Richarlison is the subject of more interest from Premier League clubs, Brighton eye two rising stars from Barcelona, Brentford are"},{"published":"2026-11-30T22:02:59+00:00","url":"https://www.bbc.co.uk/news/articles/c6rrgeevnw8lo?at_medium=RSS&at_campaign=rss","section":"Culture","publisher":"BBC Culture","title":"'Slopaganda' named Oxford word of the year 2026","summary":"It describes low quality propaganda produced using AI and distributed online, said Oxford University Press."},{"published":"2026-11-30T21:47:33+00:00","url":"https://www.bbc.co.uk/news/articles/cmze7604xre3o?at_medium=RSS&at_campaign=rss","section":"Culture","publisher":"BBC Culture","title":"Fashion Awards 2026: Stars on the red carpet in pictures","summary":"Some of the best looks from the 2026 Fashion Awards in London's Royal Albert Hall."},{"published":"2026-11-30T21:44:15+00:00","url":"https://www.bbc.co.uk/sport/american-football/articles/c5gm3xepg2x2o?at_medium=RSS&at_campaign=rss","section":"Sports","publisher":"BBC Sport","title":"Browns quarterback Watson's season ended by injury","summary":"Deshaun Watson's turbulent spell with the Cleveland Browns might be over having been ruled out for the rest of the NFL season"},{"published":"2026-11-30T21:06:40+00:00","url":"https://www.bbc.co.uk/sport/american-football/articles/crp3ed8qq32vo?at_medium=RSS&at_campaign=rss","section":"Sports","publisher":"BBC Sport","title":"Broncos 'shocked' by death of defensive coach Cain","summary":"The Denver Broncos are in mourning after the \"sudden\" death of defensive line coach Jamar Cain aged 46."},{"published":"2026-11-30T20:25:07+00:00","url":"https://www.bbc.co.uk/news/articles/cr0jxd6w5zevo?at_medium=RSS&at_campaign=rss","section":"Culture","publisher":"BBC Culture","title":"Rihanna speaks about 'terrifying' drive-by shooting at her home for first time","summary":"A 36-year-old woman has been charged with attempted murder for the shooting in March."},{"published":"2026-11-30T19:38:01+00:00","url":"https://www.bbc.co.uk/news/videos/c539g7w8lmjno?at_medium=RSS&at_campaign=rss","section":"Science & Tech","publisher":"BBC Science","title":"Watch: Moment jack-knifed lorry crashes into SUV in Colorado","summary":"No one was injured in the crash, and the lorry driver was cited for careless driving after state troopers said speed was"},{"published":"2026-11-30T06:28:01+00:00","url":"https://www.bbc.co.uk/news/articles/cmn0lrpgd5k9o?at_medium=RSS&at_campaign=rss","section":"Science & Tech","publisher":"BBC Science","title":"'Artificial light threatens bat populations'","summary":"A new study finds 251 genes are more active in bats exposed to lighting, including stress triggers."},{"published":"2026-11-30T06:09:29+00:00","url":"https://www.bbc.co.uk/news/articles/c6vg2vw4mee9o?at_medium=RSS&at_campaign=rss","section":"Science & Tech","publisher":"BBC Science","title":"Scientist, 100, protects rare plant 70 years on","summary":"Teams are working to survey and conserve rare species of Lady's mantle in Teesdale and Weardale."},{"published":"2026-11-29T08:00:03+00:00","url":"https://www.theguardian.com/games/2026/nov/29/over-40s-gamers-struggling-to-enjoy-gta-vi-world-of-crime","section":"Gaming","publisher":"The Guardian","title":"‘The human in me feels bad’: the over-40s gamers struggling to enjoy GTA VI’s world of crime","summary":"Many are returning to Leonida’s violent underworld with less spare time and more worries about its family-unfriendly themes After putting his kids"},{"published":"2026-11-28T07:00:34+00:00","url":"https://www.theguardian.com/commentisfree/2026/nov/28/grand-theft-anthropic-gta-fightback-against-ai","section":"Gaming","publisher":"The Guardian","title":"Grand Theft Anthropic: how GTA can inspire a fightback against AI | Alexander Hurst","summary":"Tech billionaires are taking us for a ride. But new ‘poison pill’ software could help shield human-made creative output from hijacking Grand"},{"published":"2026-11-27T14:00:13+00:00","url":"https://www.theguardian.com/games/2026/nov/27/legend-zelda-ocarina-of-time-grand-theft-auto-vi-six-dominik-diamond","section":"Gaming","publisher":"The Guardian","title":"It’s the biggest ever month for video games – so why am I playing a title from 2006? | Dominik Diamond","summary":"While everyone else is giddy over Zelda and GTA, Dominik Diamond finds himself behind the times on a Nintendo Wii I find"},{"published":"2026-11-27T10:15:20+00:00","url":"https://www.theguardian.com/games/2026/nov/27/gta-grand-theft-auto-clones","section":"Gaming","publisher":"The Guardian","title":"GTA in Istanbul? Meet the game developers bringing virtual crime chaos to their home cities","summary":"From Helsinki to Istanbul, independent developers are putting Grand Theft Auto-style action on their home streets, and without billion-dollar budgets. They tell"},{"published":"2026-11-26T12:00:34+00:00","url":"https://www.theguardian.com/games/2026/nov/26/dressmaker-review-delightful-business-sim-is-a-cut-above","section":"Gaming","publisher":"The Guardian","title":"Dressmaker review – delightful business sim is a cut above","summary":"PC; Cosy Lives/Free Lives Catering to the exacting whims of a small town preparing for some grand visitors presents absorbing, beautifully designed"}]}</script><script>
 const feed = document.getElementById('feed');
 document.body.classList.add('interactive');
 history.scrollRestoration = 'manual';
@@ -287,20 +111,6 @@ document.getElementById('saved-kinds').addEventListener('click', event => {
   }
   applyFilter();
 });
-// Storage can be unavailable in private browsing or when opening a local file.
-const memory = new Map();
-function loadValue(key, fallback) {
-  try {
-    return JSON.parse(localStorage.getItem('minimal-reader:' + key)) ?? fallback;
-  } catch {
-    return memory.get(key) ?? fallback;
-  }
-}
-function storeValue(key, value) {
-  memory.set(key, value);
-  try { localStorage.setItem('minimal-reader:' + key, JSON.stringify(value)); } catch {}
-}
-
 const sourceDomains = {
   BBC:['bbc.co.uk','bbc.com'], Guardian:['theguardian.com'], TOI:['timesofindia.indiatimes.com'],
   'The Hindu':['thehindu.com'], NDTV:['ndtv.com'], 'Indian Express':['indianexpress.com'],
@@ -352,11 +162,6 @@ const tagChoice = document.getElementById('tag-filter');
 const organizer = document.getElementById('organizer');
 const folderField = document.getElementById('folder-name');
 const tagsField = document.getElementById('tag-names');
-function validLabels(value) {
-  return value && typeof value === 'object' && !Array.isArray(value) &&
-    Object.values(value).every(entry => entry && typeof entry.folder === 'string' &&
-      Array.isArray(entry.tags) && entry.tags.every(tag => typeof tag === 'string'));
-}
 const storedLabels = loadValue('bookmarkLabels',{});
 const labels = new Map(validLabels(storedLabels) ? Object.entries(storedLabels) : []);
 function matchesLibrary(key) {
@@ -445,13 +250,6 @@ for (const card of feed.querySelectorAll('.card')) {
   document.getElementById(id).querySelector('.toolbar').append(bookmarkButton(id));
 }
 refreshBookmarks();
-const textSizes = [16, 19, 22, 25, 28];
-const settings = [
-  {key:'fontFamily', label:'Font family', labels:['Sans','Serif'], values:['Inter, Arial, sans-serif','Georgia, serif'], initial:0},
-  {key:'textSize', label:'Text size', labels:textSizes.map(n => n+' px'), values:textSizes, initial:1},
-  {key:'lineHeight', label:'Line spacing', labels:['Compact','Standard','Relaxed'], values:[1.45,1.72,2], initial:1},
-  {key:'lineWidth', label:'Line width', labels:['Narrow','Standard','Wide'], values:[48,65,80], initial:1}
-];
 const comfort = document.getElementById('comfort');
 const selected = {};
 function applyComfort() {
@@ -838,32 +636,6 @@ document.getElementById('export-data').onclick = () => {
   setTimeout(() => URL.revokeObjectURL(url), 60000);
   backupStatus.textContent = 'Backup exported.';
 };
-function validBackup(file) {
-  if (file?.format !== 'minimal-reader' || file.schema !== 1 || !file.data) return false;
-  const data = file.data;
-  const habit = data.readingHabit;
-  if (habit !== undefined && (!habit || ![habit.week,habit.total,habit.ms].every(n => Number.isSafeInteger(n) && n >= 0) ||
-      !Array.isArray(habit.ids) || !habit.ids.every(id => articleIds.includes(id)))) return false;
-  if (!validLabels(data.bookmarkLabels)) return false;
-  if (!Array.isArray(data.hiddenSections) || !data.hiddenSections.every(x => sectionNames.includes(x))) return false;
-  if (!Array.isArray(data.mutedSources) || !data.mutedSources.every(x => Object.hasOwn(sourceDomains,x))) return false;
-  if (!Array.isArray(data.newsRead) || !data.newsRead.every(key => typeof key === 'string')) return false;
-  if (!Array.isArray(data.newsBookmarks) || !data.newsBookmarks.every(validNewsStory)) return false;
-  for (const key of ['bookmarks','read','visits']) {
-    if (!Array.isArray(data[key]) || !data[key].every(id => articleIds.includes(id))) return false;
-  }
-  if (!['system','light','dark','sepia','contrast'].includes(data.theme) || !Number.isInteger(data.textSize) || !textSizes[data.textSize]) return false;
-  if (!settings.every(({key,values}) => Number.isInteger(data[key]) && data[key]>=0 && data[key]<values.length)) return false;
-  if (!data.highlights || typeof data.highlights !== 'object' || Array.isArray(data.highlights)) return false;
-  if (!Object.entries(data.highlights).every(([key,note]) => passages.has(key) && typeof note === 'string' && note.length <= 1000)) return false;
-  return articleIds.every(id => {
-    const position = data['position:' + id];
-    const count = document.getElementById(id).querySelector('.prose').children.length;
-    return position && Number.isInteger(position.block) && position.block >= -1 && position.block < count
-      && Number.isFinite(position.fraction) && position.fraction >= 0 && position.fraction <= 1
-      && Number.isFinite(position.offset) && position.offset >= 0;
-  });
-}
 const picker = document.getElementById('backup-file');
 document.getElementById('import-data').onclick = () => picker.click();
 picker.onchange = async () => {
@@ -885,7 +657,8 @@ picker.onchange = async () => {
         if (!(key in backup.data)) backup.data[key] = defaultData[key];
       }
     }
-    if (!validBackup(backup)) throw Error();
+    const blockCounts = new Map(articleIds.map(id => [id, document.getElementById(id).querySelector('.prose').children.length]));
+    if (!validBackup(backup, {articleIds, sectionNames, sourceDomains, settings, passages, blockCounts})) throw Error();
     if (!confirm('Replace reading data in this browser with the selected backup?')) return;
     const previous = new Map();
     try {
@@ -914,34 +687,6 @@ const formatDay = new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',weekd
 const formatTime = new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
 const dayInIndia = time => new Date(+new Date(time) + 19800000).toISOString().slice(0,10);
 let edition = loadValue('news-edition', null) || JSON.parse(document.getElementById('initial-brief').textContent);
-function validNewsStory(story) {
-  if (!story || !['url','title','summary','publisher','section','published'].every(key => typeof story[key] === 'string')) return false;
-  try {
-    const link = new URL(story.url);
-    return link.protocol === 'https:' && !link.username && !link.password && !!story.title.trim()
-      && !!story.publisher.trim() && Number.isFinite(Date.parse(story.published));
-  } catch { return false; }
-}
-function storyKey(story) {
-  const link = new URL(story.url);
-  link.hash = '';
-  for (const name of [...link.searchParams.keys()]) {
-    if (/^(utm_|at_medium$|at_campaign$)/i.test(name)) link.searchParams.delete(name);
-  }
-  return link.href;
-}
-function mergeStories(items) {
-  const grouped = new Map();
-  for (const item of items) {
-    const key = storyKey(item);
-    const previous = grouped.get(key);
-    const tags = Array.isArray(item.sections) ? item.sections.filter(tag => typeof tag === 'string') : [];
-    const sections = [...new Set([...(previous?.sections || []), item.section, ...tags])];
-    const latest = previous && Date.parse(previous.published) >= Date.parse(item.published) ? previous : item;
-    grouped.set(key,{...latest,sections});
-  }
-  return [...grouped.values()];
-}
 const storedNews = loadValue('newsBookmarks', []);
 const newsBookmarks = new Map();
 for (const story of Array.isArray(storedNews) ? storedNews : []) {
@@ -1184,45 +929,6 @@ async function fetchBrief() {
   fetchingBrief = false;
   renderBrief();
 }
-const speech = window.speechSynthesis;
-let narration = null;
-function stopNarration() {
-  if (!narration) return;
-  const {button} = narration;
-  narration = null;
-  button.textContent = 'Listen';
-  speech.cancel();
-}
-function listen(article, button) {
-  if (narration?.button === button) {
-    if (narration.paused) speech.resume();
-    else speech.pause();
-    narration.paused = !narration.paused;
-    button.textContent = narration.paused ? 'Resume' : 'Pause';
-    return;
-  }
-  stopNarration();
-  const parts = [...article.querySelectorAll('h1,.prose h2,.prose p')].flatMap(node =>
-    node.textContent.trim().match(/[^.!?]+[.!?]+|[^.!?]+$/g) || []);
-  const session = {button, paused:false, index:0};
-  narration = session;
-  function speakNext() {
-    if (narration !== session) return;
-    if (session.index >= parts.length) { stopNarration(); return; }
-    const utterance = new SpeechSynthesisUtterance(parts[session.index++]);
-    session.utterance = utterance;
-    utterance.lang = document.documentElement.lang || 'en';
-    utterance.onend = speakNext;
-    utterance.onerror = () => {
-      if (narration !== session) return;
-      stopNarration();
-      showFeedback('Read aloud is unavailable on this device.');
-    };
-    speech.speak(utterance);
-  }
-  button.textContent = 'Pause';
-  speakNext();
-}
 window.addEventListener('pagehide',stopNarration);
 async function shareStory(title,url) {
   if (navigator.share) {
@@ -1252,9 +958,9 @@ for (const article of document.querySelectorAll('.reader')) {
   url.hash = article.id;
   const button = document.createElement('button');
   button.textContent = 'Listen';
-  button.disabled = !(speech && window.SpeechSynthesisUtterance);
+  button.disabled = !canNarrate;
   if (button.disabled) button.title = 'Read aloud is unavailable in this browser';
-  button.onclick = () => listen(article,button);
+  button.onclick = () => listen(article, button, showFeedback);
   const print = document.createElement('button');
   print.textContent = 'Print';
   print.onclick = () => window.print();
@@ -1420,4 +1126,3 @@ if ('serviceWorker' in navigator && window.isSecureContext && location.protocol 
 fetchBrief();
 document.addEventListener('visibilitychange', () => { if (!document.hidden) fetchBrief(); });
 setInterval(() => { if (!document.hidden) fetchBrief(); }, 15*60*1000);
-</script></body></html>

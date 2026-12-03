@@ -1,6 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="application-name" content="Minimal Content Reader"><meta name="theme-color" content="#101010"><link rel="alternate" type="application/atom+xml" title="Minimal Reader essays" href="/feed.xml"><link rel="manifest" href="/manifest.json"><link rel="icon" href="/icon-192.png"><link rel="apple-touch-icon" href="/icon-192.png"><title>Minimal Content Reader</title><style>
-.flex{display:flex}.flex-col{flex-direction:column}.items-center{align-items:center}.justify-between{justify-content:space-between}.fixed{position:fixed}.rounded-lg{border-radius:.5rem}.px-4{padding-inline:1rem}.py-2{padding-block:.5rem}
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="application-name" content="Minimal Content Reader"><meta name="theme-color" content="#101010"><link rel="alternate" type="application/atom+xml" title="Minimal Reader essays" href="/feed.xml"><link rel="manifest" href="/manifest.json"><link rel="icon" href="/icon-192.png"><link rel="apple-touch-icon" href="/icon-192.png"><title>Minimal Content Reader</title><style>.flex{display:flex}.flex-col{flex-direction:column}.items-center{align-items:center}.justify-between{justify-content:space-between}.fixed{position:fixed}.rounded-lg{border-radius:.5rem}.px-4{padding-inline:1rem}.py-2{padding-block:.5rem}
 *{box-sizing:border-box}
 html{background:#f6f6f3;color:#20211f}
 body{margin:0;font:16px/1.5 Inter,"Helvetica Neue",Arial,sans-serif}
@@ -178,7 +177,7 @@ html[data-theme=contrast] input::placeholder{color:#ddd}
 <symbol id="drawing-offline" viewBox="0 0 300 180"><g transform="rotate(-6 150 90)"><rect x="52" y="39" width="190" height="109" rx="16" fill="#303030"/><rect x="60" y="46" width="174" height="91" rx="10" fill="#fafafa"/><path d="M63 108l41-38 32 25 22-18 74 45M63 121l51-23 30 15 45-19 42 29M119 47v89m8-89v88M188 47v88m7-88v88"/><circle cx="160" cy="65" r="9"/><path d="M89 153h108m-89 7h49"/></g></symbol>
 <symbol id="drawing-walk" viewBox="0 0 300 180"><g transform="rotate(-8 150 90)"><path fill="#fff" d="M44 60l61-24 66 20 65-19 13 94-69 21-65-24-59 24z"/><path d="M105 36l10 92m56-72l9 96M60 84l32-11m-27 24l22-8m100 35l32-11" /><path d="M82 116q2-34 36-26t42-10 40-4" stroke-dasharray="4 6"/><path fill="#262626" d="M202 89s-21-23-19-36c2-22 35-23 38 0 1 13-19 36-19 36z"/><circle cx="202" cy="55" r="7" fill="#fff"/></g></symbol>
 <symbol id="drawing-handles" viewBox="0 0 300 180"><g transform="rotate(-9 150 90)"><rect x="119" y="27" width="60" height="127" rx="12" fill="#303030"/><rect x="115" y="23" width="60" height="127" rx="12" fill="white"/><circle cx="145" cy="61" r="16"/><path fill="#fff" d="M146 54l73 4q12 2 9 12-2 7-13 6l-72-7q-11-6 3-15z"/><path d="M154 60l62 5"/><circle cx="145" cy="114" r="9"/><path d="M145 111v9m-2-86h4m-4 104h4M90 59l11 3m-6-20l8 7m-12 26l11-3"/></g></symbol>
-<symbol id="drawing-notes" viewBox="0 0 300 180"><g transform="rotate(-12 150 90)"><path fill="#272727" d="M82 36h119v119H82z"/><path fill="#fff" d="M77 30h119v119H77z"/><path d="M98 31v117m12-92h64m-63 12h53m-52 12h58m-58 14h34"/><path d="M72 45h15m-15 18h15m-15 18h15m-15 18h15m-15 18h15m-15 18h15" stroke-width="5"/><path fill="#fff" d="M139 131l9-20 57-74 10 8-58 75z"/><path fill="#222" d="M139 131l5-10 5 4zM205 37l5-7 10 8-5 7z"/></g></symbol></defs></svg><header class="flex items-center justify-between"><a class="brand" href="#feed"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 5q5-1 9 3 4-4 9-3v13q-5-1-9 2-4-3-9-2zM12 8v12"/></svg></span>Minimal Reader</a><div class="theme-options" role="group" aria-label="Color theme"><button type="button" data-tone="light">Light</button><button type="button" data-tone="dark">Dark</button><button type="button" data-tone="sepia">Sepia</button><button type="button" data-tone="contrast">High contrast</button></div><span class="version">V. 0.1.0</span></header><span id="offline-badge" role="status" hidden>Offline</span><aside id="update-toast" aria-label="App update" hidden><span role="status">New version available</span><button type="button">Reload</button></aside><div id="reading-meter" aria-hidden="true" hidden></div><div id="save-feedback" aria-hidden="true" class="fixed rounded-lg px-4 py-2"></div><dialog id="comfort" aria-labelledby="comfort-title"><form method="dialog"><h2 id="comfort-title">Reading comfort</h2><button class="end">Done</button></form><div id="comfort-fields"></div><p id="comfort-preview">A good story gives you room to pause between the lines.</p></dialog><dialog id="feed-settings" aria-labelledby="settings-title"><form method="dialog"><h2 id="settings-title">Feed settings</h2><button class="end">Done</button></form><fieldset id="section-settings"><legend>Show sections</legend></fieldset><fieldset id="mute-settings"><legend>Mute sources</legend></fieldset></dialog><dialog id="organizer" aria-label="Organize bookmark"><h2 id="organize-title"></h2><form><label>Folder<input id="folder-name" placeholder="Folder name"></label><label>Tags<input id="tag-names" placeholder="Separate tags with commas"></label><div><button class="end" type="button" id="cancel-organize">Cancel</button> <button class="end">Save changes</button></div></form></dialog><main id="main-content" tabindex="-1"><section id="feed"><div class="edition-hero"><div class="issue-line flex items-center justify-between"><b>THE DAILY EDITION</b><span id="edition-date"></span></div><h1 class="masthead">The Reading Room<span>.</span></h1><div class="hero-art" aria-hidden="true"><svg class="artwork" viewBox="0 0 300 180"><use href="#drawing-attention"/></svg></div></div><section class="reading-habit" aria-labelledby="habit-title"><div><h2 id="habit-title">Reading stats</h2><p id="habit-stats"></p></div><button class="end" id="surprise">Surprise me</button></section><a id="continue-link" class="end" hidden><small>Continue reading</small><strong></strong></a><button class="end library-open" id="open-highlights">My highlights</button> <button id="open-settings" class="end library-open" aria-haspopup="dialog">Settings</button><div class="controls"><label class="search flex items-center"><kbd aria-hidden="true">/</kbd><span aria-hidden="true">⌕</span><input type="search" aria-label="Search news and essays" placeholder="Search news and essays"></label><nav class="tabs" aria-label="Browse topics"><button data-filter="All" aria-pressed="true">All</button><button data-filter="News" aria-pressed="false">News</button><button data-filter="Sports" aria-pressed="false">Sports</button><button data-filter="Gaming" aria-pressed="false">Gaming</button><button data-filter="Science &amp; Tech" aria-pressed="false">Science &amp; Tech</button><button data-filter="Anime" aria-pressed="false">Anime</button><button data-filter="Culture" aria-pressed="false">Culture</button><button data-filter="Everyday life" aria-pressed="false">Everyday life</button><button data-filter="Saved" aria-pressed="false">Saved</button><button data-filter="Unread" aria-pressed="false">Unread</button></nav></div><div id="saved-kinds" hidden role="group" aria-label="Saved items"><button class="end" data-kind="News" aria-pressed="true">News</button> <button class="end" data-kind="Essays" aria-pressed="false">Essays</button> <select id="folder-filter" aria-label="Filter by folder"></select> <select id="tag-filter" aria-label="Filter by tag"></select> <button class="end" id="export-saved">Export saved as Markdown</button></div><section id="brief" aria-labelledby="brief-title"><div class="brief-head"><h2 id="brief-title">Today’s Brief</h2><small id="checked"></small></div><span role="status"></span><div id="brief-loader" role="status" aria-label="Loading headlines" hidden><i></i><i></i></div><div id="daily-stories" class="dispatches"></div><p id="brief-empty" hidden></p><details id="earlier" hidden><summary>Earlier headlines</summary><div class="dispatches"></div></details></section><h2 class="collection-title">The reading collection</h2><div class="cards"><div class="card" data-topic="News" data-id="edition-1"><a href="#edition-1"><div class="picture"><svg class="artwork" viewBox="0 0 300 180" aria-hidden="true"><use href="#drawing-attention"/></svg></div><div class="cardtext"><small>News</small><h2>How to read a developing story</h2><span class="time">1 min read</span></div></a></div>
+<symbol id="drawing-notes" viewBox="0 0 300 180"><g transform="rotate(-12 150 90)"><path fill="#272727" d="M82 36h119v119H82z"/><path fill="#fff" d="M77 30h119v119H77z"/><path d="M98 31v117m12-92h64m-63 12h53m-52 12h58m-58 14h34"/><path d="M72 45h15m-15 18h15m-15 18h15m-15 18h15m-15 18h15m-15 18h15" stroke-width="5"/><path fill="#fff" d="M139 131l9-20 57-74 10 8-58 75z"/><path fill="#222" d="M139 131l5-10 5 4zM205 37l5-7 10 8-5 7z"/></g></symbol></defs></svg><header class="flex items-center justify-between"><a class="brand" href="#feed"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 5q5-1 9 3 4-4 9-3v13q-5-1-9 2-4-3-9-2zM12 8v12"/></svg></span>Minimal Reader</a><div class="theme-options" role="group" aria-label="Color theme"><button type="button" data-tone="light">Light</button><button type="button" data-tone="dark">Dark</button><button type="button" data-tone="sepia">Sepia</button><button type="button" data-tone="contrast">High contrast</button></div><span class="version">V. 0.1.1</span></header><span id="offline-badge" role="status" hidden>Offline</span><aside id="update-toast" aria-label="App update" hidden><span role="status">New version available</span><button type="button">Reload</button></aside><div id="reading-meter" aria-hidden="true" hidden></div><div id="save-feedback" aria-hidden="true" class="fixed rounded-lg px-4 py-2"></div><dialog id="comfort" aria-labelledby="comfort-title"><form method="dialog"><h2 id="comfort-title">Reading comfort</h2><button class="end">Done</button></form><div id="comfort-fields"></div><p id="comfort-preview">A good story gives you room to pause between the lines.</p></dialog><dialog id="feed-settings" aria-labelledby="settings-title"><form method="dialog"><h2 id="settings-title">Feed settings</h2><button class="end">Done</button></form><fieldset id="section-settings"><legend>Show sections</legend></fieldset><fieldset id="mute-settings"><legend>Mute sources</legend></fieldset></dialog><dialog id="organizer" aria-label="Organize bookmark"><h2 id="organize-title"></h2><form><label>Folder<input id="folder-name" placeholder="Folder name"></label><label>Tags<input id="tag-names" placeholder="Separate tags with commas"></label><div><button class="end" type="button" id="cancel-organize">Cancel</button> <button class="end">Save changes</button></div></form></dialog><main id="main-content" tabindex="-1"><section id="feed"><div class="edition-hero"><div class="issue-line flex items-center justify-between"><b>THE DAILY EDITION</b><span id="edition-date"></span></div><h1 class="masthead">The Reading Room<span>.</span></h1><div class="hero-art" aria-hidden="true"><svg class="artwork" viewBox="0 0 300 180"><use href="#drawing-attention"/></svg></div></div><section class="reading-habit" aria-labelledby="habit-title"><div><h2 id="habit-title">Reading stats</h2><p id="habit-stats"></p></div><button class="end" id="surprise">Surprise me</button></section><a id="continue-link" class="end" hidden><small>Continue reading</small><strong></strong></a><button class="end library-open" id="open-highlights">My highlights</button> <button id="open-settings" class="end library-open" aria-haspopup="dialog">Settings</button><div class="controls"><label class="search flex items-center"><kbd aria-hidden="true">/</kbd><span aria-hidden="true">⌕</span><input type="search" aria-label="Search news and essays" placeholder="Search news and essays"></label><nav class="tabs" aria-label="Browse topics"><button data-filter="All" aria-pressed="true">All</button><button data-filter="News" aria-pressed="false">News</button><button data-filter="Sports" aria-pressed="false">Sports</button><button data-filter="Gaming" aria-pressed="false">Gaming</button><button data-filter="Science &amp; Tech" aria-pressed="false">Science &amp; Tech</button><button data-filter="Anime" aria-pressed="false">Anime</button><button data-filter="Culture" aria-pressed="false">Culture</button><button data-filter="Everyday life" aria-pressed="false">Everyday life</button><button data-filter="Saved" aria-pressed="false">Saved</button><button data-filter="Unread" aria-pressed="false">Unread</button></nav></div><div id="saved-kinds" hidden role="group" aria-label="Saved items"><button class="end" data-kind="News" aria-pressed="true">News</button> <button class="end" data-kind="Essays" aria-pressed="false">Essays</button> <select id="folder-filter" aria-label="Filter by folder"></select> <select id="tag-filter" aria-label="Filter by tag"></select> <button class="end" id="export-saved">Export saved as Markdown</button></div><section id="brief" aria-labelledby="brief-title"><div class="brief-head"><h2 id="brief-title">Today’s Brief</h2><small id="checked"></small></div><span role="status"></span><div id="brief-loader" role="status" aria-label="Loading headlines" hidden><i></i><i></i></div><div id="daily-stories" class="dispatches"></div><p id="brief-empty" hidden></p><details id="earlier" hidden><summary>Earlier headlines</summary><div class="dispatches"></div></details></section><h2 class="collection-title">The reading collection</h2><div class="cards"><div class="card" data-topic="News" data-id="edition-1"><a href="#edition-1"><div class="picture"><svg class="artwork" viewBox="0 0 300 180" aria-hidden="true"><use href="#drawing-attention"/></svg></div><div class="cardtext"><small>News</small><h2>How to read a developing story</h2><span class="time">1 min read</span></div></a></div>
 <div class="card" data-topic="News" data-id="edition-2"><a href="#edition-2"><div class="picture"><svg class="artwork" viewBox="0 0 300 180" aria-hidden="true"><use href="#drawing-notes"/></svg></div><div class="cardtext"><small>News</small><h2>What makes a number newsworthy?</h2><span class="time">1 min read</span></div></a></div>
 <div class="card" data-topic="Sports" data-id="edition-3"><a href="#edition-3"><div class="picture"><svg class="artwork" viewBox="0 0 300 180" aria-hidden="true"><use href="#drawing-attention"/></svg></div><div class="cardtext"><small>Sports</small><h2>The quiet pressure of a maiden over</h2><span class="time">1 min read</span></div></a></div>
 <div class="card" data-topic="Sports" data-id="edition-4"><a href="#edition-4"><div class="picture"><svg class="artwork" viewBox="0 0 300 180" aria-hidden="true"><use href="#drawing-walk"/></svg></div><div class="cardtext"><small>Sports</small><h2>Why a relay is won between runners</h2><span class="time">1 min read</span></div></a></div>
@@ -285,1245 +284,1280 @@ html[data-theme=contrast] input::placeholder{color:#ddd}
 <h2>Describe the last thing you saw</h2>
 <p>Write the action you took, what you expected and what actually happened. “Searching for tea with a space at the end hides the tea article” leaves a small experiment that someone else can repeat.</p>
 <h2>Leave a first move</h2>
-<p>End with one thing to try when you return. Mine was “compare the input before and after trimming spaces”. I could open the notebook, run the experiment and start thinking again. An unfinished idea is easier to pick up when it has an edge you can hold.</p></div><a class="end" href="#feed">← Reading room</a></article></main><dialog id="highlights-panel" aria-labelledby="highlights-title"><form method="dialog"><h2 id="highlights-title">My highlights</h2><button class="end">Close</button></form><input type="search" id="highlight-query" aria-label="Search highlights" placeholder="Search titles, highlights or notes"> <button class="end" id="export-highlights">Export all as Markdown</button><div id="highlights-list"></div></dialog><aside class="backup"><details><summary>Backup &amp; restore</summary><p>Keep a copy of your highlights, notes, bookmarks and reading progress.</p><button class="end" id="export-data">Export backup</button> <button class="end" id="import-data">Restore backup</button><input hidden type="file" accept=".json,application/json" id="backup-file"><span role="status" id="backup-status"></span></details></aside><footer><span>Minimal Content Reader</span><span>V. 0.1.0</span> <a href="/feed.xml">Essay feed</a></footer><script type="application/json" id="initial-brief">{"updated":"2026-12-01T05:35:52.963703+00:00","stories":[{"published":"2026-12-01T05:03:43+00:00","url":"https://www.bbc.co.uk/news/articles/c6wy07zjwkkro?at_medium=RSS&at_campaign=rss","section":"News","publisher":"BBC News","title":"Greens become official opposition in Australian state for first time","summary":"The Greens' milestone in Victoria came as support for the Labor Party collapsed in state elections."},{"published":"2026-12-01T04:29:25+00:00","url":"https://www.bbc.co.uk/sport/football/articles/crz6qn97ydjdo?at_medium=RSS&at_campaign=rss","section":"Sports","publisher":"BBC Sport","title":"ICan Wales shock Grainger in World Cup play-off?","summary":"A reunion with former boss Gemma Grainger is an interesting subplot in Wales' Women's World Cup play-off final against Norway."},{"published":"2026-12-01T03:34:54+00:00","url":"https://www.bbc.co.uk/news/articles/c6wy9prq22jgo?at_medium=RSS&at_campaign=rss","section":"News","publisher":"BBC News","title":"Pregnant inmate who took police vehicle recaptured in New Mexico","summary":"Rebecca Taylor made her escape last week while being taken back to prison from a prenatal appointment."},{"published":"2026-12-01T02:05:08+00:00","url":"https://www.bbc.co.uk/news/articles/cvze760e47ddo?at_medium=RSS&at_campaign=rss","section":"News","publisher":"BBC News","title":"Los Angeles braces for 'life-threatening' storms and flash floods","summary":"Los Angeles is bracing for a powerful winter storm just days after California was rocked by a powerful earthquake and record-high tidal","sections":["News","Science & Tech"]},{"published":"2026-12-01T01:11:55+00:00","url":"https://www.bbc.co.uk/news/articles/c6zjrp3lk84zo?at_medium=RSS&at_campaign=rss","section":"News","publisher":"BBC News","title":"North Korea's Kim Jong Un heads to China for state visit","summary":"This would mark Kim's second meeting with Xi Jinping this year, after Xi's trip to Pyongyang in June."},{"published":"2026-12-01T00:57:54+00:00","url":"https://www.bbc.co.uk/news/articles/ck9d762pew2zo?at_medium=RSS&at_campaign=rss","section":"News","publisher":"BBC News","title":"Bodies of woman and two children found in Sydney a day after husband drowned while fishing","summary":"Two children have been found dead in an apartment hours after their mother's body was pulled from the ocean."},{"published":"2026-11-30T22:53:20+00:00","url":"https://www.bbc.co.uk/news/articles/cmgreqerdz75o?at_medium=RSS&at_campaign=rss","section":"Science & Tech","publisher":"BBC Science","title":"Nearly 200 rescued from flooded retail park as rain sweeps across Scotland","summary":"Firefighters used inflatable boats to ferry dozens of people to safety after they were stranded at the Queen's Drive Retail Park in"},{"published":"2026-11-30T22:51:34+00:00","url":"https://www.bbc.co.uk/news/articles/cmvg2vvjpwv6o?at_medium=RSS&at_campaign=rss","section":"Culture","publisher":"BBC Culture","title":"Dirty Sanchez co-star 'overwhelmed' by support for Pancho ahead of funeral","summary":"Mathew Pritchard says he's known Pancho since he was 14 and saw him as a little brother."},{"published":"2026-11-30T22:43:06+00:00","url":"https://www.bbc.co.uk/sport/snooker/articles/cry490qk24xyo?at_medium=RSS&at_campaign=rss","section":"Sports","publisher":"BBC Sport","title":"Wu holds off Holt as Ding stuns Carter at UK Championship","summary":"World champion Wu Yize holds off a spirited Michael Holt fightback to win 6-5 in a decider as he books his place"},{"published":"2026-11-30T22:33:20+00:00","url":"https://www.bbc.co.uk/news/articles/cjn50165p149o?at_medium=RSS&at_campaign=rss","section":"Culture","publisher":"BBC Culture","title":"Death of former manager Paul McGuinness an 'incalculable loss' - U2","summary":"Paul McGuinness, who managed U2 for 35 years, has died aged 75."},{"published":"2026-11-30T22:31:20+00:00","url":"https://www.bbc.co.uk/sport/football/articles/crwy45v0x139o?at_medium=RSS&at_campaign=rss","section":"Sports","publisher":"BBC Sport","title":"Palace & Sunderland eye Richarlison - Tuesday's gossip","summary":"Tottenham forward Richarlison is the subject of more interest from Premier League clubs, Brighton eye two rising stars from Barcelona, Brentford are"},{"published":"2026-11-30T22:02:59+00:00","url":"https://www.bbc.co.uk/news/articles/c6rrgeevnw8lo?at_medium=RSS&at_campaign=rss","section":"Culture","publisher":"BBC Culture","title":"'Slopaganda' named Oxford word of the year 2026","summary":"It describes low quality propaganda produced using AI and distributed online, said Oxford University Press."},{"published":"2026-11-30T21:47:33+00:00","url":"https://www.bbc.co.uk/news/articles/cmze7604xre3o?at_medium=RSS&at_campaign=rss","section":"Culture","publisher":"BBC Culture","title":"Fashion Awards 2026: Stars on the red carpet in pictures","summary":"Some of the best looks from the 2026 Fashion Awards in London's Royal Albert Hall."},{"published":"2026-11-30T21:44:15+00:00","url":"https://www.bbc.co.uk/sport/american-football/articles/c5gm3xepg2x2o?at_medium=RSS&at_campaign=rss","section":"Sports","publisher":"BBC Sport","title":"Browns quarterback Watson's season ended by injury","summary":"Deshaun Watson's turbulent spell with the Cleveland Browns might be over having been ruled out for the rest of the NFL season"},{"published":"2026-11-30T21:06:40+00:00","url":"https://www.bbc.co.uk/sport/american-football/articles/crp3ed8qq32vo?at_medium=RSS&at_campaign=rss","section":"Sports","publisher":"BBC Sport","title":"Broncos 'shocked' by death of defensive coach Cain","summary":"The Denver Broncos are in mourning after the \"sudden\" death of defensive line coach Jamar Cain aged 46."},{"published":"2026-11-30T20:25:07+00:00","url":"https://www.bbc.co.uk/news/articles/cr0jxd6w5zevo?at_medium=RSS&at_campaign=rss","section":"Culture","publisher":"BBC Culture","title":"Rihanna speaks about 'terrifying' drive-by shooting at her home for first time","summary":"A 36-year-old woman has been charged with attempted murder for the shooting in March."},{"published":"2026-11-30T19:38:01+00:00","url":"https://www.bbc.co.uk/news/videos/c539g7w8lmjno?at_medium=RSS&at_campaign=rss","section":"Science & Tech","publisher":"BBC Science","title":"Watch: Moment jack-knifed lorry crashes into SUV in Colorado","summary":"No one was injured in the crash, and the lorry driver was cited for careless driving after state troopers said speed was"},{"published":"2026-11-30T06:28:01+00:00","url":"https://www.bbc.co.uk/news/articles/cmn0lrpgd5k9o?at_medium=RSS&at_campaign=rss","section":"Science & Tech","publisher":"BBC Science","title":"'Artificial light threatens bat populations'","summary":"A new study finds 251 genes are more active in bats exposed to lighting, including stress triggers."},{"published":"2026-11-30T06:09:29+00:00","url":"https://www.bbc.co.uk/news/articles/c6vg2vw4mee9o?at_medium=RSS&at_campaign=rss","section":"Science & Tech","publisher":"BBC Science","title":"Scientist, 100, protects rare plant 70 years on","summary":"Teams are working to survey and conserve rare species of Lady's mantle in Teesdale and Weardale."},{"published":"2026-11-29T08:00:03+00:00","url":"https://www.theguardian.com/games/2026/nov/29/over-40s-gamers-struggling-to-enjoy-gta-vi-world-of-crime","section":"Gaming","publisher":"The Guardian","title":"‘The human in me feels bad’: the over-40s gamers struggling to enjoy GTA VI’s world of crime","summary":"Many are returning to Leonida’s violent underworld with less spare time and more worries about its family-unfriendly themes After putting his kids"},{"published":"2026-11-28T07:00:34+00:00","url":"https://www.theguardian.com/commentisfree/2026/nov/28/grand-theft-anthropic-gta-fightback-against-ai","section":"Gaming","publisher":"The Guardian","title":"Grand Theft Anthropic: how GTA can inspire a fightback against AI | Alexander Hurst","summary":"Tech billionaires are taking us for a ride. But new ‘poison pill’ software could help shield human-made creative output from hijacking Grand"},{"published":"2026-11-27T14:00:13+00:00","url":"https://www.theguardian.com/games/2026/nov/27/legend-zelda-ocarina-of-time-grand-theft-auto-vi-six-dominik-diamond","section":"Gaming","publisher":"The Guardian","title":"It’s the biggest ever month for video games – so why am I playing a title from 2006? | Dominik Diamond","summary":"While everyone else is giddy over Zelda and GTA, Dominik Diamond finds himself behind the times on a Nintendo Wii I find"},{"published":"2026-11-27T10:15:20+00:00","url":"https://www.theguardian.com/games/2026/nov/27/gta-grand-theft-auto-clones","section":"Gaming","publisher":"The Guardian","title":"GTA in Istanbul? Meet the game developers bringing virtual crime chaos to their home cities","summary":"From Helsinki to Istanbul, independent developers are putting Grand Theft Auto-style action on their home streets, and without billion-dollar budgets. They tell"},{"published":"2026-11-26T12:00:34+00:00","url":"https://www.theguardian.com/games/2026/nov/26/dressmaker-review-delightful-business-sim-is-a-cut-above","section":"Gaming","publisher":"The Guardian","title":"Dressmaker review – delightful business sim is a cut above","summary":"PC; Cosy Lives/Free Lives Catering to the exacting whims of a small town preparing for some grand visitors presents absorbing, beautifully designed"}]}</script><script>
-const feed = document.getElementById('feed');
-document.body.classList.add('interactive');
-history.scrollRestoration = 'manual';
-
-function showPage() {
-  const current = document.getElementById(location.hash.slice(1));
-  const reading = current?.classList.contains('reader') || false;
-  if (activeReader !== current) stopNarration();
-  pauseReading();
-  activeReader = null;
-  feed.hidden = reading;
-  for (const article of document.querySelectorAll('.reader')) {
-    article.classList.toggle('active', reading && article === current);
+<p>End with one thing to try when you return. Mine was “compare the input before and after trimming spaces”. I could open the notebook, run the experiment and start thinking again. An unfinished idea is easier to pick up when it has an edge you can hold.</p></div><a class="end" href="#feed">← Reading room</a></article></main><dialog id="highlights-panel" aria-labelledby="highlights-title"><form method="dialog"><h2 id="highlights-title">My highlights</h2><button class="end">Close</button></form><input type="search" id="highlight-query" aria-label="Search highlights" placeholder="Search titles, highlights or notes"> <button class="end" id="export-highlights">Export all as Markdown</button><div id="highlights-list"></div></dialog><aside class="backup"><details><summary>Backup &amp; restore</summary><p>Keep a copy of your highlights, notes, bookmarks and reading progress.</p><button class="end" id="export-data">Export backup</button> <button class="end" id="import-data">Restore backup</button><input hidden type="file" accept=".json,application/json" id="backup-file"><span role="status" id="backup-status"></span></details></aside><footer><span>Minimal Content Reader</span><span>V. 0.1.1</span> <a href="/feed.xml">Essay feed</a></footer><script type="application/json" id="initial-brief">{"updated":"2026-12-01T05:35:52.963703+00:00","stories":[{"published":"2026-12-01T05:03:43+00:00","url":"https://www.bbc.co.uk/news/articles/c6wy07zjwkkro?at_medium=RSS&at_campaign=rss","section":"News","publisher":"BBC News","title":"Greens become official opposition in Australian state for first time","summary":"The Greens' milestone in Victoria came as support for the Labor Party collapsed in state elections."},{"published":"2026-12-01T04:29:25+00:00","url":"https://www.bbc.co.uk/sport/football/articles/crz6qn97ydjdo?at_medium=RSS&at_campaign=rss","section":"Sports","publisher":"BBC Sport","title":"ICan Wales shock Grainger in World Cup play-off?","summary":"A reunion with former boss Gemma Grainger is an interesting subplot in Wales' Women's World Cup play-off final against Norway."},{"published":"2026-12-01T03:34:54+00:00","url":"https://www.bbc.co.uk/news/articles/c6wy9prq22jgo?at_medium=RSS&at_campaign=rss","section":"News","publisher":"BBC News","title":"Pregnant inmate who took police vehicle recaptured in New Mexico","summary":"Rebecca Taylor made her escape last week while being taken back to prison from a prenatal appointment."},{"published":"2026-12-01T02:05:08+00:00","url":"https://www.bbc.co.uk/news/articles/cvze760e47ddo?at_medium=RSS&at_campaign=rss","section":"News","publisher":"BBC News","title":"Los Angeles braces for 'life-threatening' storms and flash floods","summary":"Los Angeles is bracing for a powerful winter storm just days after California was rocked by a powerful earthquake and record-high tidal","sections":["News","Science & Tech"]},{"published":"2026-12-01T01:11:55+00:00","url":"https://www.bbc.co.uk/news/articles/c6zjrp3lk84zo?at_medium=RSS&at_campaign=rss","section":"News","publisher":"BBC News","title":"North Korea's Kim Jong Un heads to China for state visit","summary":"This would mark Kim's second meeting with Xi Jinping this year, after Xi's trip to Pyongyang in June."},{"published":"2026-12-01T00:57:54+00:00","url":"https://www.bbc.co.uk/news/articles/ck9d762pew2zo?at_medium=RSS&at_campaign=rss","section":"News","publisher":"BBC News","title":"Bodies of woman and two children found in Sydney a day after husband drowned while fishing","summary":"Two children have been found dead in an apartment hours after their mother's body was pulled from the ocean."},{"published":"2026-11-30T22:53:20+00:00","url":"https://www.bbc.co.uk/news/articles/cmgreqerdz75o?at_medium=RSS&at_campaign=rss","section":"Science & Tech","publisher":"BBC Science","title":"Nearly 200 rescued from flooded retail park as rain sweeps across Scotland","summary":"Firefighters used inflatable boats to ferry dozens of people to safety after they were stranded at the Queen's Drive Retail Park in"},{"published":"2026-11-30T22:51:34+00:00","url":"https://www.bbc.co.uk/news/articles/cmvg2vvjpwv6o?at_medium=RSS&at_campaign=rss","section":"Culture","publisher":"BBC Culture","title":"Dirty Sanchez co-star 'overwhelmed' by support for Pancho ahead of funeral","summary":"Mathew Pritchard says he's known Pancho since he was 14 and saw him as a little brother."},{"published":"2026-11-30T22:43:06+00:00","url":"https://www.bbc.co.uk/sport/snooker/articles/cry490qk24xyo?at_medium=RSS&at_campaign=rss","section":"Sports","publisher":"BBC Sport","title":"Wu holds off Holt as Ding stuns Carter at UK Championship","summary":"World champion Wu Yize holds off a spirited Michael Holt fightback to win 6-5 in a decider as he books his place"},{"published":"2026-11-30T22:33:20+00:00","url":"https://www.bbc.co.uk/news/articles/cjn50165p149o?at_medium=RSS&at_campaign=rss","section":"Culture","publisher":"BBC Culture","title":"Death of former manager Paul McGuinness an 'incalculable loss' - U2","summary":"Paul McGuinness, who managed U2 for 35 years, has died aged 75."},{"published":"2026-11-30T22:31:20+00:00","url":"https://www.bbc.co.uk/sport/football/articles/crwy45v0x139o?at_medium=RSS&at_campaign=rss","section":"Sports","publisher":"BBC Sport","title":"Palace & Sunderland eye Richarlison - Tuesday's gossip","summary":"Tottenham forward Richarlison is the subject of more interest from Premier League clubs, Brighton eye two rising stars from Barcelona, Brentford are"},{"published":"2026-11-30T22:02:59+00:00","url":"https://www.bbc.co.uk/news/articles/c6rrgeevnw8lo?at_medium=RSS&at_campaign=rss","section":"Culture","publisher":"BBC Culture","title":"'Slopaganda' named Oxford word of the year 2026","summary":"It describes low quality propaganda produced using AI and distributed online, said Oxford University Press."},{"published":"2026-11-30T21:47:33+00:00","url":"https://www.bbc.co.uk/news/articles/cmze7604xre3o?at_medium=RSS&at_campaign=rss","section":"Culture","publisher":"BBC Culture","title":"Fashion Awards 2026: Stars on the red carpet in pictures","summary":"Some of the best looks from the 2026 Fashion Awards in London's Royal Albert Hall."},{"published":"2026-11-30T21:44:15+00:00","url":"https://www.bbc.co.uk/sport/american-football/articles/c5gm3xepg2x2o?at_medium=RSS&at_campaign=rss","section":"Sports","publisher":"BBC Sport","title":"Browns quarterback Watson's season ended by injury","summary":"Deshaun Watson's turbulent spell with the Cleveland Browns might be over having been ruled out for the rest of the NFL season"},{"published":"2026-11-30T21:06:40+00:00","url":"https://www.bbc.co.uk/sport/american-football/articles/crp3ed8qq32vo?at_medium=RSS&at_campaign=rss","section":"Sports","publisher":"BBC Sport","title":"Broncos 'shocked' by death of defensive coach Cain","summary":"The Denver Broncos are in mourning after the \"sudden\" death of defensive line coach Jamar Cain aged 46."},{"published":"2026-11-30T20:25:07+00:00","url":"https://www.bbc.co.uk/news/articles/cr0jxd6w5zevo?at_medium=RSS&at_campaign=rss","section":"Culture","publisher":"BBC Culture","title":"Rihanna speaks about 'terrifying' drive-by shooting at her home for first time","summary":"A 36-year-old woman has been charged with attempted murder for the shooting in March."},{"published":"2026-11-30T19:38:01+00:00","url":"https://www.bbc.co.uk/news/videos/c539g7w8lmjno?at_medium=RSS&at_campaign=rss","section":"Science & Tech","publisher":"BBC Science","title":"Watch: Moment jack-knifed lorry crashes into SUV in Colorado","summary":"No one was injured in the crash, and the lorry driver was cited for careless driving after state troopers said speed was"},{"published":"2026-11-30T06:28:01+00:00","url":"https://www.bbc.co.uk/news/articles/cmn0lrpgd5k9o?at_medium=RSS&at_campaign=rss","section":"Science & Tech","publisher":"BBC Science","title":"'Artificial light threatens bat populations'","summary":"A new study finds 251 genes are more active in bats exposed to lighting, including stress triggers."},{"published":"2026-11-30T06:09:29+00:00","url":"https://www.bbc.co.uk/news/articles/c6vg2vw4mee9o?at_medium=RSS&at_campaign=rss","section":"Science & Tech","publisher":"BBC Science","title":"Scientist, 100, protects rare plant 70 years on","summary":"Teams are working to survey and conserve rare species of Lady's mantle in Teesdale and Weardale."},{"published":"2026-11-29T08:00:03+00:00","url":"https://www.theguardian.com/games/2026/nov/29/over-40s-gamers-struggling-to-enjoy-gta-vi-world-of-crime","section":"Gaming","publisher":"The Guardian","title":"‘The human in me feels bad’: the over-40s gamers struggling to enjoy GTA VI’s world of crime","summary":"Many are returning to Leonida’s violent underworld with less spare time and more worries about its family-unfriendly themes After putting his kids"},{"published":"2026-11-28T07:00:34+00:00","url":"https://www.theguardian.com/commentisfree/2026/nov/28/grand-theft-anthropic-gta-fightback-against-ai","section":"Gaming","publisher":"The Guardian","title":"Grand Theft Anthropic: how GTA can inspire a fightback against AI | Alexander Hurst","summary":"Tech billionaires are taking us for a ride. But new ‘poison pill’ software could help shield human-made creative output from hijacking Grand"},{"published":"2026-11-27T14:00:13+00:00","url":"https://www.theguardian.com/games/2026/nov/27/legend-zelda-ocarina-of-time-grand-theft-auto-vi-six-dominik-diamond","section":"Gaming","publisher":"The Guardian","title":"It’s the biggest ever month for video games – so why am I playing a title from 2006? | Dominik Diamond","summary":"While everyone else is giddy over Zelda and GTA, Dominik Diamond finds himself behind the times on a Nintendo Wii I find"},{"published":"2026-11-27T10:15:20+00:00","url":"https://www.theguardian.com/games/2026/nov/27/gta-grand-theft-auto-clones","section":"Gaming","publisher":"The Guardian","title":"GTA in Istanbul? Meet the game developers bringing virtual crime chaos to their home cities","summary":"From Helsinki to Istanbul, independent developers are putting Grand Theft Auto-style action on their home streets, and without billion-dollar budgets. They tell"},{"published":"2026-11-26T12:00:34+00:00","url":"https://www.theguardian.com/games/2026/nov/26/dressmaker-review-delightful-business-sim-is-a-cut-above","section":"Gaming","publisher":"The Guardian","title":"Dressmaker review – delightful business sim is a cut above","summary":"PC; Cosy Lives/Free Lives Catering to the exacting whims of a small town preparing for some grand visitors presents absorbing, beautifully designed"}]}</script><script>(() => {
+  // src/narration.js
+  var speech = window.speechSynthesis;
+  var narration = null;
+  function stopNarration() {
+    if (!narration) return;
+    const { button } = narration;
+    narration = null;
+    button.textContent = "Listen";
+    speech.cancel();
   }
-  if (reading) {
-    document.title = current.querySelector('h1').textContent + ' · Minimal Reader';
-    current.focus({preventScroll: true});
-    resumePosition(current);
-    startReading();
-    updateMeter();
-    return;
-  }
-  updateMeter();
-  renderHabit();
-  document.title = 'Minimal Content Reader';
-  const state = history.state || {};
-  const previousLink = [...feed.querySelectorAll('a')].find(link => link.hash === state.article);
-  previousLink?.focus({preventScroll: true});
-  window.scrollTo(0, state.feedY || 0);
-}
-
-document.addEventListener('click', event => {
-  const link = event.target.closest('a[href^="#"]');
-  if (!link || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  if (link.classList.contains('skip-link')) {
-    event.preventDefault();
-    const heading = (activeReader || feed).querySelector('h1');
-    heading.tabIndex = -1;
-    heading.focus();
-    heading.scrollIntoView({block:'start'});
-    return;
-  }
-  rememberPosition();
-  event.preventDefault();
-  if (link.hash === '#feed') {
-    if (history.state?.fromFeed) {
-      history.back();
+  function listen(article, button, showFeedback2) {
+    if (narration?.button === button) {
+      if (narration.paused) speech.resume();
+      else speech.pause();
+      narration.paused = !narration.paused;
+      button.textContent = narration.paused ? "Resume" : "Pause";
       return;
     }
-    history.replaceState({}, '', '#feed');
-  } else if (activeReader) {
-    history.replaceState(history.state, '', link.hash);
-  } else {
-    history.replaceState({feedY: window.scrollY, article: link.hash}, '');
-    history.pushState({fromFeed: true}, '', link.hash);
+    stopNarration();
+    const parts = [...article.querySelectorAll("h1,.prose h2,.prose p")].flatMap((node) => node.textContent.trim().match(/[^.!?]+[.!?]+|[^.!?]+$/g) || []);
+    const session = { button, paused: false, index: 0 };
+    narration = session;
+    function speakNext() {
+      if (narration !== session) return;
+      if (session.index >= parts.length) {
+        stopNarration();
+        return;
+      }
+      const utterance = new SpeechSynthesisUtterance(parts[session.index++]);
+      session.utterance = utterance;
+      utterance.lang = document.documentElement.lang || "en";
+      utterance.onend = speakNext;
+      utterance.onerror = () => {
+        if (narration !== session) return;
+        stopNarration();
+        showFeedback2("Read aloud is unavailable on this device.");
+      };
+      speech.speak(utterance);
+    }
+    button.textContent = "Pause";
+    speakNext();
   }
-  showPage();
-});
+  var canNarrate = Boolean(speech && window.SpeechSynthesisUtterance);
 
-window.addEventListener('popstate', showPage);
-window.addEventListener('load', showPage);
+  // src/typography.js
+  var textSizes = [16, 19, 22, 25, 28];
+  var settings = [
+    { key: "fontFamily", label: "Font family", labels: ["Sans", "Serif"], values: ["Inter, Arial, sans-serif", "Georgia, serif"], initial: 0 },
+    { key: "textSize", label: "Text size", labels: textSizes.map((n) => n + " px"), values: textSizes, initial: 1 },
+    { key: "lineHeight", label: "Line spacing", labels: ["Compact", "Standard", "Relaxed"], values: [1.45, 1.72, 2], initial: 1 },
+    { key: "lineWidth", label: "Line width", labels: ["Narrow", "Standard", "Wide"], values: [48, 65, 80], initial: 1 }
+  ];
 
-let filter = 'All';
-let savedKind = 'News';
-const essayText = new Map([...document.querySelectorAll('.reader')].map(article =>
-  [article.id, article.querySelector('.prose').textContent.toLowerCase()]));
-const search = feed.querySelector('input');
-function applyFilter() {
-  const query = search.value.trim().toLowerCase();
-  const hideEssays = (filter === 'Saved' && savedKind === 'News') || filter === 'Anime';
-  document.getElementById('saved-kinds').hidden = filter !== 'Saved';
-  feed.querySelector('.cards').hidden = hideEssays;
-  feed.querySelector('.collection-title').hidden = hideEssays;
-  let count = 0;
-  for (const card of feed.querySelectorAll('.card')) {
-    const matches = (filter === 'Saved' || !hiddenSections.has(card.dataset.topic)) && (filter === 'All' || (filter === 'Unread' && !readIds.has(card.dataset.id)) || card.dataset.topic === filter || (filter === 'Saved' && saved.has(card.dataset.id))) && (card.textContent.toLowerCase().includes(query) || essayText.get(card.dataset.id)?.includes(query));
-    const organize = card.querySelector('.organize-item');
-    if (organize) organize.hidden = filter !== 'Saved';
-    card.hidden = !matches || (filter === 'Saved' && !matchesLibrary(card.dataset.id));
-    if (!card.hidden) count++;
+  // src/storage.js
+  var memory = /* @__PURE__ */ new Map();
+  function loadValue(key, fallback) {
+    try {
+      return JSON.parse(localStorage.getItem("minimal-reader:" + key)) ?? fallback;
+    } catch {
+      return memory.get(key) ?? fallback;
+    }
   }
-  const empty = feed.querySelector('.noresults');
-  empty.textContent = filter === 'Saved' && !saved.size ? 'Your saved list is empty. Tap the bookmark on any essay to keep it here.' : 'No matching essays.';
-  empty.hidden = count > 0 || hideEssays;
-  if (document.body.dataset.editionReady) { renderBrief(); renderHabit(); }
-}
-feed.querySelector('.tabs').addEventListener('click', event => {
-  if (!event.target.dataset.filter) return;
-  filter = event.target.dataset.filter;
-  const url = new URL(location.href);
-  if (filter === 'All') url.searchParams.delete('topic');
-  else url.searchParams.set('topic', filter);
-  history.pushState({}, '', url);
-  for (const button of feed.querySelectorAll('[data-filter]')) {
-    button.setAttribute('aria-pressed', button.dataset.filter === filter);
+  function storeValue(key, value) {
+    memory.set(key, value);
+    try {
+      localStorage.setItem("minimal-reader:" + key, JSON.stringify(value));
+    } catch {
+    }
   }
-  applyFilter();
-});
-search.addEventListener('input', applyFilter);
-document.getElementById('saved-kinds').addEventListener('click', event => {
-  if (!event.target.dataset.kind) return;
-  savedKind = event.target.dataset.kind;
-  for (const button of event.currentTarget.querySelectorAll('[data-kind]')) {
-    button.setAttribute('aria-pressed', button.dataset.kind === savedKind);
-  }
-  applyFilter();
-});
-// Storage can be unavailable in private browsing or when opening a local file.
-const memory = new Map();
-function loadValue(key, fallback) {
-  try {
-    return JSON.parse(localStorage.getItem('minimal-reader:' + key)) ?? fallback;
-  } catch {
-    return memory.get(key) ?? fallback;
-  }
-}
-function storeValue(key, value) {
-  memory.set(key, value);
-  try { localStorage.setItem('minimal-reader:' + key, JSON.stringify(value)); } catch {}
-}
 
-const sourceDomains = {
-  BBC:['bbc.co.uk','bbc.com'], Guardian:['theguardian.com'], TOI:['timesofindia.indiatimes.com'],
-  'The Hindu':['thehindu.com'], NDTV:['ndtv.com'], 'Indian Express':['indianexpress.com'],
-  'Ars Technica':['arstechnica.com'], 'Anime Corner':['animecorner.me']
-};
-const sectionNames = [...feed.querySelectorAll('[data-filter]')].map(b=>b.dataset.filter)
-  .filter(name => !['All','Saved','Unread'].includes(name));
-function preferenceSet(key, choices) {
-  const value = loadValue(key,[]);
-  return new Set(Array.isArray(value) ? value.filter(item => choices.includes(item)) : []);
-}
-const hiddenSections = preferenceSet('hiddenSections',sectionNames);
-const mutedSources = preferenceSet('mutedSources',Object.keys(sourceDomains));
-function publisherGroup(story) {
-  const host = new URL(story.url).hostname;
-  return Object.keys(sourceDomains).find(name => sourceDomains[name].some(domain => host === domain || host.endsWith('.'+domain)));
-}
-function visibleStory(story) {
-  return !mutedSources.has(publisherGroup(story)) && story.sections.some(name => !hiddenSections.has(name));
-}
-const storedRead = loadValue('read', []);
-const readIds = new Set(Array.isArray(storedRead) ? storedRead : []);
-for (const card of feed.querySelectorAll('.card')) {
-  const id = card.dataset.id;
-  const article = document.getElementById(id);
-  const control = document.createElement('button');
-  control.className = 'end read-toggle';
-  const badge = document.createElement('small');
-  badge.textContent = ' · Read';
-  card.querySelector('.time').append(badge);
-  article.querySelector('.end').before(control);
-  function refreshStatus() {
-    const done = readIds.has(id);
-    control.textContent = done ? 'Mark as unread' : 'Mark as read';
-    badge.hidden = !done;
+  // src/stories.js
+  function validNewsStory(story) {
+    if (!story || !["url", "title", "summary", "publisher", "section", "published"].every((key) => typeof story[key] === "string")) return false;
+    try {
+      const link = new URL(story.url);
+      return link.protocol === "https:" && !link.username && !link.password && !!story.title.trim() && !!story.publisher.trim() && Number.isFinite(Date.parse(story.published));
+    } catch {
+      return false;
+    }
   }
-  control.addEventListener('click', () => {
-    if (readIds.has(id)) readIds.delete(id);
-    else { readIds.add(id); recordCompletion(id); }
-    storeValue('read', [...readIds]);
-    refreshStatus();
-    refreshContinue();
+  function storyKey(story) {
+    const link = new URL(story.url);
+    link.hash = "";
+    for (const name of [...link.searchParams.keys()]) {
+      if (/^(utm_|at_medium$|at_campaign$)/i.test(name)) link.searchParams.delete(name);
+    }
+    return link.href;
+  }
+  function mergeStories(items) {
+    const grouped = /* @__PURE__ */ new Map();
+    for (const item of items) {
+      const key = storyKey(item);
+      const previous = grouped.get(key);
+      const tags = Array.isArray(item.sections) ? item.sections.filter((tag) => typeof tag === "string") : [];
+      const sections = [.../* @__PURE__ */ new Set([...previous?.sections || [], item.section, ...tags])];
+      const latest = previous && Date.parse(previous.published) >= Date.parse(item.published) ? previous : item;
+      grouped.set(key, { ...latest, sections });
+    }
+    return [...grouped.values()];
+  }
+
+  // src/backup.js
+  function validLabels(value) {
+    return value && typeof value === "object" && !Array.isArray(value) && Object.values(value).every((entry) => entry && typeof entry.folder === "string" && Array.isArray(entry.tags) && entry.tags.every((tag) => typeof tag === "string"));
+  }
+  function validBackup(file, { articleIds: articleIds2, sectionNames: sectionNames2, sourceDomains: sourceDomains2, settings: settings2, passages: passages2, blockCounts }) {
+    if (file?.format !== "minimal-reader" || file.schema !== 1 || !file.data) return false;
+    const data = file.data;
+    const habit = data.readingHabit;
+    if (habit !== void 0 && (!habit || ![habit.week, habit.total, habit.ms].every((n) => Number.isSafeInteger(n) && n >= 0) || !Array.isArray(habit.ids) || !habit.ids.every((id) => articleIds2.includes(id)))) return false;
+    if (!validLabels(data.bookmarkLabels)) return false;
+    if (!Array.isArray(data.hiddenSections) || !data.hiddenSections.every((x) => sectionNames2.includes(x))) return false;
+    if (!Array.isArray(data.mutedSources) || !data.mutedSources.every((x) => Object.hasOwn(sourceDomains2, x))) return false;
+    if (!Array.isArray(data.newsRead) || !data.newsRead.every((key) => typeof key === "string")) return false;
+    if (!Array.isArray(data.newsBookmarks) || !data.newsBookmarks.every(validNewsStory)) return false;
+    for (const key of ["bookmarks", "read", "visits"]) {
+      if (!Array.isArray(data[key]) || !data[key].every((id) => articleIds2.includes(id))) return false;
+    }
+    if (!["system", "light", "dark", "sepia", "contrast"].includes(data.theme)) return false;
+    if (!settings2.every(({ key, values }) => Number.isInteger(data[key]) && data[key] >= 0 && data[key] < values.length)) return false;
+    if (!data.highlights || typeof data.highlights !== "object" || Array.isArray(data.highlights)) return false;
+    if (!Object.entries(data.highlights).every(([key, note]) => passages2.has(key) && typeof note === "string" && note.length <= 1e3)) return false;
+    return articleIds2.every((id) => {
+      const position = data["position:" + id];
+      const count = blockCounts.get(id);
+      return position && Number.isInteger(position.block) && position.block >= -1 && position.block < count && Number.isFinite(position.fraction) && position.fraction >= 0 && position.fraction <= 1 && Number.isFinite(position.offset) && position.offset >= 0;
+    });
+  }
+
+  // src/main.js
+  var feed = document.getElementById("feed");
+  document.body.classList.add("interactive");
+  history.scrollRestoration = "manual";
+  function showPage() {
+    const current = document.getElementById(location.hash.slice(1));
+    const reading = current?.classList.contains("reader") || false;
+    if (activeReader !== current) stopNarration();
+    pauseReading();
+    activeReader = null;
+    feed.hidden = reading;
+    for (const article of document.querySelectorAll(".reader")) {
+      article.classList.toggle("active", reading && article === current);
+    }
+    if (reading) {
+      document.title = current.querySelector("h1").textContent + " \xB7 Minimal Reader";
+      current.focus({ preventScroll: true });
+      resumePosition(current);
+      startReading();
+      updateMeter();
+      return;
+    }
+    updateMeter();
+    renderHabit();
+    document.title = "Minimal Content Reader";
+    const state = history.state || {};
+    const previousLink = [...feed.querySelectorAll("a")].find((link) => link.hash === state.article);
+    previousLink?.focus({ preventScroll: true });
+    window.scrollTo(0, state.feedY || 0);
+  }
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (link.classList.contains("skip-link")) {
+      event.preventDefault();
+      const heading = (activeReader || feed).querySelector("h1");
+      heading.tabIndex = -1;
+      heading.focus();
+      heading.scrollIntoView({ block: "start" });
+      return;
+    }
+    rememberPosition();
+    event.preventDefault();
+    if (link.hash === "#feed") {
+      if (history.state?.fromFeed) {
+        history.back();
+        return;
+      }
+      history.replaceState({}, "", "#feed");
+    } else if (activeReader) {
+      history.replaceState(history.state, "", link.hash);
+    } else {
+      history.replaceState({ feedY: window.scrollY, article: link.hash }, "");
+      history.pushState({ fromFeed: true }, "", link.hash);
+    }
+    showPage();
+  });
+  window.addEventListener("popstate", showPage);
+  window.addEventListener("load", showPage);
+  var filter = "All";
+  var savedKind = "News";
+  var essayText = new Map([...document.querySelectorAll(".reader")].map((article) => [article.id, article.querySelector(".prose").textContent.toLowerCase()]));
+  var search = feed.querySelector("input");
+  function applyFilter() {
+    const query = search.value.trim().toLowerCase();
+    const hideEssays = filter === "Saved" && savedKind === "News" || filter === "Anime";
+    document.getElementById("saved-kinds").hidden = filter !== "Saved";
+    feed.querySelector(".cards").hidden = hideEssays;
+    feed.querySelector(".collection-title").hidden = hideEssays;
+    let count = 0;
+    for (const card of feed.querySelectorAll(".card")) {
+      const matches = (filter === "Saved" || !hiddenSections.has(card.dataset.topic)) && (filter === "All" || filter === "Unread" && !readIds.has(card.dataset.id) || card.dataset.topic === filter || filter === "Saved" && saved.has(card.dataset.id)) && (card.textContent.toLowerCase().includes(query) || essayText.get(card.dataset.id)?.includes(query));
+      const organize = card.querySelector(".organize-item");
+      if (organize) organize.hidden = filter !== "Saved";
+      card.hidden = !matches || filter === "Saved" && !matchesLibrary(card.dataset.id);
+      if (!card.hidden) count++;
+    }
+    const empty = feed.querySelector(".noresults");
+    empty.textContent = filter === "Saved" && !saved.size ? "Your saved list is empty. Tap the bookmark on any essay to keep it here." : "No matching essays.";
+    empty.hidden = count > 0 || hideEssays;
+    if (document.body.dataset.editionReady) {
+      renderBrief();
+      renderHabit();
+    }
+  }
+  feed.querySelector(".tabs").addEventListener("click", (event) => {
+    if (!event.target.dataset.filter) return;
+    filter = event.target.dataset.filter;
+    const url = new URL(location.href);
+    if (filter === "All") url.searchParams.delete("topic");
+    else url.searchParams.set("topic", filter);
+    history.pushState({}, "", url);
+    for (const button of feed.querySelectorAll("[data-filter]")) {
+      button.setAttribute("aria-pressed", button.dataset.filter === filter);
+    }
     applyFilter();
   });
-  refreshStatus();
-}
-const folderChoice = document.getElementById('folder-filter');
-const tagChoice = document.getElementById('tag-filter');
-const organizer = document.getElementById('organizer');
-const folderField = document.getElementById('folder-name');
-const tagsField = document.getElementById('tag-names');
-function validLabels(value) {
-  return value && typeof value === 'object' && !Array.isArray(value) &&
-    Object.values(value).every(entry => entry && typeof entry.folder === 'string' &&
-      Array.isArray(entry.tags) && entry.tags.every(tag => typeof tag === 'string'));
-}
-const storedLabels = loadValue('bookmarkLabels',{});
-const labels = new Map(validLabels(storedLabels) ? Object.entries(storedLabels) : []);
-function matchesLibrary(key) {
-  const entry = labels.get(key);
-  return (!folderChoice.value || entry?.folder === folderChoice.value) &&
-    (!tagChoice.value || entry?.tags.includes(tagChoice.value));
-}
-function updateChoices() {
-  const entries = [...labels.values()];
-  for (const [select, values, title] of [
-    [folderChoice,entries.map(entry => entry.folder),'All folders'],
-    [tagChoice,entries.flatMap(entry => entry.tags),'All tags']
-  ]) {
-    const current = select.value;
-    select.replaceChildren(new Option(title,''));
-    for (const name of [...new Set(values.filter(Boolean))].sort((a,b)=>a.localeCompare(b))) {
-      select.add(new Option(name,name,false,name === current));
+  search.addEventListener("input", applyFilter);
+  document.getElementById("saved-kinds").addEventListener("click", (event) => {
+    if (!event.target.dataset.kind) return;
+    savedKind = event.target.dataset.kind;
+    for (const button of event.currentTarget.querySelectorAll("[data-kind]")) {
+      button.setAttribute("aria-pressed", button.dataset.kind === savedKind);
     }
-  }
-}
-function persistLabels() {
-  storeValue('bookmarkLabels',Object.fromEntries(labels));
-  updateChoices();
-}
-function organizeButton(key,title) {
-  const button = document.createElement('button');
-  button.className = 'end organize-item';
-  button.textContent = 'Organize';
-  button.setAttribute('aria-label','Organize '+title);
-  button.onclick = () => {
-    const entry = labels.get(key);
-    organizer.dataset.key = key;
-    document.getElementById('organize-title').textContent = title;
-    folderField.value = entry?.folder || '';
-    tagsField.value = entry?.tags.join(', ') || '';
-    organizer.showModal();
+    applyFilter();
+  });
+  var sourceDomains = {
+    BBC: ["bbc.co.uk", "bbc.com"],
+    Guardian: ["theguardian.com"],
+    TOI: ["timesofindia.indiatimes.com"],
+    "The Hindu": ["thehindu.com"],
+    NDTV: ["ndtv.com"],
+    "Indian Express": ["indianexpress.com"],
+    "Ars Technica": ["arstechnica.com"],
+    "Anime Corner": ["animecorner.me"]
   };
-  return button;
-}
-organizer.querySelector('form').onsubmit = event => {
-  event.preventDefault();
-  const key = organizer.dataset.key;
-  const folder = folderField.value.trim();
-  const tags = [...new Set(tagsField.value.split(',').map(tag => tag.trim()).filter(Boolean))];
-  if (folder || tags.length) labels.set(key,{folder,tags});
-  else labels.delete(key);
-  persistLabels();
-  organizer.close();
-  applyFilter();
-};
-document.getElementById('cancel-organize').onclick = () => organizer.close();
-folderChoice.onchange = tagChoice.onchange = applyFilter;
-updateChoices();
-
-const storedIds = loadValue('bookmarks', []);
-const saved = new Set(Array.isArray(storedIds) ? storedIds : []);
-function bookmarkButton(id) {
-  const button = document.createElement('button');
-  button.className = 'save';
-  button.dataset.save = id;
-  button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v17l-6-4-6 4z"/></svg>';
-  button.addEventListener('click', () => {
-    if (saved.has(id)) { saved.delete(id); if (labels.delete(id)) persistLabels(); }
-    else saved.add(id);
-    storeValue('bookmarks', [...saved]);
-    refreshBookmarks();
-    showFeedback((saved.has(id) ? 'Bookmark saved: ' : 'Bookmark removed: ')+document.getElementById(id).querySelector('h1').textContent);
-    if (button.closest('[hidden]')) feed.querySelector('[data-filter="Saved"]').focus();
-  });
-  return button;
-}
-function refreshBookmarks() {
-  for (const button of document.querySelectorAll('[data-save]')) {
-    const id = button.dataset.save;
-    const selected = saved.has(id);
-    button.classList.toggle('pressed', selected);
-    button.setAttribute('aria-pressed', selected);
-    const title = document.getElementById(id).querySelector('h1').textContent;
-    button.setAttribute('aria-label', (selected ? 'Remove bookmark: ' : 'Bookmark: ') + title);
+  var sectionNames = [...feed.querySelectorAll("[data-filter]")].map((b) => b.dataset.filter).filter((name) => !["All", "Saved", "Unread"].includes(name));
+  function preferenceSet(key, choices) {
+    const value = loadValue(key, []);
+    return new Set(Array.isArray(value) ? value.filter((item) => choices.includes(item)) : []);
   }
-  applyFilter();
-}
-for (const card of feed.querySelectorAll('.card')) {
-  const id = card.dataset.id;
-  card.append(bookmarkButton(id),organizeButton(id,card.querySelector('h2').textContent));
-  document.getElementById(id).querySelector('.toolbar').append(bookmarkButton(id));
-}
-refreshBookmarks();
-const textSizes = [16, 19, 22, 25, 28];
-const settings = [
-  {key:'fontFamily', label:'Font family', labels:['Sans','Serif'], values:['Inter, Arial, sans-serif','Georgia, serif'], initial:0},
-  {key:'textSize', label:'Text size', labels:textSizes.map(n => n+' px'), values:textSizes, initial:1},
-  {key:'lineHeight', label:'Line spacing', labels:['Compact','Standard','Relaxed'], values:[1.45,1.72,2], initial:1},
-  {key:'lineWidth', label:'Line width', labels:['Narrow','Standard','Wide'], values:[48,65,80], initial:1}
-];
-const comfort = document.getElementById('comfort');
-const selected = {};
-function applyComfort() {
-  const style = document.documentElement.style;
-  style.setProperty('--reading-family',settings[0].values[selected.fontFamily]);
-  style.setProperty('--read-size',textSizes[selected.textSize]+'px');
-  style.setProperty('--leading',settings[2].values[selected.lineHeight]);
-  style.setProperty('--measure',settings[3].values[selected.lineWidth]+'ch');
-  style.setProperty('--measure-percent',[80,92,100][selected.lineWidth]+'%');
-}
-for (const setting of settings) {
-  const stored = loadValue(setting.key,setting.initial);
-  selected[setting.key] = Number.isInteger(stored) && stored >= 0 && stored < setting.values.length ? stored : setting.initial;
-  const field = document.createElement('fieldset');
-  const legend = document.createElement('legend');
-  legend.textContent = setting.label;
-  field.append(legend);
-  setting.labels.forEach((name,i) => {
-    const label = document.createElement('label');
-    const input = document.createElement('input');
-    input.type = 'radio';
-    input.name = setting.key;
-    input.checked = i === selected[setting.key];
-    input.onchange = () => {
-      selected[setting.key] = i;
-      storeValue(setting.key,i);
-      applyComfort();
+  var hiddenSections = preferenceSet("hiddenSections", sectionNames);
+  var mutedSources = preferenceSet("mutedSources", Object.keys(sourceDomains));
+  function publisherGroup(story) {
+    const host = new URL(story.url).hostname;
+    return Object.keys(sourceDomains).find((name) => sourceDomains[name].some((domain) => host === domain || host.endsWith("." + domain)));
+  }
+  function visibleStory(story) {
+    return !mutedSources.has(publisherGroup(story)) && story.sections.some((name) => !hiddenSections.has(name));
+  }
+  var storedRead = loadValue("read", []);
+  var readIds = new Set(Array.isArray(storedRead) ? storedRead : []);
+  for (const card of feed.querySelectorAll(".card")) {
+    let refreshStatus = function() {
+      const done = readIds.has(id);
+      control.textContent = done ? "Mark as unread" : "Mark as read";
+      badge.hidden = !done;
     };
-    const caption = document.createElement('span');
-    caption.textContent = name;
-    label.append(input,caption);
-    field.append(label);
-  });
-  document.getElementById('comfort-fields').append(field);
-}
-for (const toolbar of document.querySelectorAll('.toolbar')) {
-  const open = document.createElement('button');
-  open.textContent = 'Aa';
-  open.setAttribute('aria-label','Aa · Reading comfort');
-  open.setAttribute('aria-haspopup','dialog');
-  open.onclick = () => comfort.showModal();
-  toolbar.insertBefore(open,toolbar.querySelector('.save'));
-}
-applyComfort();
-// Store the nearest text block and how far through it the reading line sits.
-let activeReader = null;
-const readingLine = 64;
-function rememberPosition() {
-  if (!activeReader) return;
-  const blocks = [...activeReader.querySelector('.prose').children];
-  let block = -1;
-  let fraction = 0;
-  blocks.forEach((node, index) => {
-    const box = node.getBoundingClientRect();
-    if (box.top <= readingLine) {
-      block = index;
-      fraction = Math.min(1, (readingLine - box.top) / Math.max(1, box.height));
-    }
-  });
-  storeValue('position:' + activeReader.id, {block, fraction, offset: window.scrollY});
-}
-function resumePosition(article) {
-  activeReader = article;
-  recordVisit(article.id);
-  const position = loadValue('position:' + article.id, {});
-  const element = article.querySelector('.prose').children[position.block];
-  const y = element && Number.isFinite(position.fraction)
-    ? window.scrollY + element.getBoundingClientRect().top + position.fraction * element.offsetHeight - readingLine
-    : Number(position.offset) || 0;
-  window.scrollTo(0, y);
-}
-window.addEventListener('scroll', rememberPosition, {passive: true});
-window.addEventListener('pagehide', rememberPosition);
-document.addEventListener('visibilitychange', () => {
-  if (document.hidden) rememberPosition();
-});
-
-const essayCards = [...feed.querySelectorAll('.card[data-id]')];
-const surprise = document.getElementById('surprise');
-function unreadChoices() {
-  return essayCards.filter(card => !readIds.has(card.dataset.id) && !hiddenSections.has(card.dataset.topic));
-}
-surprise.onclick = () => {
-  const choices = unreadChoices();
-  const pick = choices[Math.floor(Math.random()*choices.length)];
-  pick?.querySelector('a').click();
-};
-for (const card of essayCards) {
-  const peers = essayCards.filter(other => other !== card && other.dataset.topic === card.dataset.topic);
-  if (!peers.length) continue;
-  const section = document.createElement('section');
-  section.className = 'related-reads';
-  const heading = document.createElement('h2');
-  heading.textContent = 'Related reads';
-  const links = document.createElement('ul');
-  for (const peer of peers.slice(0,3)) {
-    const item = document.createElement('li');
-    const link = document.createElement('a');
-    link.href = '#'+peer.dataset.id;
-    link.textContent = peer.querySelector('h2').textContent;
-    item.append(link);
-    links.append(item);
-  }
-  section.append(heading,links);
-  document.getElementById(card.dataset.id).append(section);
-}
-
-function weekStart(time) {
-  const day = new Date(time);
-  day.setHours(0,0,0,0);
-  day.setDate(day.getDate()-(day.getDay()+6)%7);
-  return day.getTime();
-}
-function habitFor(now) {
-  const stored = loadValue('readingHabit',{});
-  const week = weekStart(now);
-  return {week,total:stored.total || 0,ms:stored.week === week ? stored.ms : 0,
-    ids:stored.week === week ? stored.ids : []};
-}
-function recordCompletion(id) {
-  const habit = habitFor(Date.now());
-  if (!habit.ids.includes(id)) habit.ids.push(id);
-  storeValue('readingHabit',habit);
-}
-function duration(ms) {
-  const minutes = Math.floor(ms/60000);
-  if (!minutes) return ms > 0 ? '<1 min' : '0 min';
-  return minutes < 60 ? minutes+' min' : Math.floor(minutes/60)+'h '+minutes%60+'m';
-}
-function renderHabit() {
-  const habit = habitFor(Date.now());
-  const count = habit.ids.length;
-  document.getElementById('habit-stats').textContent = 'This week · '+count+
-    (count === 1 ? ' essay' : ' essays')+' marked as read · '+duration(habit.ms)+' reading · '+duration(habit.total)+' all time';
-  surprise.disabled = !unreadChoices().length;
-  surprise.textContent = surprise.disabled ? 'No unread essays' : 'Surprise me';
-}
-let readingSince = null;
-function startReading() {
-  if (readingSince === null && activeReader && !document.hidden && document.hasFocus()) readingSince = Date.now();
-}
-function pauseReading() {
-  if (readingSince === null) return;
-  const now = Date.now();
-  const habit = habitFor(now);
-  habit.total += Math.max(0,now-readingSince);
-  habit.ms += Math.max(0,now-Math.max(readingSince,habit.week));
-  readingSince = null;
-  storeValue('readingHabit',habit);
-}
-window.addEventListener('focus',startReading);
-window.addEventListener('blur',pauseReading);
-window.addEventListener('pagehide',pauseReading);
-window.addEventListener('pageshow',startReading);
-document.addEventListener('visibilitychange',() => document.hidden ? pauseReading() : startReading());
-setInterval(() => { pauseReading(); startReading(); if (!activeReader && !document.hidden) renderHabit(); },15000);
-renderHabit();
-const continueLink = document.getElementById('continue-link');
-const previousVisits = loadValue('visits', []);
-const visits = Array.isArray(previousVisits) ? previousVisits : [];
-function recordVisit(id) {
-  const previous = visits.indexOf(id);
-  if (previous >= 0) visits.splice(previous, 1);
-  visits.unshift(id);
-  storeValue('visits', visits);
-  refreshContinue();
-}
-function refreshContinue() {
-  const id = visits.find(id => !readIds.has(id) && document.getElementById(id)?.matches('.reader'));
-  continueLink.hidden = !id;
-  if (!id) return;
-  continueLink.href = '#' + id;
-  continueLink.querySelector('strong').textContent = document.getElementById(id).querySelector('h1').textContent;
-}
-refreshContinue();
-
-const theme = document.querySelector('.theme-options');
-const deviceTheme = matchMedia('(prefers-color-scheme: dark)');
-const preference = loadValue('theme', 'dark');
-let selectedTheme = ['light', 'dark', 'sepia', 'contrast', 'system'].includes(preference) ? preference : 'system';
-function applyTheme() {
-  document.documentElement.dataset.theme = selectedTheme === 'system'
-    ? (deviceTheme.matches ? 'dark' : 'light') : selectedTheme;
-  for (const button of theme.querySelectorAll('[data-tone]')) button.setAttribute('aria-pressed',button.dataset.tone === document.documentElement.dataset.theme);
-}
-theme.addEventListener('click', event => {
-  if (!event.target.dataset.tone) return;
-  selectedTheme = event.target.dataset.tone;
-  storeValue('theme', selectedTheme);
-  applyTheme();
-});
-deviceTheme.addEventListener('change', applyTheme);
-applyTheme();
-
-const annotations = new Map();
-const passages = new Map();
-const storedNotes = loadValue('highlights', {});
-function saveNotes() {
-  storeValue('highlights', Object.fromEntries(annotations));
-}
-for (const article of document.querySelectorAll('.reader')) {
-  article.querySelectorAll('.prose p').forEach((paragraph, index) => {
-    const key = article.id + ':' + index;
-    const wrapper = document.createElement('div');
-    wrapper.className = 'passage';
-    wrapper.tabIndex = -1;
-    paragraph.replaceWith(wrapper);
-    wrapper.append(paragraph);
-    const tools = document.createElement('div');
-    tools.className = 'passage-tools';
-    const mark = document.createElement('button');
-    mark.className = 'note-control';
-    const edit = document.createElement('button');
-    edit.className = 'note-control';
-    const note = document.createElement('textarea');
-    note.className = 'note-editor';
-    note.placeholder = 'Write a short note…';
-    note.setAttribute('aria-label', 'Paragraph note');
-    note.maxLength = 1000;
-    note.hidden = true;
-    passages.set(key, {article, paragraph, wrapper});
-    if (typeof storedNotes?.[key] === 'string') annotations.set(key, storedNotes[key]);
-    note.value = annotations.get(key) || '';
-    const copy = quoteButton(article,paragraph);
-    function refresh() {
-      const marked = annotations.has(key);
-      wrapper.classList.toggle('marked', marked);
-      mark.textContent = marked ? 'Remove highlight' : 'Highlight';
-      mark.setAttribute('aria-pressed', marked);
-      copy.hidden = !marked;
-      edit.hidden = !marked;
-      edit.textContent = note.hidden ? (note.value ? 'Edit note' : 'Add note') : 'Done';
-      edit.setAttribute('aria-expanded', !note.hidden);
-    }
-    mark.onclick = () => {
-      if (annotations.has(key)) {
-        if (note.value && !confirm('Remove this highlight and its note?')) return;
-        annotations.delete(key);
-        note.value = '';
-        note.hidden = true;
-      } else annotations.set(key, '');
-      saveNotes();
-      refresh();
-    };
-    edit.onclick = () => {
-      note.hidden = !note.hidden;
-      refresh();
-      if (!note.hidden) note.focus();
-    };
-    note.oninput = () => {
-      annotations.set(key, note.value);
-      saveNotes();
-    };
-    tools.append(mark, edit, copy);
-    wrapper.append(tools, note);
-    refresh();
-  });
-}
-
-
-function essayLink(article) {
-  const url = new URL(location.protocol === 'file:' ? 'https://prathu-minimal-reader.juicyguild1.chatgpt.site/' : location.pathname,location.href);
-  url.hash = article.id;
-  return url.href;
-}
-function quoteButton(article,paragraph) {
-  const button = document.createElement('button');
-  button.className = 'note-control';
-  button.textContent = 'Copy as quote';
-  button.onclick = async () => {
-    const text = '“'+paragraph.textContent.trim()+'”\n'+essayLink(article);
-    try {
-      await navigator.clipboard.writeText(text);
-      showFeedback('Quote copied');
-    } catch { window.prompt('Copy this quote',text); }
-  };
-  return button;
-}
-const panel = document.getElementById('highlights-panel');
-const list = document.getElementById('highlights-list');
-const highlightQuery = document.getElementById('highlight-query');
-const exportHighlights = document.getElementById('export-highlights');
-function markdownLiteral(text) {
-  return text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
-    .replace(/[\\`*_\[\]#!|~]/g,character => '\\'+character);
-}
-function highlightMarkdown() {
-  const lines = ['# My highlights',''];
-  const groups = new Map();
-  for (const [key,note] of annotations) {
-    const {article,paragraph} = passages.get(key);
-    if (!groups.has(article)) groups.set(article,[]);
-    groups.get(article).push({quote:paragraph.textContent,note});
-  }
-  for (const [article,entries] of groups) {
-    lines.push('## '+markdownLiteral(article.querySelector('h1').textContent),'');
-    for (const {quote,note} of entries) {
-      lines.push(...markdownLiteral(quote).split(/\r?\n/).map(line => '> '+line),'');
-      if (note) lines.push('**Note**','',...markdownLiteral(note).split(/\r?\n/).map(line => '> '+line),'');
-    }
-  }
-  return lines.join('\n');
-}
-function downloadMarkdown(filename, text) {
-  const url = URL.createObjectURL(new Blob([text],{type:'text/markdown;charset=utf-8'}));
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = filename;
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(url),60000);
-}
-exportHighlights.onclick = () => downloadMarkdown('minimal-reader-highlights.md',highlightMarkdown());
-document.getElementById('export-saved').onclick = () => {
-  const lines = ['# Saved',''];
-  function entry(title,url) {
-    lines.push('- ['+markdownLiteral(title.replace(/\s+/g,' '))+'](<'+url.replace(/>/g,'%3E')+'>)');
-  }
-  lines.push('## Essays','');
-  for (const id of saved) {
+    const id = card.dataset.id;
     const article = document.getElementById(id);
-    if (article?.matches('.reader')) entry(article.querySelector('h1').textContent,essayLink(article));
+    const control = document.createElement("button");
+    control.className = "end read-toggle";
+    const badge = document.createElement("small");
+    badge.textContent = " \xB7 Read";
+    card.querySelector(".time").append(badge);
+    article.querySelector(".end").before(control);
+    control.addEventListener("click", () => {
+      if (readIds.has(id)) readIds.delete(id);
+      else {
+        readIds.add(id);
+        recordCompletion(id);
+      }
+      storeValue("read", [...readIds]);
+      refreshStatus();
+      refreshContinue();
+      applyFilter();
+    });
+    refreshStatus();
   }
-  lines.push('','## News','');
-  for (const story of newsBookmarks.values()) entry(story.title,story.url);
-  downloadMarkdown('minimal-reader-saved.md',lines.join('\n')+'\n');
-};
-
-function renderHighlights() {
-  const query = highlightQuery.value.trim().toLowerCase();
-  exportHighlights.disabled = !annotations.size;
-  list.replaceChildren();
-  for (const [key, note] of annotations) {
-    const {article, paragraph, wrapper} = passages.get(key);
-    if (![article.querySelector('h1').textContent,paragraph.textContent,note].some(text => text.toLowerCase().includes(query))) continue;
-    const link = document.createElement('a');
-    link.className = 'clip';
-    link.href = '#' + article.id;
-    const title = document.createElement('strong');
-    title.textContent = article.querySelector('h1').textContent;
-    const quote = document.createElement('q');
-    quote.textContent = paragraph.textContent;
-    link.append(title, quote);
-    if (note) {
-      const comment = document.createElement('em');
-      comment.textContent = note;
-      link.append(comment);
+  var folderChoice = document.getElementById("folder-filter");
+  var tagChoice = document.getElementById("tag-filter");
+  var organizer = document.getElementById("organizer");
+  var folderField = document.getElementById("folder-name");
+  var tagsField = document.getElementById("tag-names");
+  var storedLabels = loadValue("bookmarkLabels", {});
+  var labels = new Map(validLabels(storedLabels) ? Object.entries(storedLabels) : []);
+  function matchesLibrary(key) {
+    const entry = labels.get(key);
+    return (!folderChoice.value || entry?.folder === folderChoice.value) && (!tagChoice.value || entry?.tags.includes(tagChoice.value));
+  }
+  function updateChoices() {
+    const entries = [...labels.values()];
+    for (const [select, values, title] of [
+      [folderChoice, entries.map((entry) => entry.folder), "All folders"],
+      [tagChoice, entries.flatMap((entry) => entry.tags), "All tags"]
+    ]) {
+      const current = select.value;
+      select.replaceChildren(new Option(title, ""));
+      for (const name of [...new Set(values.filter(Boolean))].sort((a, b) => a.localeCompare(b))) {
+        select.add(new Option(name, name, false, name === current));
+      }
     }
-    link.onclick = event => {
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      panel.close();
-      requestAnimationFrame(() => {
-        wrapper.scrollIntoView({block:'center'});
-        wrapper.focus({preventScroll:true});
-      });
+  }
+  function persistLabels() {
+    storeValue("bookmarkLabels", Object.fromEntries(labels));
+    updateChoices();
+  }
+  function organizeButton(key, title) {
+    const button = document.createElement("button");
+    button.className = "end organize-item";
+    button.textContent = "Organize";
+    button.setAttribute("aria-label", "Organize " + title);
+    button.onclick = () => {
+      const entry = labels.get(key);
+      organizer.dataset.key = key;
+      document.getElementById("organize-title").textContent = title;
+      folderField.value = entry?.folder || "";
+      tagsField.value = entry?.tags.join(", ") || "";
+      organizer.showModal();
     };
-    list.append(link,quoteButton(article,paragraph));
+    return button;
   }
-  if (!annotations.size) list.textContent = 'Highlight a paragraph in any essay to see it here.';
-  else if (!list.children.length) list.textContent = 'No matching highlights.';
-}
-highlightQuery.oninput = renderHighlights;
-document.getElementById('open-highlights').onclick = () => {
-  highlightQuery.value = '';
-  renderHighlights();
-  panel.showModal();
-};
-
-const defaultData = {readingHabit:{week:0,total:0,ms:0,ids:[]},bookmarkLabels:{}, hiddenSections:[], mutedSources:[], newsRead:[], newsBookmarks:[], bookmarks:[], read:[], visits:[], theme:'dark', fontFamily:0, lineHeight:1, lineWidth:1, textSize:1, highlights:{}};
-const articleIds = [...document.querySelectorAll('.reader')].map(article => article.id);
-for (const id of articleIds) defaultData['position:' + id] = {block:-1, fraction:0, offset:0};
-const backupStatus = document.getElementById('backup-status');
-document.getElementById('export-data').onclick = () => {
-  rememberPosition();
-  pauseReading();
-  startReading();
-  const data = {};
-  for (const [key, fallback] of Object.entries(defaultData)) data[key] = loadValue(key, fallback);
-  const json = JSON.stringify({format:'minimal-reader', schema:1, data}, null, 2);
-  const url = URL.createObjectURL(new Blob([json], {type:'application/json'}));
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = 'minimal-reader-backup.json';
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 60000);
-  backupStatus.textContent = 'Backup exported.';
-};
-function validBackup(file) {
-  if (file?.format !== 'minimal-reader' || file.schema !== 1 || !file.data) return false;
-  const data = file.data;
-  const habit = data.readingHabit;
-  if (habit !== undefined && (!habit || ![habit.week,habit.total,habit.ms].every(n => Number.isSafeInteger(n) && n >= 0) ||
-      !Array.isArray(habit.ids) || !habit.ids.every(id => articleIds.includes(id)))) return false;
-  if (!validLabels(data.bookmarkLabels)) return false;
-  if (!Array.isArray(data.hiddenSections) || !data.hiddenSections.every(x => sectionNames.includes(x))) return false;
-  if (!Array.isArray(data.mutedSources) || !data.mutedSources.every(x => Object.hasOwn(sourceDomains,x))) return false;
-  if (!Array.isArray(data.newsRead) || !data.newsRead.every(key => typeof key === 'string')) return false;
-  if (!Array.isArray(data.newsBookmarks) || !data.newsBookmarks.every(validNewsStory)) return false;
-  for (const key of ['bookmarks','read','visits']) {
-    if (!Array.isArray(data[key]) || !data[key].every(id => articleIds.includes(id))) return false;
+  organizer.querySelector("form").onsubmit = (event) => {
+    event.preventDefault();
+    const key = organizer.dataset.key;
+    const folder = folderField.value.trim();
+    const tags = [...new Set(tagsField.value.split(",").map((tag) => tag.trim()).filter(Boolean))];
+    if (folder || tags.length) labels.set(key, { folder, tags });
+    else labels.delete(key);
+    persistLabels();
+    organizer.close();
+    applyFilter();
+  };
+  document.getElementById("cancel-organize").onclick = () => organizer.close();
+  folderChoice.onchange = tagChoice.onchange = applyFilter;
+  updateChoices();
+  var storedIds = loadValue("bookmarks", []);
+  var saved = new Set(Array.isArray(storedIds) ? storedIds : []);
+  function bookmarkButton(id) {
+    const button = document.createElement("button");
+    button.className = "save";
+    button.dataset.save = id;
+    button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v17l-6-4-6 4z"/></svg>';
+    button.addEventListener("click", () => {
+      if (saved.has(id)) {
+        saved.delete(id);
+        if (labels.delete(id)) persistLabels();
+      } else saved.add(id);
+      storeValue("bookmarks", [...saved]);
+      refreshBookmarks();
+      showFeedback((saved.has(id) ? "Bookmark saved: " : "Bookmark removed: ") + document.getElementById(id).querySelector("h1").textContent);
+      if (button.closest("[hidden]")) feed.querySelector('[data-filter="Saved"]').focus();
+    });
+    return button;
   }
-  if (!['system','light','dark','sepia','contrast'].includes(data.theme) || !Number.isInteger(data.textSize) || !textSizes[data.textSize]) return false;
-  if (!settings.every(({key,values}) => Number.isInteger(data[key]) && data[key]>=0 && data[key]<values.length)) return false;
-  if (!data.highlights || typeof data.highlights !== 'object' || Array.isArray(data.highlights)) return false;
-  if (!Object.entries(data.highlights).every(([key,note]) => passages.has(key) && typeof note === 'string' && note.length <= 1000)) return false;
-  return articleIds.every(id => {
-    const position = data['position:' + id];
-    const count = document.getElementById(id).querySelector('.prose').children.length;
-    return position && Number.isInteger(position.block) && position.block >= -1 && position.block < count
-      && Number.isFinite(position.fraction) && position.fraction >= 0 && position.fraction <= 1
-      && Number.isFinite(position.offset) && position.offset >= 0;
+  function refreshBookmarks() {
+    for (const button of document.querySelectorAll("[data-save]")) {
+      const id = button.dataset.save;
+      const selected2 = saved.has(id);
+      button.classList.toggle("pressed", selected2);
+      button.setAttribute("aria-pressed", selected2);
+      const title = document.getElementById(id).querySelector("h1").textContent;
+      button.setAttribute("aria-label", (selected2 ? "Remove bookmark: " : "Bookmark: ") + title);
+    }
+    applyFilter();
+  }
+  for (const card of feed.querySelectorAll(".card")) {
+    const id = card.dataset.id;
+    card.append(bookmarkButton(id), organizeButton(id, card.querySelector("h2").textContent));
+    document.getElementById(id).querySelector(".toolbar").append(bookmarkButton(id));
+  }
+  refreshBookmarks();
+  var comfort = document.getElementById("comfort");
+  var selected = {};
+  function applyComfort() {
+    const style = document.documentElement.style;
+    style.setProperty("--reading-family", settings[0].values[selected.fontFamily]);
+    style.setProperty("--read-size", textSizes[selected.textSize] + "px");
+    style.setProperty("--leading", settings[2].values[selected.lineHeight]);
+    style.setProperty("--measure", settings[3].values[selected.lineWidth] + "ch");
+    style.setProperty("--measure-percent", [80, 92, 100][selected.lineWidth] + "%");
+  }
+  for (const setting of settings) {
+    const stored = loadValue(setting.key, setting.initial);
+    selected[setting.key] = Number.isInteger(stored) && stored >= 0 && stored < setting.values.length ? stored : setting.initial;
+    const field = document.createElement("fieldset");
+    const legend = document.createElement("legend");
+    legend.textContent = setting.label;
+    field.append(legend);
+    setting.labels.forEach((name, i) => {
+      const label = document.createElement("label");
+      const input = document.createElement("input");
+      input.type = "radio";
+      input.name = setting.key;
+      input.checked = i === selected[setting.key];
+      input.onchange = () => {
+        selected[setting.key] = i;
+        storeValue(setting.key, i);
+        applyComfort();
+      };
+      const caption = document.createElement("span");
+      caption.textContent = name;
+      label.append(input, caption);
+      field.append(label);
+    });
+    document.getElementById("comfort-fields").append(field);
+  }
+  for (const toolbar of document.querySelectorAll(".toolbar")) {
+    const open = document.createElement("button");
+    open.textContent = "Aa";
+    open.setAttribute("aria-label", "Aa \xB7 Reading comfort");
+    open.setAttribute("aria-haspopup", "dialog");
+    open.onclick = () => comfort.showModal();
+    toolbar.insertBefore(open, toolbar.querySelector(".save"));
+  }
+  applyComfort();
+  var activeReader = null;
+  var readingLine = 64;
+  function rememberPosition() {
+    if (!activeReader) return;
+    const blocks = [...activeReader.querySelector(".prose").children];
+    let block = -1;
+    let fraction = 0;
+    blocks.forEach((node, index) => {
+      const box = node.getBoundingClientRect();
+      if (box.top <= readingLine) {
+        block = index;
+        fraction = Math.min(1, (readingLine - box.top) / Math.max(1, box.height));
+      }
+    });
+    storeValue("position:" + activeReader.id, { block, fraction, offset: window.scrollY });
+  }
+  function resumePosition(article) {
+    activeReader = article;
+    recordVisit(article.id);
+    const position = loadValue("position:" + article.id, {});
+    const element = article.querySelector(".prose").children[position.block];
+    const y = element && Number.isFinite(position.fraction) ? window.scrollY + element.getBoundingClientRect().top + position.fraction * element.offsetHeight - readingLine : Number(position.offset) || 0;
+    window.scrollTo(0, y);
+  }
+  window.addEventListener("scroll", rememberPosition, { passive: true });
+  window.addEventListener("pagehide", rememberPosition);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) rememberPosition();
   });
-}
-const picker = document.getElementById('backup-file');
-document.getElementById('import-data').onclick = () => picker.click();
-picker.onchange = async () => {
-  const file = picker.files[0];
-  if (!file) return;
-  picker.value = '';
-  try {
-    if (file.size > 16000000) throw Error();
-    const backup = JSON.parse(await file.text());
-    if (backup?.schema === 1 && backup.data && typeof backup.data === 'object') {
-      for (const {key,initial} of settings) if (!(key in backup.data)) backup.data[key] = initial;
-      if (!('readingHabit' in backup.data)) backup.data.readingHabit = defaultData.readingHabit;
-      if (!('bookmarkLabels' in backup.data)) backup.data.bookmarkLabels = {};
-      for (const key of ['hiddenSections','mutedSources']) if (!(key in backup.data)) backup.data[key] = [];
-      if (!('newsRead' in backup.data)) backup.data.newsRead = [];
-      if (!('newsBookmarks' in backup.data)) backup.data.newsBookmarks = [];
-      for (const id of articleIds.filter(id => id.startsWith('edition-'))) {
-        const key = 'position:' + id;
-        if (!(key in backup.data)) backup.data[key] = defaultData[key];
-      }
+  var essayCards = [...feed.querySelectorAll(".card[data-id]")];
+  var surprise = document.getElementById("surprise");
+  function unreadChoices() {
+    return essayCards.filter((card) => !readIds.has(card.dataset.id) && !hiddenSections.has(card.dataset.topic));
+  }
+  surprise.onclick = () => {
+    const choices = unreadChoices();
+    const pick = choices[Math.floor(Math.random() * choices.length)];
+    pick?.querySelector("a").click();
+  };
+  for (const card of essayCards) {
+    const peers = essayCards.filter((other) => other !== card && other.dataset.topic === card.dataset.topic);
+    if (!peers.length) continue;
+    const section = document.createElement("section");
+    section.className = "related-reads";
+    const heading = document.createElement("h2");
+    heading.textContent = "Related reads";
+    const links = document.createElement("ul");
+    for (const peer of peers.slice(0, 3)) {
+      const item = document.createElement("li");
+      const link = document.createElement("a");
+      link.href = "#" + peer.dataset.id;
+      link.textContent = peer.querySelector("h2").textContent;
+      item.append(link);
+      links.append(item);
     }
-    if (!validBackup(backup)) throw Error();
-    if (!confirm('Replace reading data in this browser with the selected backup?')) return;
-    const previous = new Map();
-    try {
-      for (const key of Object.keys(defaultData)) {
-        const name = 'minimal-reader:' + key;
-        previous.set(name, localStorage.getItem(name));
-        localStorage.setItem(name, JSON.stringify(backup.data[key]));
-      }
-    } catch (error) {
-      for (const [name, value] of previous) {
-        if (value === null) localStorage.removeItem(name);
-        else localStorage.setItem(name, value);
-      }
-      throw error;
-    }
+    section.append(heading, links);
+    document.getElementById(card.dataset.id).append(section);
+  }
+  function weekStart(time) {
+    const day = new Date(time);
+    day.setHours(0, 0, 0, 0);
+    day.setDate(day.getDate() - (day.getDay() + 6) % 7);
+    return day.getTime();
+  }
+  function habitFor(now) {
+    const stored = loadValue("readingHabit", {});
+    const week = weekStart(now);
+    return {
+      week,
+      total: stored.total || 0,
+      ms: stored.week === week ? stored.ms : 0,
+      ids: stored.week === week ? stored.ids : []
+    };
+  }
+  function recordCompletion(id) {
+    const habit = habitFor(Date.now());
+    if (!habit.ids.includes(id)) habit.ids.push(id);
+    storeValue("readingHabit", habit);
+  }
+  function duration(ms) {
+    const minutes = Math.floor(ms / 6e4);
+    if (!minutes) return ms > 0 ? "<1 min" : "0 min";
+    return minutes < 60 ? minutes + " min" : Math.floor(minutes / 60) + "h " + minutes % 60 + "m";
+  }
+  function renderHabit() {
+    const habit = habitFor(Date.now());
+    const count = habit.ids.length;
+    document.getElementById("habit-stats").textContent = "This week \xB7 " + count + (count === 1 ? " essay" : " essays") + " marked as read \xB7 " + duration(habit.ms) + " reading \xB7 " + duration(habit.total) + " all time";
+    surprise.disabled = !unreadChoices().length;
+    surprise.textContent = surprise.disabled ? "No unread essays" : "Surprise me";
+  }
+  var readingSince = null;
+  function startReading() {
+    if (readingSince === null && activeReader && !document.hidden && document.hasFocus()) readingSince = Date.now();
+  }
+  function pauseReading() {
+    if (readingSince === null) return;
+    const now = Date.now();
+    const habit = habitFor(now);
+    habit.total += Math.max(0, now - readingSince);
+    habit.ms += Math.max(0, now - Math.max(readingSince, habit.week));
     readingSince = null;
-    activeReader = null;
-    location.reload();
-  } catch {
-    backupStatus.textContent = 'Restore failed. Choose a valid Minimal Reader backup and check browser storage.';
+    storeValue("readingHabit", habit);
   }
-};
-document.body.dataset.editionReady = 'true';
-const briefSection = document.querySelector('#brief');
-const formatDay = new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',weekday:'long',day:'numeric',month:'long'});
-const formatTime = new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
-const dayInIndia = time => new Date(+new Date(time) + 19800000).toISOString().slice(0,10);
-let edition = loadValue('news-edition', null) || JSON.parse(document.getElementById('initial-brief').textContent);
-function validNewsStory(story) {
-  if (!story || !['url','title','summary','publisher','section','published'].every(key => typeof story[key] === 'string')) return false;
-  try {
-    const link = new URL(story.url);
-    return link.protocol === 'https:' && !link.username && !link.password && !!story.title.trim()
-      && !!story.publisher.trim() && Number.isFinite(Date.parse(story.published));
-  } catch { return false; }
-}
-function storyKey(story) {
-  const link = new URL(story.url);
-  link.hash = '';
-  for (const name of [...link.searchParams.keys()]) {
-    if (/^(utm_|at_medium$|at_campaign$)/i.test(name)) link.searchParams.delete(name);
+  window.addEventListener("focus", startReading);
+  window.addEventListener("blur", pauseReading);
+  window.addEventListener("pagehide", pauseReading);
+  window.addEventListener("pageshow", startReading);
+  document.addEventListener("visibilitychange", () => document.hidden ? pauseReading() : startReading());
+  setInterval(() => {
+    pauseReading();
+    startReading();
+    if (!activeReader && !document.hidden) renderHabit();
+  }, 15e3);
+  renderHabit();
+  var continueLink = document.getElementById("continue-link");
+  var previousVisits = loadValue("visits", []);
+  var visits = Array.isArray(previousVisits) ? previousVisits : [];
+  function recordVisit(id) {
+    const previous = visits.indexOf(id);
+    if (previous >= 0) visits.splice(previous, 1);
+    visits.unshift(id);
+    storeValue("visits", visits);
+    refreshContinue();
   }
-  return link.href;
-}
-function mergeStories(items) {
-  const grouped = new Map();
-  for (const item of items) {
-    const key = storyKey(item);
-    const previous = grouped.get(key);
-    const tags = Array.isArray(item.sections) ? item.sections.filter(tag => typeof tag === 'string') : [];
-    const sections = [...new Set([...(previous?.sections || []), item.section, ...tags])];
-    const latest = previous && Date.parse(previous.published) >= Date.parse(item.published) ? previous : item;
-    grouped.set(key,{...latest,sections});
+  function refreshContinue() {
+    const id = visits.find((id2) => !readIds.has(id2) && document.getElementById(id2)?.matches(".reader"));
+    continueLink.hidden = !id;
+    if (!id) return;
+    continueLink.href = "#" + id;
+    continueLink.querySelector("strong").textContent = document.getElementById(id).querySelector("h1").textContent;
   }
-  return [...grouped.values()];
-}
-const storedNews = loadValue('newsBookmarks', []);
-const newsBookmarks = new Map();
-for (const story of Array.isArray(storedNews) ? storedNews : []) {
-  if (validNewsStory(story)) newsBookmarks.set(storyKey(story),story);
-}
-const sourceNames = ['All sources',...Object.keys(sourceDomains)];
-let selectedSource = 'All sources';
-const storedNewsRead = loadValue('newsRead',[]);
-const readNews = new Set(Array.isArray(storedNewsRead) ? storedNewsRead : []);
-const controls = document.createElement('div');
-controls.className = 'brief-controls';
-const chips = document.createElement('div');
-chips.setAttribute('role','group');
-chips.setAttribute('aria-label','Filter news by source');
-for (const name of sourceNames) {
-  const chip = document.createElement('button');
-  chip.textContent = name;
-  chip.className = 'end';
-  chip.onclick = () => { selectedSource = name; renderBrief(); };
-  chips.append(chip);
-}
-function matchesSource(story) {
-  if (selectedSource === 'All sources') return true;
-  return publisherGroup(story) === selectedSource;
-}
-const markAll = document.createElement('button');
-markAll.className = 'end';
-markAll.textContent = 'Mark all as read';
-function visibleNewsKeys() {
-  return [...briefSection.querySelectorAll('.news-save')].filter(button => button.getClientRects().length).map(button => button.dataset.key);
-}
-function updateMarkButton() {
-  markAll.disabled = !visibleNewsKeys().some(key => !readNews.has(key));
-}
-markAll.onclick = () => {
-  const keys = visibleNewsKeys().filter(key => !readNews.has(key));
-  const next = new Set([...readNews,...keys]);
-  try { localStorage.setItem('minimal-reader:newsRead',JSON.stringify([...next])); }
-  catch { showFeedback('Could not save read status.'); return; }
-  keys.forEach(key => readNews.add(key));
-  renderBrief();
-  showFeedback(keys.length+(keys.length === 1 ? ' story marked as read.' : ' stories marked as read.'));
-};
-controls.append(chips,markAll);
-briefSection.querySelector('.brief-head').after(controls);
-document.querySelector('#earlier').addEventListener('toggle',updateMarkButton);
-function aiControl(label,payload) {
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.className = 'end';
-  button.textContent = label;
-  const output = document.createElement('p');
-  output.setAttribute('role','status');
-  output.style.whiteSpace = 'pre-line';
-  output.hidden = true;
-  button.onpointerdown = event => event.preventDefault();
-  button.onclick = async () => {
-    output.hidden = false;
-    const input = payload();
-    if (!input) {
-      output.textContent = 'Select up to 1,000 characters in this essay first.';
-      return;
+  refreshContinue();
+  var theme = document.querySelector(".theme-options");
+  var deviceTheme = matchMedia("(prefers-color-scheme: dark)");
+  var preference = loadValue("theme", "dark");
+  var selectedTheme = ["light", "dark", "sepia", "contrast", "system"].includes(preference) ? preference : "system";
+  function applyTheme() {
+    document.documentElement.dataset.theme = selectedTheme === "system" ? deviceTheme.matches ? "dark" : "light" : selectedTheme;
+    for (const button of theme.querySelectorAll("[data-tone]")) button.setAttribute("aria-pressed", button.dataset.tone === document.documentElement.dataset.theme);
+  }
+  theme.addEventListener("click", (event) => {
+    if (!event.target.dataset.tone) return;
+    selectedTheme = event.target.dataset.tone;
+    storeValue("theme", selectedTheme);
+    applyTheme();
+  });
+  deviceTheme.addEventListener("change", applyTheme);
+  applyTheme();
+  var annotations = /* @__PURE__ */ new Map();
+  var passages = /* @__PURE__ */ new Map();
+  var storedNotes = loadValue("highlights", {});
+  function saveNotes() {
+    storeValue("highlights", Object.fromEntries(annotations));
+  }
+  for (const article of document.querySelectorAll(".reader")) {
+    article.querySelectorAll(".prose p").forEach((paragraph, index) => {
+      const key = article.id + ":" + index;
+      const wrapper = document.createElement("div");
+      wrapper.className = "passage";
+      wrapper.tabIndex = -1;
+      paragraph.replaceWith(wrapper);
+      wrapper.append(paragraph);
+      const tools = document.createElement("div");
+      tools.className = "passage-tools";
+      const mark = document.createElement("button");
+      mark.className = "note-control";
+      const edit = document.createElement("button");
+      edit.className = "note-control";
+      const note = document.createElement("textarea");
+      note.className = "note-editor";
+      note.placeholder = "Write a short note\u2026";
+      note.setAttribute("aria-label", "Paragraph note");
+      note.maxLength = 1e3;
+      note.hidden = true;
+      passages.set(key, { article, paragraph, wrapper });
+      if (typeof storedNotes?.[key] === "string") annotations.set(key, storedNotes[key]);
+      note.value = annotations.get(key) || "";
+      const copy = quoteButton(article, paragraph);
+      function refresh() {
+        const marked = annotations.has(key);
+        wrapper.classList.toggle("marked", marked);
+        mark.textContent = marked ? "Remove highlight" : "Highlight";
+        mark.setAttribute("aria-pressed", marked);
+        copy.hidden = !marked;
+        edit.hidden = !marked;
+        edit.textContent = note.hidden ? note.value ? "Edit note" : "Add note" : "Done";
+        edit.setAttribute("aria-expanded", !note.hidden);
+      }
+      mark.onclick = () => {
+        if (annotations.has(key)) {
+          if (note.value && !confirm("Remove this highlight and its note?")) return;
+          annotations.delete(key);
+          note.value = "";
+          note.hidden = true;
+        } else annotations.set(key, "");
+        saveNotes();
+        refresh();
+      };
+      edit.onclick = () => {
+        note.hidden = !note.hidden;
+        refresh();
+        if (!note.hidden) note.focus();
+      };
+      note.oninput = () => {
+        annotations.set(key, note.value);
+        saveNotes();
+      };
+      tools.append(mark, edit, copy);
+      wrapper.append(tools, note);
+      refresh();
+    });
+  }
+  function essayLink(article) {
+    const url = new URL(location.protocol === "file:" ? "https://prathu-minimal-reader.juicyguild1.chatgpt.site/" : location.pathname, location.href);
+    url.hash = article.id;
+    return url.href;
+  }
+  function quoteButton(article, paragraph) {
+    const button = document.createElement("button");
+    button.className = "note-control";
+    button.textContent = "Copy as quote";
+    button.onclick = async () => {
+      const text = "\u201C" + paragraph.textContent.trim() + "\u201D\n" + essayLink(article);
+      try {
+        await navigator.clipboard.writeText(text);
+        showFeedback("Quote copied");
+      } catch {
+        window.prompt("Copy this quote", text);
+      }
+    };
+    return button;
+  }
+  var panel = document.getElementById("highlights-panel");
+  var list = document.getElementById("highlights-list");
+  var highlightQuery = document.getElementById("highlight-query");
+  var exportHighlights = document.getElementById("export-highlights");
+  function markdownLiteral(text) {
+    return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/[\\`*_\[\]#!|~]/g, (character) => "\\" + character);
+  }
+  function highlightMarkdown() {
+    const lines = ["# My highlights", ""];
+    const groups = /* @__PURE__ */ new Map();
+    for (const [key, note] of annotations) {
+      const { article, paragraph } = passages.get(key);
+      if (!groups.has(article)) groups.set(article, []);
+      groups.get(article).push({ quote: paragraph.textContent, note });
     }
-    button.disabled = true;
-    output.textContent = 'Working…';
-    try {
-      const response = await fetch('/api/ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(input)});
-      const result = await response.json();
-      output.textContent = response.ok ? result.text : result.error;
-    } catch { output.textContent = 'Could not reach AI. Try again when online.'; }
-    finally { button.disabled = false; }
+    for (const [article, entries] of groups) {
+      lines.push("## " + markdownLiteral(article.querySelector("h1").textContent), "");
+      for (const { quote, note } of entries) {
+        lines.push(...markdownLiteral(quote).split(/\r?\n/).map((line) => "> " + line), "");
+        if (note) lines.push("**Note**", "", ...markdownLiteral(note).split(/\r?\n/).map((line) => "> " + line), "");
+      }
+    }
+    return lines.join("\n");
+  }
+  function downloadMarkdown(filename, text) {
+    const url = URL.createObjectURL(new Blob([text], { type: "text/markdown;charset=utf-8" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = filename;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 6e4);
+  }
+  exportHighlights.onclick = () => downloadMarkdown("minimal-reader-highlights.md", highlightMarkdown());
+  document.getElementById("export-saved").onclick = () => {
+    const lines = ["# Saved", ""];
+    function entry(title, url) {
+      lines.push("- [" + markdownLiteral(title.replace(/\s+/g, " ")) + "](<" + url.replace(/>/g, "%3E") + ">)");
+    }
+    lines.push("## Essays", "");
+    for (const id of saved) {
+      const article = document.getElementById(id);
+      if (article?.matches(".reader")) entry(article.querySelector("h1").textContent, essayLink(article));
+    }
+    lines.push("", "## News", "");
+    for (const story of newsBookmarks.values()) entry(story.title, story.url);
+    downloadMarkdown("minimal-reader-saved.md", lines.join("\n") + "\n");
   };
-  return {button,output};
-}
-function storyCard(story) {
-  const card = document.createElement('article');
-  card.className = 'dispatch flex flex-col';
-  const meta = document.createElement('small');
-  for (const section of story.sections.filter(name => filter === 'Saved' || !hiddenSections.has(name))) {
-    const tag = document.createElement('span');
-    tag.className = 'section-tag';
-    tag.textContent = section;
-    meta.append(tag,' ');
-  }
-  for (const topic of story.tags || []) {
-    if (story.sections.includes(topic)) continue;
-    const tag = document.createElement('span');
-    tag.className = 'section-tag';
-    tag.textContent = topic;
-    meta.append(tag,' ');
-  }
-  meta.append(story.publisher);
-  if (readNews.has(storyKey(story))) meta.append(' · Read');
-  const headline = document.createElement('h3');
-  headline.textContent = story.title;
-  const summary = document.createElement('p');
-  summary.textContent = story.summary;
-  const bottom = document.createElement('div');
-  const stamp = document.createElement('time');
-  stamp.dateTime = story.published;
-  stamp.textContent = formatTime.format(new Date(story.published)) + ' IST';
-  const source = document.createElement('a');
-  source.href = story.url;
-  source.target = '_blank';
-  source.rel = 'noopener noreferrer';
-  source.textContent = 'Read original';
-  const key = storyKey(story);
-  const save = document.createElement('button');
-  save.className = 'end news-save';
-  save.textContent = newsBookmarks.has(key) ? 'Saved' : 'Save';
-  save.setAttribute('aria-label', (newsBookmarks.has(key) ? 'Remove saved story: ' : 'Save story: ') + story.title);
-  save.setAttribute('aria-pressed', newsBookmarks.has(key));
-  save.onclick = () => {
-    const next = new Map(newsBookmarks);
-    if (next.has(key)) next.delete(key);
-    else next.set(key,story);
-    try {
-      localStorage.setItem('minimal-reader:newsBookmarks', JSON.stringify([...next.values()]));
-    } catch {
-      briefSection.querySelector('[role=status]').textContent = 'Could not save this change. Check browser storage.';
-      return;
+  function renderHighlights() {
+    const query = highlightQuery.value.trim().toLowerCase();
+    exportHighlights.disabled = !annotations.size;
+    list.replaceChildren();
+    for (const [key, note] of annotations) {
+      const { article, paragraph, wrapper } = passages.get(key);
+      if (![article.querySelector("h1").textContent, paragraph.textContent, note].some((text) => text.toLowerCase().includes(query))) continue;
+      const link = document.createElement("a");
+      link.className = "clip";
+      link.href = "#" + article.id;
+      const title = document.createElement("strong");
+      title.textContent = article.querySelector("h1").textContent;
+      const quote = document.createElement("q");
+      quote.textContent = paragraph.textContent;
+      link.append(title, quote);
+      if (note) {
+        const comment = document.createElement("em");
+        comment.textContent = note;
+        link.append(comment);
+      }
+      link.onclick = (event) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        panel.close();
+        requestAnimationFrame(() => {
+          wrapper.scrollIntoView({ block: "center" });
+          wrapper.focus({ preventScroll: true });
+        });
+      };
+      list.append(link, quoteButton(article, paragraph));
     }
-    showFeedback((next.has(key) ? 'Bookmark saved: ' : 'Bookmark removed: ')+story.title);
-    if (!next.has(key) && labels.delete(key)) persistLabels();
-    newsBookmarks.clear();
-    for (const [id,item] of next) newsBookmarks.set(id,item);
-    renderBrief();
-    const replacement = [...briefSection.querySelectorAll('.news-save')].find(b => b.dataset.key === key);
-    (replacement || document.querySelector('[data-kind="News"]')).focus({preventScroll:true});
+    if (!annotations.size) list.textContent = "Highlight a paragraph in any essay to see it here.";
+    else if (!list.children.length) list.textContent = "No matching highlights.";
+  }
+  highlightQuery.oninput = renderHighlights;
+  document.getElementById("open-highlights").onclick = () => {
+    highlightQuery.value = "";
+    renderHighlights();
+    panel.showModal();
   };
-  save.dataset.key = key;
-  bottom.append(stamp,source,shareButton(story.title,story.url),save);
-  if (filter === 'Saved') bottom.append(organizeButton(key,story.title));
-  card.append(meta,headline,summary,bottom);
-  if (story.summary) {
-    const ai = aiControl('TL;DR',()=>({action:'tldr',url:story.url}));
-    bottom.append(ai.button);
-    card.append(ai.output);
-  }
-  return card;
-}
-function renderBrief() {
-  const today = dayInIndia(Date.now());
-  document.querySelector('#edition-date').textContent = formatDay.format(Date.now());
-  const savedNewsView = filter === 'Saved' && savedKind === 'News';
-  const query = search.value.trim().toLowerCase();
-  const searchingNews = !!query && !['Unread','Saved'].includes(filter);
-  const enabled = savedNewsView || filter !== 'Saved';
-  briefSection.hidden = !enabled;
-  if (!enabled) return;
-  const sourcing = !savedNewsView && !searchingNews && !['Unread','Anime'].includes(filter);
-  chips.hidden = !sourcing;
-  for (const chip of chips.children) {
-    chip.hidden = mutedSources.has(chip.textContent);
-    chip.setAttribute('aria-pressed',chip.textContent === selectedSource);
-  }
-  const merged = mergeStories((edition?.stories || []).filter(validNewsStory));
-  document.querySelector('#brief-title').textContent = savedNewsView ? 'Saved news' : filter === 'Anime' ? 'Anime desk' : 'Today’s Brief';
-  if (savedNewsView || searchingNews || filter === 'Unread') {
-    let pool = [...newsBookmarks.values()];
-    if (searchingNews || filter === 'Unread') {
-      document.querySelector('#brief-title').textContent = filter === 'Unread' ? 'Unread news' : 'News results';
-      pool = [...merged,...pool];
-    }
-    const items = mergeStories(pool).filter(item => {
-      if (savedNewsView && !matchesLibrary(storyKey(item))) return false;
-      if (!savedNewsView && !visibleStory(item)) return false;
-      if (filter === 'Unread' && readNews.has(storyKey(item))) return false;
-      const matchesSection = savedNewsView || filter === 'All' || filter === 'Unread' || item.sections.includes(filter);
-      return matchesSection && [item.title,item.summary,item.publisher,...item.sections].some(text => text.toLowerCase().includes(query));
-    }).sort((a,b) => Date.parse(b.published) - Date.parse(a.published));
-    document.querySelector('#daily-stories').replaceChildren(...items.map(storyCard));
-    const empty = document.querySelector('#brief-empty');
-    empty.hidden = items.length > 0;
-    empty.textContent = savedNewsView && (tagChoice.value || folderChoice.value) ? 'No saved stories match these filters.' : query ? 'No news stories match your search.' : filter === 'Unread' ? 'You’re caught up.' : 'Tap Save on a news story to keep it here.';
-    document.querySelector('#earlier').hidden = true;
-    document.querySelector('#checked').hidden = true;
-    updateMarkButton();
-    return;
-  }
-  const stories = merged.filter(story => visibleStory(story) &&
-    (filter === 'All' || story.sections.includes(filter)) && (!sourcing || matchesSource(story)) && /^https:\/\//.test(story.url) &&
-    Date.now() - Date.parse(story.published) <= 7*86400000 && Date.parse(story.published) <= Date.now());
-  const current = stories.filter(story => dayInIndia(story.published) === today);
-  // Give each section a place before filling spare slots with newer stories.
-  const seen = new Set();
-  const leads = current.filter(s => !seen.has(s.section) && seen.add(s.section));
-  const picks = filter === 'Anime' ? current : [...leads,...current.filter(s => !leads.includes(s))].slice(0,5);
-  document.querySelector('#daily-stories').replaceChildren(...picks.map(storyCard));
-  const empty = document.querySelector('#brief-empty');
-  empty.hidden = !!picks.length;
-  empty.textContent = edition?.updated ? 'No stories dated today in this edition yet.' : 'The daily edition is unavailable. Your reading collection is ready below.';
-  const past = stories.filter(s => dayInIndia(s.published) < today).slice(0,filter === 'Anime' ? stories.length : 5);
-  const earlier = document.querySelector('#earlier');
-  earlier.hidden = !past.length;
-  earlier.querySelector('div').replaceChildren(...past.map(storyCard));
-  updateMarkButton();
-  document.querySelector('#checked').hidden = false;
-  updateAge();
-}
-function updateAge() {
-  const label = document.querySelector('#checked');
-  if (label.hidden) return;
-  const updated = Date.parse(edition?.updated);
-  const minutes = Math.max(0,Math.floor((Date.now()-updated)/60000));
-  if (!Number.isFinite(minutes)) {
-    label.textContent = 'No update yet · Stale';
-    label.removeAttribute('title');
-    return;
-  }
-  const age = minutes < 1 ? 'just now' : minutes < 60 ? minutes+'m ago'
-    : minutes < 1440 ? Math.floor(minutes/60)+'h ago' : Math.floor(minutes/1440)+'d ago';
-  label.textContent = 'Updated '+age+(minutes >= 1440 ? ' · Stale' : '');
-  label.title = formatTime.format(updated)+' IST';
-}
-setInterval(updateAge,60000);
-let firstBriefRequest = true;
-let fetchingBrief = false;
-async function fetchBrief() {
-  if (fetchingBrief) return;
-  fetchingBrief = true;
-  const loader = document.getElementById('brief-loader');
-  const timer = firstBriefRequest && location.protocol !== 'file:' && navigator.onLine
-    ? setTimeout(() => { loader.hidden = false; },200) : null;
-  firstBriefRequest = false;
-  if (location.protocol !== 'file:') {
+  var defaultData = { readingHabit: { week: 0, total: 0, ms: 0, ids: [] }, bookmarkLabels: {}, hiddenSections: [], mutedSources: [], newsRead: [], newsBookmarks: [], bookmarks: [], read: [], visits: [], theme: "dark", fontFamily: 0, lineHeight: 1, lineWidth: 1, textSize: 1, highlights: {} };
+  var articleIds = [...document.querySelectorAll(".reader")].map((article) => article.id);
+  for (const id of articleIds) defaultData["position:" + id] = { block: -1, fraction: 0, offset: 0 };
+  var backupStatus = document.getElementById("backup-status");
+  document.getElementById("export-data").onclick = () => {
+    rememberPosition();
+    pauseReading();
+    startReading();
+    const data = {};
+    for (const [key, fallback] of Object.entries(defaultData)) data[key] = loadValue(key, fallback);
+    const json = JSON.stringify({ format: "minimal-reader", schema: 1, data }, null, 2);
+    const url = URL.createObjectURL(new Blob([json], { type: "application/json" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "minimal-reader-backup.json";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 6e4);
+    backupStatus.textContent = "Backup exported.";
+  };
+  var picker = document.getElementById("backup-file");
+  document.getElementById("import-data").onclick = () => picker.click();
+  picker.onchange = async () => {
+    const file = picker.files[0];
+    if (!file) return;
+    picker.value = "";
     try {
-      const response = await fetch('/api/brief',{cache:'no-store',signal:AbortSignal.timeout(15000)});
-      if (response.ok) {
-        const next = await response.json();
-        if (next.updated && Array.isArray(next.stories) && Date.parse(next.updated) >= (Date.parse(edition?.updated) || 0)) {
-          edition = next;
-          storeValue('news-edition', next);
+      if (file.size > 16e6) throw Error();
+      const backup = JSON.parse(await file.text());
+      if (backup?.schema === 1 && backup.data && typeof backup.data === "object") {
+        for (const { key, initial } of settings) if (!(key in backup.data)) backup.data[key] = initial;
+        if (!("readingHabit" in backup.data)) backup.data.readingHabit = defaultData.readingHabit;
+        if (!("bookmarkLabels" in backup.data)) backup.data.bookmarkLabels = {};
+        for (const key of ["hiddenSections", "mutedSources"]) if (!(key in backup.data)) backup.data[key] = [];
+        if (!("newsRead" in backup.data)) backup.data.newsRead = [];
+        if (!("newsBookmarks" in backup.data)) backup.data.newsBookmarks = [];
+        for (const id of articleIds.filter((id2) => id2.startsWith("edition-"))) {
+          const key = "position:" + id;
+          if (!(key in backup.data)) backup.data[key] = defaultData[key];
         }
       }
-    } catch { /* Keep the dated edition available offline. */ }
-  }
-  clearTimeout(timer);
-  loader.hidden = true;
-  fetchingBrief = false;
-  renderBrief();
-}
-const speech = window.speechSynthesis;
-let narration = null;
-function stopNarration() {
-  if (!narration) return;
-  const {button} = narration;
-  narration = null;
-  button.textContent = 'Listen';
-  speech.cancel();
-}
-function listen(article, button) {
-  if (narration?.button === button) {
-    if (narration.paused) speech.resume();
-    else speech.pause();
-    narration.paused = !narration.paused;
-    button.textContent = narration.paused ? 'Resume' : 'Pause';
-    return;
-  }
-  stopNarration();
-  const parts = [...article.querySelectorAll('h1,.prose h2,.prose p')].flatMap(node =>
-    node.textContent.trim().match(/[^.!?]+[.!?]+|[^.!?]+$/g) || []);
-  const session = {button, paused:false, index:0};
-  narration = session;
-  function speakNext() {
-    if (narration !== session) return;
-    if (session.index >= parts.length) { stopNarration(); return; }
-    const utterance = new SpeechSynthesisUtterance(parts[session.index++]);
-    session.utterance = utterance;
-    utterance.lang = document.documentElement.lang || 'en';
-    utterance.onend = speakNext;
-    utterance.onerror = () => {
-      if (narration !== session) return;
-      stopNarration();
-      showFeedback('Read aloud is unavailable on this device.');
-    };
-    speech.speak(utterance);
-  }
-  button.textContent = 'Pause';
-  speakNext();
-}
-window.addEventListener('pagehide',stopNarration);
-async function shareStory(title,url) {
-  if (navigator.share) {
-    try { await navigator.share({title,url}); return; }
-    catch (error) { if (error.name === 'AbortError') return; }
-  }
-  try {
-    await navigator.clipboard.writeText(url);
-    showFeedback('Link copied');
-  } catch {
-    window.prompt('Copy this link',url);
-  }
-}
-function shareButton(title,url) {
-  const button = document.createElement('button');
-  button.className = 'end';
-  button.textContent = 'Share';
-  button.setAttribute('aria-label','Share '+title);
-  button.onclick = () => shareStory(title,url);
-  return button;
-}
-for (const article of document.querySelectorAll('.reader')) {
-  const toolbar = article.querySelector('.toolbar');
-  const title = article.querySelector('h1').textContent;
-  const url = new URL(location.href);
-  url.search = '';
-  url.hash = article.id;
-  const button = document.createElement('button');
-  button.textContent = 'Listen';
-  button.disabled = !(speech && window.SpeechSynthesisUtterance);
-  if (button.disabled) button.title = 'Read aloud is unavailable in this browser';
-  button.onclick = () => listen(article,button);
-  const print = document.createElement('button');
-  print.textContent = 'Print';
-  print.onclick = () => window.print();
-  const prose = article.querySelector('.prose');
-  const ai = aiControl('Explain simply',() => {
-    const selection = window.getSelection();
-    if (!selection?.rangeCount || selection.isCollapsed) return null;
-    const range = selection.getRangeAt(0);
-    if (!prose.contains(range.startContainer) || !prose.contains(range.endContainer)) return null;
-    const fragment = range.cloneContents();
-    fragment.querySelectorAll('.passage-tools,textarea').forEach(el=>el.remove());
-    fragment.querySelectorAll('p,h2,.passage').forEach(el=>el.append(' '));
-    const text = fragment.textContent.replace(/\s+/g,' ').trim();
-    return text && text.length<=1000 ? {action:'explain',id:article.id,selection:text} : null;
-  });
-  toolbar.append(button,shareButton(title,url.href),print,ai.button);
-  toolbar.after(ai.output);
-}
-function storyShortcut(event) {
-  if (event.defaultPrevented || event.isComposing || event.ctrlKey || event.altKey || event.metaKey || event.shiftKey ||
-      document.querySelector('dialog[open]') || event.target.closest('input,textarea,select,[contenteditable]')) return;
-  const key = event.key;
-  if (!['j','k','b','t'].includes(key)) return;
-  event.preventDefault();
-  if (key === 't') {
-    if (event.repeat) return;
-    const buttons = [...theme.querySelectorAll('[data-tone]')];
-    const i = buttons.findIndex(button => button.getAttribute('aria-pressed') === 'true');
-    buttons[(i+1)%buttons.length].click();
-    return;
-  }
-  if (activeReader) {
-    if (key === 'b') { if (!event.repeat) activeReader.querySelector('[data-save]').click(); return; }
-    const cards = [...feed.querySelectorAll('.card:not([hidden])')];
-    const i = cards.findIndex(card => card.dataset.id === activeReader.id);
-    if (i >= 0) cards[i+(key === 'j' ? 1 : -1)]?.querySelector('a').click();
-    return;
-  }
-  const cards = [...feed.querySelectorAll('.dispatch,.card')].filter(card => card.getClientRects().length);
-  const i = cards.indexOf(document.activeElement.closest('.dispatch,.card'));
-  if (key === 'b') {
-    if (!event.repeat) (cards[i] || cards[0])?.querySelector('.news-save,[data-save]')?.click();
-    return;
-  }
-  const index = i === -1 ? (key === 'j' ? 0 : cards.length-1) : i+(key === 'j' ? 1 : -1);
-  const next = cards[index];
-  if (next) {
-    next.querySelector('a').focus({preventScroll:true});
-    next.scrollIntoView({block:'nearest'});
-  }
-}
-document.addEventListener('keydown',storyShortcut);
-
-const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-function animateChange(element, frames) {
-  if (!reducedMotion.matches && element?.animate) element.animate(frames, {duration:190,easing:'ease-out'});
-}
-let feedbackTimer;
-let announcementTimer;
-function showFeedback(message) {
-  const region = document.getElementById('action-status');
-  clearTimeout(announcementTimer);
-  region.textContent = '';
-  announcementTimer = setTimeout(() => { region.textContent = message; },50);
-  const toast = document.querySelector('#save-feedback');
-  toast.textContent = message;
-  animateChange(toast,[{opacity:0},{opacity:1}]);
-  clearTimeout(feedbackTimer);
-  feedbackTimer = setTimeout(() => { toast.textContent = ''; },1800);
-}
-function restoreTopic() {
-  const requested = new URL(location.href).searchParams.get('topic');
-  const buttons = [...feed.querySelectorAll('[data-filter]')];
-  buttons.forEach(b => b.hidden = hiddenSections.has(b.dataset.filter));
-  filter = !hiddenSections.has(requested) && buttons.some(b => b.dataset.filter === requested) ? requested : 'All';
-  buttons.forEach(b => b.setAttribute('aria-pressed', b.dataset.filter === filter));
-  applyFilter();
-}
-const settingsDialog = document.getElementById('feed-settings');
-document.getElementById('open-settings').onclick = () => settingsDialog.showModal();
-function buildPreferences(field, names, excluded, key, checkedMeansExcluded) {
-  for (const name of names) {
-    const label = document.createElement('label');
-    const input = document.createElement('input');
-    input.type = 'checkbox';
-    input.checked = excluded.has(name) === checkedMeansExcluded;
-    input.onchange = () => {
-      if (input.checked === checkedMeansExcluded) excluded.add(name);
-      else excluded.delete(name);
-      storeValue(key,[...excluded]);
-      if (mutedSources.has(selectedSource)) selectedSource = 'All sources';
-      if (hiddenSections.has(filter)) {
-        const url = new URL(location.href);
-        url.searchParams.delete('topic');
-        history.replaceState(history.state,'',url);
+      const blockCounts = new Map(articleIds.map((id) => [id, document.getElementById(id).querySelector(".prose").children.length]));
+      if (!validBackup(backup, { articleIds, sectionNames, sourceDomains, settings, passages, blockCounts })) throw Error();
+      if (!confirm("Replace reading data in this browser with the selected backup?")) return;
+      const previous = /* @__PURE__ */ new Map();
+      try {
+        for (const key of Object.keys(defaultData)) {
+          const name = "minimal-reader:" + key;
+          previous.set(name, localStorage.getItem(name));
+          localStorage.setItem(name, JSON.stringify(backup.data[key]));
+        }
+      } catch (error) {
+        for (const [name, value] of previous) {
+          if (value === null) localStorage.removeItem(name);
+          else localStorage.setItem(name, value);
+        }
+        throw error;
       }
-      restoreTopic();
-    };
-    label.append(input,name);
-    field.append(label);
+      readingSince = null;
+      activeReader = null;
+      location.reload();
+    } catch {
+      backupStatus.textContent = "Restore failed. Choose a valid Minimal Reader backup and check browser storage.";
+    }
+  };
+  document.body.dataset.editionReady = "true";
+  var briefSection = document.querySelector("#brief");
+  var formatDay = new Intl.DateTimeFormat("en-IN", { timeZone: "Asia/Kolkata", weekday: "long", day: "numeric", month: "long" });
+  var formatTime = new Intl.DateTimeFormat("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
+  var dayInIndia = (time) => (/* @__PURE__ */ new Date(+new Date(time) + 198e5)).toISOString().slice(0, 10);
+  var edition = loadValue("news-edition", null) || JSON.parse(document.getElementById("initial-brief").textContent);
+  var storedNews = loadValue("newsBookmarks", []);
+  var newsBookmarks = /* @__PURE__ */ new Map();
+  for (const story of Array.isArray(storedNews) ? storedNews : []) {
+    if (validNewsStory(story)) newsBookmarks.set(storyKey(story), story);
   }
-}
-buildPreferences(document.getElementById('section-settings'),sectionNames,hiddenSections,'hiddenSections',false);
-buildPreferences(document.getElementById('mute-settings'),Object.keys(sourceDomains),mutedSources,'mutedSources',true);
-restoreTopic();
-window.addEventListener('popstate', restoreTopic);
-feed.querySelector('.tabs').addEventListener('click',event => {
-  if (event.target.closest('[data-filter]')) animateChange(briefSection,[{opacity:.5,transform:'translateY(4px)'},{opacity:1,transform:'none'}]);
-});
-theme.addEventListener('click',() => animateChange(document.querySelector('main'),[{opacity:.65},{opacity:1}]));
-document.addEventListener('keydown',event => {
-  if (event.key === '/' && !event.ctrlKey && !event.metaKey && !event.altKey && !feed.hidden && !document.querySelector('dialog[open]') && !event.target.closest('input,textarea,[contenteditable]')) {
+  var sourceNames = ["All sources", ...Object.keys(sourceDomains)];
+  var selectedSource = "All sources";
+  var storedNewsRead = loadValue("newsRead", []);
+  var readNews = new Set(Array.isArray(storedNewsRead) ? storedNewsRead : []);
+  var controls = document.createElement("div");
+  controls.className = "brief-controls";
+  var chips = document.createElement("div");
+  chips.setAttribute("role", "group");
+  chips.setAttribute("aria-label", "Filter news by source");
+  for (const name of sourceNames) {
+    const chip = document.createElement("button");
+    chip.textContent = name;
+    chip.className = "end";
+    chip.onclick = () => {
+      selectedSource = name;
+      renderBrief();
+    };
+    chips.append(chip);
+  }
+  function matchesSource(story) {
+    if (selectedSource === "All sources") return true;
+    return publisherGroup(story) === selectedSource;
+  }
+  var markAll = document.createElement("button");
+  markAll.className = "end";
+  markAll.textContent = "Mark all as read";
+  function visibleNewsKeys() {
+    return [...briefSection.querySelectorAll(".news-save")].filter((button) => button.getClientRects().length).map((button) => button.dataset.key);
+  }
+  function updateMarkButton() {
+    markAll.disabled = !visibleNewsKeys().some((key) => !readNews.has(key));
+  }
+  markAll.onclick = () => {
+    const keys = visibleNewsKeys().filter((key) => !readNews.has(key));
+    const next = /* @__PURE__ */ new Set([...readNews, ...keys]);
+    try {
+      localStorage.setItem("minimal-reader:newsRead", JSON.stringify([...next]));
+    } catch {
+      showFeedback("Could not save read status.");
+      return;
+    }
+    keys.forEach((key) => readNews.add(key));
+    renderBrief();
+    showFeedback(keys.length + (keys.length === 1 ? " story marked as read." : " stories marked as read."));
+  };
+  controls.append(chips, markAll);
+  briefSection.querySelector(".brief-head").after(controls);
+  document.querySelector("#earlier").addEventListener("toggle", updateMarkButton);
+  function aiControl(label, payload) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "end";
+    button.textContent = label;
+    const output = document.createElement("p");
+    output.setAttribute("role", "status");
+    output.style.whiteSpace = "pre-line";
+    output.hidden = true;
+    button.onpointerdown = (event) => event.preventDefault();
+    button.onclick = async () => {
+      output.hidden = false;
+      const input = payload();
+      if (!input) {
+        output.textContent = "Select up to 1,000 characters in this essay first.";
+        return;
+      }
+      button.disabled = true;
+      output.textContent = "Working\u2026";
+      try {
+        const response = await fetch("/api/ai", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(input) });
+        const result = await response.json();
+        output.textContent = response.ok ? result.text : result.error;
+      } catch {
+        output.textContent = "Could not reach AI. Try again when online.";
+      } finally {
+        button.disabled = false;
+      }
+    };
+    return { button, output };
+  }
+  function storyCard(story) {
+    const card = document.createElement("article");
+    card.className = "dispatch flex flex-col";
+    const meta = document.createElement("small");
+    for (const section of story.sections.filter((name) => filter === "Saved" || !hiddenSections.has(name))) {
+      const tag = document.createElement("span");
+      tag.className = "section-tag";
+      tag.textContent = section;
+      meta.append(tag, " ");
+    }
+    for (const topic of story.tags || []) {
+      if (story.sections.includes(topic)) continue;
+      const tag = document.createElement("span");
+      tag.className = "section-tag";
+      tag.textContent = topic;
+      meta.append(tag, " ");
+    }
+    meta.append(story.publisher);
+    if (readNews.has(storyKey(story))) meta.append(" \xB7 Read");
+    const headline = document.createElement("h3");
+    headline.textContent = story.title;
+    const summary = document.createElement("p");
+    summary.textContent = story.summary;
+    const bottom = document.createElement("div");
+    const stamp = document.createElement("time");
+    stamp.dateTime = story.published;
+    stamp.textContent = formatTime.format(new Date(story.published)) + " IST";
+    const source = document.createElement("a");
+    source.href = story.url;
+    source.target = "_blank";
+    source.rel = "noopener noreferrer";
+    source.textContent = "Read original";
+    const key = storyKey(story);
+    const save = document.createElement("button");
+    save.className = "end news-save";
+    save.textContent = newsBookmarks.has(key) ? "Saved" : "Save";
+    save.setAttribute("aria-label", (newsBookmarks.has(key) ? "Remove saved story: " : "Save story: ") + story.title);
+    save.setAttribute("aria-pressed", newsBookmarks.has(key));
+    save.onclick = () => {
+      const next = new Map(newsBookmarks);
+      if (next.has(key)) next.delete(key);
+      else next.set(key, story);
+      try {
+        localStorage.setItem("minimal-reader:newsBookmarks", JSON.stringify([...next.values()]));
+      } catch {
+        briefSection.querySelector("[role=status]").textContent = "Could not save this change. Check browser storage.";
+        return;
+      }
+      showFeedback((next.has(key) ? "Bookmark saved: " : "Bookmark removed: ") + story.title);
+      if (!next.has(key) && labels.delete(key)) persistLabels();
+      newsBookmarks.clear();
+      for (const [id, item] of next) newsBookmarks.set(id, item);
+      renderBrief();
+      const replacement = [...briefSection.querySelectorAll(".news-save")].find((b) => b.dataset.key === key);
+      (replacement || document.querySelector('[data-kind="News"]')).focus({ preventScroll: true });
+    };
+    save.dataset.key = key;
+    bottom.append(stamp, source, shareButton(story.title, story.url), save);
+    if (filter === "Saved") bottom.append(organizeButton(key, story.title));
+    card.append(meta, headline, summary, bottom);
+    if (story.summary) {
+      const ai = aiControl("TL;DR", () => ({ action: "tldr", url: story.url }));
+      bottom.append(ai.button);
+      card.append(ai.output);
+    }
+    return card;
+  }
+  function renderBrief() {
+    const today = dayInIndia(Date.now());
+    document.querySelector("#edition-date").textContent = formatDay.format(Date.now());
+    const savedNewsView = filter === "Saved" && savedKind === "News";
+    const query = search.value.trim().toLowerCase();
+    const searchingNews = !!query && !["Unread", "Saved"].includes(filter);
+    const enabled = savedNewsView || filter !== "Saved";
+    briefSection.hidden = !enabled;
+    if (!enabled) return;
+    const sourcing = !savedNewsView && !searchingNews && !["Unread", "Anime"].includes(filter);
+    chips.hidden = !sourcing;
+    for (const chip of chips.children) {
+      chip.hidden = mutedSources.has(chip.textContent);
+      chip.setAttribute("aria-pressed", chip.textContent === selectedSource);
+    }
+    const merged = mergeStories((edition?.stories || []).filter(validNewsStory));
+    document.querySelector("#brief-title").textContent = savedNewsView ? "Saved news" : filter === "Anime" ? "Anime desk" : "Today\u2019s Brief";
+    if (savedNewsView || searchingNews || filter === "Unread") {
+      let pool = [...newsBookmarks.values()];
+      if (searchingNews || filter === "Unread") {
+        document.querySelector("#brief-title").textContent = filter === "Unread" ? "Unread news" : "News results";
+        pool = [...merged, ...pool];
+      }
+      const items = mergeStories(pool).filter((item) => {
+        if (savedNewsView && !matchesLibrary(storyKey(item))) return false;
+        if (!savedNewsView && !visibleStory(item)) return false;
+        if (filter === "Unread" && readNews.has(storyKey(item))) return false;
+        const matchesSection = savedNewsView || filter === "All" || filter === "Unread" || item.sections.includes(filter);
+        return matchesSection && [item.title, item.summary, item.publisher, ...item.sections].some((text) => text.toLowerCase().includes(query));
+      }).sort((a, b) => Date.parse(b.published) - Date.parse(a.published));
+      document.querySelector("#daily-stories").replaceChildren(...items.map(storyCard));
+      const empty2 = document.querySelector("#brief-empty");
+      empty2.hidden = items.length > 0;
+      empty2.textContent = savedNewsView && (tagChoice.value || folderChoice.value) ? "No saved stories match these filters." : query ? "No news stories match your search." : filter === "Unread" ? "You\u2019re caught up." : "Tap Save on a news story to keep it here.";
+      document.querySelector("#earlier").hidden = true;
+      document.querySelector("#checked").hidden = true;
+      updateMarkButton();
+      return;
+    }
+    const stories = merged.filter((story) => visibleStory(story) && (filter === "All" || story.sections.includes(filter)) && (!sourcing || matchesSource(story)) && /^https:\/\//.test(story.url) && Date.now() - Date.parse(story.published) <= 7 * 864e5 && Date.parse(story.published) <= Date.now());
+    const current = stories.filter((story) => dayInIndia(story.published) === today);
+    const seen = /* @__PURE__ */ new Set();
+    const leads = current.filter((s) => !seen.has(s.section) && seen.add(s.section));
+    const picks = filter === "Anime" ? current : [...leads, ...current.filter((s) => !leads.includes(s))].slice(0, 5);
+    document.querySelector("#daily-stories").replaceChildren(...picks.map(storyCard));
+    const empty = document.querySelector("#brief-empty");
+    empty.hidden = !!picks.length;
+    empty.textContent = edition?.updated ? "No stories dated today in this edition yet." : "The daily edition is unavailable. Your reading collection is ready below.";
+    const past = stories.filter((s) => dayInIndia(s.published) < today).slice(0, filter === "Anime" ? stories.length : 5);
+    const earlier = document.querySelector("#earlier");
+    earlier.hidden = !past.length;
+    earlier.querySelector("div").replaceChildren(...past.map(storyCard));
+    updateMarkButton();
+    document.querySelector("#checked").hidden = false;
+    updateAge();
+  }
+  function updateAge() {
+    const label = document.querySelector("#checked");
+    if (label.hidden) return;
+    const updated = Date.parse(edition?.updated);
+    const minutes = Math.max(0, Math.floor((Date.now() - updated) / 6e4));
+    if (!Number.isFinite(minutes)) {
+      label.textContent = "No update yet \xB7 Stale";
+      label.removeAttribute("title");
+      return;
+    }
+    const age = minutes < 1 ? "just now" : minutes < 60 ? minutes + "m ago" : minutes < 1440 ? Math.floor(minutes / 60) + "h ago" : Math.floor(minutes / 1440) + "d ago";
+    label.textContent = "Updated " + age + (minutes >= 1440 ? " \xB7 Stale" : "");
+    label.title = formatTime.format(updated) + " IST";
+  }
+  setInterval(updateAge, 6e4);
+  var firstBriefRequest = true;
+  var fetchingBrief = false;
+  async function fetchBrief() {
+    if (fetchingBrief) return;
+    fetchingBrief = true;
+    const loader = document.getElementById("brief-loader");
+    const timer = firstBriefRequest && location.protocol !== "file:" && navigator.onLine ? setTimeout(() => {
+      loader.hidden = false;
+    }, 200) : null;
+    firstBriefRequest = false;
+    if (location.protocol !== "file:") {
+      try {
+        const response = await fetch("/api/brief", { cache: "no-store", signal: AbortSignal.timeout(15e3) });
+        if (response.ok) {
+          const next = await response.json();
+          if (next.updated && Array.isArray(next.stories) && Date.parse(next.updated) >= (Date.parse(edition?.updated) || 0)) {
+            edition = next;
+            storeValue("news-edition", next);
+          }
+        }
+      } catch {
+      }
+    }
+    clearTimeout(timer);
+    loader.hidden = true;
+    fetchingBrief = false;
+    renderBrief();
+  }
+  window.addEventListener("pagehide", stopNarration);
+  async function shareStory(title, url) {
+    if (navigator.share) {
+      try {
+        await navigator.share({ title, url });
+        return;
+      } catch (error) {
+        if (error.name === "AbortError") return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      showFeedback("Link copied");
+    } catch {
+      window.prompt("Copy this link", url);
+    }
+  }
+  function shareButton(title, url) {
+    const button = document.createElement("button");
+    button.className = "end";
+    button.textContent = "Share";
+    button.setAttribute("aria-label", "Share " + title);
+    button.onclick = () => shareStory(title, url);
+    return button;
+  }
+  for (const article of document.querySelectorAll(".reader")) {
+    const toolbar = article.querySelector(".toolbar");
+    const title = article.querySelector("h1").textContent;
+    const url = new URL(location.href);
+    url.search = "";
+    url.hash = article.id;
+    const button = document.createElement("button");
+    button.textContent = "Listen";
+    button.disabled = !canNarrate;
+    if (button.disabled) button.title = "Read aloud is unavailable in this browser";
+    button.onclick = () => listen(article, button, showFeedback);
+    const print = document.createElement("button");
+    print.textContent = "Print";
+    print.onclick = () => window.print();
+    const prose = article.querySelector(".prose");
+    const ai = aiControl("Explain simply", () => {
+      const selection = window.getSelection();
+      if (!selection?.rangeCount || selection.isCollapsed) return null;
+      const range = selection.getRangeAt(0);
+      if (!prose.contains(range.startContainer) || !prose.contains(range.endContainer)) return null;
+      const fragment = range.cloneContents();
+      fragment.querySelectorAll(".passage-tools,textarea").forEach((el) => el.remove());
+      fragment.querySelectorAll("p,h2,.passage").forEach((el) => el.append(" "));
+      const text = fragment.textContent.replace(/\s+/g, " ").trim();
+      return text && text.length <= 1e3 ? { action: "explain", id: article.id, selection: text } : null;
+    });
+    toolbar.append(button, shareButton(title, url.href), print, ai.button);
+    toolbar.after(ai.output);
+  }
+  function storyShortcut(event) {
+    if (event.defaultPrevented || event.isComposing || event.ctrlKey || event.altKey || event.metaKey || event.shiftKey || document.querySelector("dialog[open]") || event.target.closest("input,textarea,select,[contenteditable]")) return;
+    const key = event.key;
+    if (!["j", "k", "b", "t"].includes(key)) return;
     event.preventDefault();
-    search.focus();
-    animateChange(search.parentElement,[{transform:'scale(.985)'},{transform:'scale(1)'}]);
+    if (key === "t") {
+      if (event.repeat) return;
+      const buttons = [...theme.querySelectorAll("[data-tone]")];
+      const i2 = buttons.findIndex((button) => button.getAttribute("aria-pressed") === "true");
+      buttons[(i2 + 1) % buttons.length].click();
+      return;
+    }
+    if (activeReader) {
+      if (key === "b") {
+        if (!event.repeat) activeReader.querySelector("[data-save]").click();
+        return;
+      }
+      const cards2 = [...feed.querySelectorAll(".card:not([hidden])")];
+      const i2 = cards2.findIndex((card) => card.dataset.id === activeReader.id);
+      if (i2 >= 0) cards2[i2 + (key === "j" ? 1 : -1)]?.querySelector("a").click();
+      return;
+    }
+    const cards = [...feed.querySelectorAll(".dispatch,.card")].filter((card) => card.getClientRects().length);
+    const i = cards.indexOf(document.activeElement.closest(".dispatch,.card"));
+    if (key === "b") {
+      if (!event.repeat) (cards[i] || cards[0])?.querySelector(".news-save,[data-save]")?.click();
+      return;
+    }
+    const index = i === -1 ? key === "j" ? 0 : cards.length - 1 : i + (key === "j" ? 1 : -1);
+    const next = cards[index];
+    if (next) {
+      next.querySelector("a").focus({ preventScroll: true });
+      next.scrollIntoView({ block: "nearest" });
+    }
   }
-});
-search.addEventListener('focus',() => search.parentElement.style.borderColor='var(--ink)');
-search.addEventListener('blur',() => search.parentElement.style.removeProperty('border-color'));
-const meter = document.querySelector('#reading-meter');
-function updateMeter() {
-  meter.hidden = !activeReader;
-  if (!activeReader) return;
-  const prose = activeReader.querySelector('.prose').getBoundingClientRect();
-  const amount = (innerHeight-prose.top)/Math.max(1,prose.height);
-  meter.style.transform = 'scaleX('+Math.max(0,Math.min(1,amount))+')';
-}
-window.addEventListener('scroll',updateMeter,{passive:true});
-window.addEventListener('resize',updateMeter);
-window.addEventListener('load',updateMeter);
-
-if (new URLSearchParams(location.search).get('action') === 'search') search.focus();
-const offlineBadge = document.getElementById('offline-badge');
-function updateConnection() { offlineBadge.hidden = navigator.onLine; }
-updateConnection();
-window.addEventListener('online',updateConnection);
-window.addEventListener('offline',updateConnection);
-
-if ('serviceWorker' in navigator && window.isSecureContext && location.protocol !== 'file:') {
-  const updates = document.getElementById('update-toast');
-  let reloadRequested = false;
-  navigator.serviceWorker.addEventListener('controllerchange',() => {
-    updates.hidden = true;
-    if (reloadRequested) location.reload();
+  document.addEventListener("keydown", storyShortcut);
+  var reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  function animateChange(element, frames) {
+    if (!reducedMotion.matches && element?.animate) element.animate(frames, { duration: 190, easing: "ease-out" });
+  }
+  var feedbackTimer;
+  var announcementTimer;
+  function showFeedback(message) {
+    const region = document.getElementById("action-status");
+    clearTimeout(announcementTimer);
+    region.textContent = "";
+    announcementTimer = setTimeout(() => {
+      region.textContent = message;
+    }, 50);
+    const toast = document.querySelector("#save-feedback");
+    toast.textContent = message;
+    animateChange(toast, [{ opacity: 0 }, { opacity: 1 }]);
+    clearTimeout(feedbackTimer);
+    feedbackTimer = setTimeout(() => {
+      toast.textContent = "";
+    }, 1800);
+  }
+  function restoreTopic() {
+    const requested = new URL(location.href).searchParams.get("topic");
+    const buttons = [...feed.querySelectorAll("[data-filter]")];
+    buttons.forEach((b) => b.hidden = hiddenSections.has(b.dataset.filter));
+    filter = !hiddenSections.has(requested) && buttons.some((b) => b.dataset.filter === requested) ? requested : "All";
+    buttons.forEach((b) => b.setAttribute("aria-pressed", b.dataset.filter === filter));
+    applyFilter();
+  }
+  var settingsDialog = document.getElementById("feed-settings");
+  document.getElementById("open-settings").onclick = () => settingsDialog.showModal();
+  function buildPreferences(field, names, excluded, key, checkedMeansExcluded) {
+    for (const name of names) {
+      const label = document.createElement("label");
+      const input = document.createElement("input");
+      input.type = "checkbox";
+      input.checked = excluded.has(name) === checkedMeansExcluded;
+      input.onchange = () => {
+        if (input.checked === checkedMeansExcluded) excluded.add(name);
+        else excluded.delete(name);
+        storeValue(key, [...excluded]);
+        if (mutedSources.has(selectedSource)) selectedSource = "All sources";
+        if (hiddenSections.has(filter)) {
+          const url = new URL(location.href);
+          url.searchParams.delete("topic");
+          history.replaceState(history.state, "", url);
+        }
+        restoreTopic();
+      };
+      label.append(input, name);
+      field.append(label);
+    }
+  }
+  buildPreferences(document.getElementById("section-settings"), sectionNames, hiddenSections, "hiddenSections", false);
+  buildPreferences(document.getElementById("mute-settings"), Object.keys(sourceDomains), mutedSources, "mutedSources", true);
+  restoreTopic();
+  window.addEventListener("popstate", restoreTopic);
+  feed.querySelector(".tabs").addEventListener("click", (event) => {
+    if (event.target.closest("[data-filter]")) animateChange(briefSection, [{ opacity: 0.5, transform: "translateY(4px)" }, { opacity: 1, transform: "none" }]);
   });
-  navigator.serviceWorker.register('/sw.js').then(registration => {
-    function showWaiting() {
-      updates.hidden = !(registration.waiting && navigator.serviceWorker.controller);
+  theme.addEventListener("click", () => animateChange(document.querySelector("main"), [{ opacity: 0.65 }, { opacity: 1 }]));
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "/" && !event.ctrlKey && !event.metaKey && !event.altKey && !feed.hidden && !document.querySelector("dialog[open]") && !event.target.closest("input,textarea,[contenteditable]")) {
+      event.preventDefault();
+      search.focus();
+      animateChange(search.parentElement, [{ transform: "scale(.985)" }, { transform: "scale(1)" }]);
     }
-    function watchInstall() {
-      registration.installing?.addEventListener('statechange',showWaiting);
-      showWaiting();
-    }
-    registration.addEventListener('updatefound',watchInstall);
-    watchInstall();
-    updates.querySelector('button').onclick = () => {
-      if (!registration.waiting) return showWaiting();
-      reloadRequested = true;
-      registration.waiting.postMessage('ACTIVATE_UPDATE');
-    };
-  }).catch(error => console.warn('Offline setup failed', error));
-}
-fetchBrief();
-document.addEventListener('visibilitychange', () => { if (!document.hidden) fetchBrief(); });
-setInterval(() => { if (!document.hidden) fetchBrief(); }, 15*60*1000);
+  });
+  search.addEventListener("focus", () => search.parentElement.style.borderColor = "var(--ink)");
+  search.addEventListener("blur", () => search.parentElement.style.removeProperty("border-color"));
+  var meter = document.querySelector("#reading-meter");
+  function updateMeter() {
+    meter.hidden = !activeReader;
+    if (!activeReader) return;
+    const prose = activeReader.querySelector(".prose").getBoundingClientRect();
+    const amount = (innerHeight - prose.top) / Math.max(1, prose.height);
+    meter.style.transform = "scaleX(" + Math.max(0, Math.min(1, amount)) + ")";
+  }
+  window.addEventListener("scroll", updateMeter, { passive: true });
+  window.addEventListener("resize", updateMeter);
+  window.addEventListener("load", updateMeter);
+  if (new URLSearchParams(location.search).get("action") === "search") search.focus();
+  var offlineBadge = document.getElementById("offline-badge");
+  function updateConnection() {
+    offlineBadge.hidden = navigator.onLine;
+  }
+  updateConnection();
+  window.addEventListener("online", updateConnection);
+  window.addEventListener("offline", updateConnection);
+  if ("serviceWorker" in navigator && window.isSecureContext && location.protocol !== "file:") {
+    const updates = document.getElementById("update-toast");
+    let reloadRequested = false;
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      updates.hidden = true;
+      if (reloadRequested) location.reload();
+    });
+    navigator.serviceWorker.register("/sw.js").then((registration) => {
+      function showWaiting() {
+        updates.hidden = !(registration.waiting && navigator.serviceWorker.controller);
+      }
+      function watchInstall() {
+        registration.installing?.addEventListener("statechange", showWaiting);
+        showWaiting();
+      }
+      registration.addEventListener("updatefound", watchInstall);
+      watchInstall();
+      updates.querySelector("button").onclick = () => {
+        if (!registration.waiting) return showWaiting();
+        reloadRequested = true;
+        registration.waiting.postMessage("ACTIVATE_UPDATE");
+      };
+    }).catch((error) => console.warn("Offline setup failed", error));
+  }
+  fetchBrief();
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) fetchBrief();
+  });
+  setInterval(() => {
+    if (!document.hidden) fetchBrief();
+  }, 15 * 60 * 1e3);
+})();
 </script></body></html>

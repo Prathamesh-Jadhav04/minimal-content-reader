@@ -26,7 +26,7 @@ function readEssay(file) {
   }).join('\n');
   return {...meta,id,updated,prose,text:blocks.map(block => block.replace(/^##\s+/,'').replace(/\s+/g,' ').trim()).join(' '),minutes:Math.max(1,Math.ceil(words/200)),order:Number(meta.order || 0)};
 }
-export function buildEssays() {
+export function buildEssays(bundle, styles) {
   const essays = readdirSync('content').filter(name=>name.endsWith('.md')).map(readEssay)
     .sort((a,b)=>a.order-b.order || a.id.localeCompare(b.id));
   if (!essays.length) throw Error('No essays in content/');
@@ -43,7 +43,9 @@ export function buildEssays() {
   }
   entries.sort((a,b)=>b.updated.localeCompare(a.updated));
   const feed = `<?xml version="1.0" encoding="utf-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom"><id>${base}feed.xml</id><title>Minimal Reader essays</title><author><name>Minimal Reader</name></author><updated>${entries[0].updated}</updated><link rel="self" href="${base}feed.xml"/><link href="${base}"/>${entries.map(entry=>entry.xml).join('\n')}</feed>\n`;
-  const html = readFileSync('reader.template.html','utf8').replace('<!-- ESSAY_CARDS -->',()=>cards.join('\n')).replace('<!-- ESSAY_ARTICLES -->',()=>articles.join('\n'));
+  const html = readFileSync('src/reader.html','utf8')
+    .replace('/* READER_STYLES */', () => styles)
+    .replace('/* READER_BUNDLE */', () => bundle).replace('<!-- ESSAY_CARDS -->',()=>cards.join('\n')).replace('<!-- ESSAY_ARTICLES -->',()=>articles.join('\n'));
   writeFileSync('feed.xml',feed);
   writeFileSync('index.html',html);
   return {html,essayText:Object.fromEntries(essays.map(e=>[e.id,e.text]))};

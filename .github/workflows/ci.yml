@@ -1,0 +1,23 @@
+name: Reader CI
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - name: Check generated reader and essay feed
+        run: git diff --exit-code -- index.html feed.xml
+      - name: Check bundled Worker syntax
+        run: node --check dist/server/index.js

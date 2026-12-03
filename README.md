@@ -1,23 +1,67 @@
 # Minimal Content Reader
 
-V. 0.1.0 is a mobile-first collection of short original essays on design, technology, and everyday life. The first visit to the hosted reader requires internet. After the service worker finishes setup, essays, artwork, styles and the last successfully downloaded news brief open offline in the same browser. Publisher links and new headlines require internet. Clearing site data removes the offline copy.
+A mobile-first, offline-capable reader for original essays and a daily news brief assembled from publisher RSS feeds.
 
-Open the HTTPS site in a supported browser and choose **Install app** or **Add to Home Screen** from the browser menu. On iOS use Safari’s Share menu. A local copy of `index.html` also opens the bundled essays and inline styles directly.
+[Open the live reader](https://prathu-minimal-reader.juicyguild1.chatgpt.site/)
 
-The hosted edition reads publisher RSS feeds and stores editions in the BUCKET binding. Run `node build-site.mjs` to bundle the HTML and Worker. GET /api/brief returns the latest edition. The private site's scheduled task posts to /api/brief/refresh at 07:00 Asia/Kolkata and checks the stored edition. If sources fail, the previous edition is retained. Publication dates are compared in India Standard Time.
-The Anime desk supports direct topic links, dated publisher stories, bookmarks and search. The monochrome edition defaults to dark for new readers. The slash key focuses search. Motion respects the device preference.
-Use the header controls for Light, Dark, or Sepia. Open Aa on an essay to change font, size, line spacing and column width. Preferences are stored locally and included in backups.
-Today’s Brief groups topic tags by story URL and supports source filters. Mark all as read applies to visible news cards, including expanded earlier headlines. Unread and backup include news read status.
-Essays support Listen, Pause and Resume when browser speech synthesis is available. Share sends an essay permalink or original publisher URL, with copy-link fallback. Press j/k to navigate visible stories, b to bookmark, t to cycle themes and / to search.
-Open Settings to show or hide sections and mute individual publishers. Preferences apply to the feed, news search and Unread, persist on this device, and travel with backups. Saved items remain accessible. India news includes The Hindu, NDTV and The Indian Express. Ars Technica adds science and technology coverage.
-Saved → News or Essays → Organize assigns one folder and comma-separated tags. Folder and tag filters work together. My highlights searches essay titles, quotes and notes. Export all as Markdown downloads all highlights grouped by essay. JSON backup includes bookmark organization and still accepts earlier backups.
+## Screenshots
 
-Set the Worker secret `REFRESH_TOKEN` and configure the scheduler to send its value in the `X-Refresh-Token` header on POST /api/brief/refresh. Missing or invalid credentials return 401. Manual and automatic refresh attempts share a 10-minute cooldown, including failed attempts. Early manual retries receive 429 with Retry-After in seconds. GET /api/brief supports ETag revalidation with If-None-Match and returns 304 when unchanged.
+| Reading room | Essay view |
+| --- | --- |
+| ![Reading room with topic filters and search](docs/screenshots/feed.png) | ![An open essay with reading controls and artwork](docs/screenshots/walk.png) |
 
-GET /api/health reads the latest snapshot without triggering a refresh. Each feed reports publisher, section, status (ok/fail), usable story count, UTC check time and elapsed milliseconds. A valid empty RSS feed is ok with count zero. A failed or empty refresh preserves the last edition and records the new checks. Health returns 503 until a check has produced usable stories, or when the latest check produced none. Partial failures and editions at least 24 hours old report degraded. The reader shows relative age and marks editions stale at 24 hours.
+## Features
 
-Installed readers show an Offline badge when disconnected. When an update is ready, select Reload to activate it. Supported launchers offer Saved and Search shortcuts.
+- **Daily brief.** Browse dated headlines by topic or publisher, search stories, and mark visible headlines as read. Stories shared across feeds retain their topic tags.
+- **Personal library.** Bookmark news and essays, organize them with folders and tags, and find unread items. Search highlights and notes, export them as Markdown, or back up reading data as JSON.
+- **Reading controls.** Resume at a saved paragraph, adjust type and spacing, change themes, or listen with browser speech synthesis. Use `/` to search, `j` and `k` to navigate, `b` to bookmark and `t` to cycle themes.
+- **Offline reading.** After the first successful service-worker setup, essays, artwork and the last downloaded brief open offline in the same browser. Fresh headlines and publisher pages need connectivity. Install from the browser menu or Safari’s Share menu.
+- **Original essay feed.** Subscribe to the Atom feed at `/feed.xml`. Each essay has a permanent link.
 
-## Adding an essay
+## Run locally
 
-Copy a file from content/ and give it a unique lowercase, hyphenated filename. The filename is its permanent essay ID. Set title, topic, art (an existing drawing), and updated (ISO timestamp). Optional label sets the displayed topic and order sets collection order. Separate paragraphs with blank lines and use `##` for section headings. Run `node build-site.mjs` to regenerate index.html, feed.xml and the Worker. Edit reader.template.html for layout. Reading time rounds up at 200 words per minute. The Atom feed at /feed.xml contains original essays only.
+Use Node.js 22 and npm. From the project root, run
+
+```sh
+npm ci
+npm test
+npm run build
+```
+
+Open the generated `index.html` directly to read the bundled essays. For a static HTTP preview, run `python3 -m http.server 8000` and open `http://localhost:8000`. The hosted Worker supplies the live API.
+
+## Architecture
+
+| Component | Responsibility |
+| --- | --- |
+| `content/*.md`, `essay-build.mjs` | Convert essay metadata and prose into reading cards, articles and Atom entries. |
+| `src/reader.html`, `src/reader.css` | Define the page structure, embedded artwork and responsive styles. |
+| `src/main.js`, `src/storage.js` | Connect navigation, reading controls and library actions to browser storage. |
+| `src/narration.js`, `src/typography.js` | Manage speech playback and the supported reading settings. |
+| `src/backup.js`, `src/stories.js` | Validate imported data against the essay catalog and normalize news stories. |
+| `src/feed.js`, `brief-worker.mjs`, `reader-ai.mjs` | Parse publisher RSS, assemble and serve editions, report feed health and handle reader assistance. |
+| `sw.js` | Cache the reader and the last successful brief, and activate updates on reload. |
+
+The build uses esbuild to bundle browser modules into the standalone HTML and Worker modules into `dist/server/index.js`. It also emits `feed.xml`. Edit the files in `src/` or `content/`, rebuild, and commit the regenerated HTML and feed.
+
+## Tests and CI
+
+`node:test` exercises the production RSS parser with fixed dates and publisher fixtures, and checks backup validation against a small essay catalog. GitHub Actions installs locked dependencies, runs the tests, rebuilds both bundles, checks the Worker syntax and detects stale generated files on pushes and pull requests.
+
+## Add an essay
+
+Copy an existing file in `content/`. Give it a unique lowercase, hyphenated filename and keep that filename for future revisions. Set `title`, `topic`, `art` (an existing drawing) and an ISO `updated` timestamp. Optional `label` and `order` control display and sorting. Separate paragraphs with blank lines and use `##` for section headings. Reading time rounds up at 200 words per minute. Run `npm run build` after editing.
+
+## Hosted Worker
+
+The Worker stores editions in the `BUCKET` binding. The hosted schedule requests a refresh at 07:00 Asia/Kolkata. Configure `REFRESH_TOKEN` as a Worker secret and supply its value in the scheduler’s `X-Refresh-Token` header.
+
+| Endpoint | Behavior |
+| --- | --- |
+| `GET /api/brief` | Serves the latest edition and supports ETag revalidation. Failed refreshes retain the previous edition. |
+| `POST /api/brief/refresh` | Requires the refresh token. Manual and automatic attempts share a ten-minute cooldown, including failed attempts. Early manual retries return 429 with a retry interval. |
+| `GET /api/health` | Reports each publisher’s status, usable story count, check time and latency without refreshing. Partial failures or editions at least 24 hours old are degraded. No usable stories in the latest check yields 503. |
+
+## License
+
+The project code is available under the [MIT License](LICENSE). Linked publisher articles belong to their respective publishers.
